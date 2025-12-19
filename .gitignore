@@ -1,0 +1,9 @@
+*.json
+*.idx
+*.obj
+*.d
+*.mk
+*.xml
+*.opt
+*.map
+makefile
