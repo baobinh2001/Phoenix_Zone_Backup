@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_DAC
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } dac_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_DAC
-        dac_id_e        id;
-    #endif
+    dac_id_e      id;
     dac_sw_data_t sw_data;
     dac_hw_cfg_t  hw_cfg;
 } dac_ctx_t;
@@ -148,7 +149,7 @@ typedef struct {
 
 /** @} */ // End of interface dac_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_DAC_H_ */
 
 /***************************************************************************************************

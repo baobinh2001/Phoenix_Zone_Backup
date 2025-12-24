@@ -41,7 +41,8 @@
 /**
  * @brief Public constant definitions.
  */
-
+#define SAMPLE_FREQ                 10000U                      // Unit: Hz
+#define SAMPLE_TIME                 1.0f/SAMPLE_FREQ            // Unit: s
 
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
@@ -79,7 +80,57 @@
 /**
  * @brief Public data types and enumerations for driver configuration.
  */
+typedef enum {
+    PWM_FAN_1 = 0,
+    PWM_FAN_2 = 1,
+    PWM_FAN_3 = 2,
+    PWM_FAN_4 = 3,      
+} pwm_id_e;
 
+typedef enum {
+    GPIO_CTRL_RL_L1  = 0,
+    GPIO_CTRL_RL_L2  = 1,
+    GPIO_CTRL_RL_L3  = 2,
+    GPIO_CTRL_RL_L4  = 3,
+    GPIO_MCU_LED1    = 4,
+    GPIO_MCU_LED2    = 5,
+    GPIO_DL_1_R      = 6,
+    GPIO_DL_2_R      = 7,
+    GPIO_DL_3_R      = 8,
+    GPIO_DL_4_R      = 9,
+    GPIO_DL_1_G      = 10,
+    GPIO_DL_2_G      = 11,
+    GPIO_DL_3_G      = 12,
+    GPIO_DL_4_G      = 13,
+    GPIO_MCU_RL1     = 14,
+    GPIO_MCU_RL2     = 15,
+    GPIO_MCU_RL3     = 16,
+    GPIO_MCU_RL4     = 17,
+    GPIO_RE          = 18,
+    GPIO_DE          = 19,
+    GPIO_LOCK_STT_01 = 20,
+    GPIO_LOCK_STT_02 = 21,
+    GPIO_LOCK_STT_03 = 22,
+    GPIO_LOCK_STT_04 = 23
+} gpio_id_e;
+
+typedef enum {
+    UART_RS485  = 0,
+    UART_DEBUG  = 1
+} uart_id_e;
+
+typedef enum {
+    CAN_GATEWAY  = 0,
+    CAN_CHG_BATT = 1
+} can_id_e;
+
+typedef enum {
+    SPI_E_METER = 0
+} spi_id_e;
+
+typedef enum {
+    ADC_ALL = 0
+} adc_id_e;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:

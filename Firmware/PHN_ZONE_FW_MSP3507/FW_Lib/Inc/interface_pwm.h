@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_PWM
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } pwm_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_PWM
-        pwm_id_e        id;
-    #endif
+    pwm_id_e      id;
     pwm_sw_data_t sw_data;
     pwm_hw_cfg_t  hw_cfg;
 } pwm_ctx_t;
@@ -149,7 +150,7 @@ typedef struct {
 
 /** @} */ // End of interface pwm_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_PWM_H_ */
 
 /***************************************************************************************************

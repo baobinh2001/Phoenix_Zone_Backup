@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_SPI
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } spi_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_SPI
-        spi_id_e        id;
-    #endif
+    spi_id_e      id;
     spi_sw_data_t sw_data;
     spi_hw_cfg_t  hw_cfg;
 } spi_ctx_t;
@@ -147,7 +148,7 @@ typedef struct {
 
 /** @} */ // End of interface spi_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_SPI_H_ */
 
 /***************************************************************************************************

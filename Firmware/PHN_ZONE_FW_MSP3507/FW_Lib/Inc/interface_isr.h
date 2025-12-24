@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_ISR
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } isr_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_ISR
-        isr_id_e        id;
-    #endif
+    isr_id_e      id;
     isr_sw_data_t sw_data;
     isr_hw_cfg_t  hw_cfg;
 } isr_ctx_t;
@@ -147,7 +148,7 @@ typedef struct {
 
 /** @} */ // End of interface isr_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_ISR_H_ */
 
 /***************************************************************************************************

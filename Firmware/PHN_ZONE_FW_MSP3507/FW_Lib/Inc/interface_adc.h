@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_ADC
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } adc_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_ADC
-        adc_id_e        id;
-    #endif
+    adc_id_e      id;
     adc_sw_data_t sw_data;
     adc_hw_cfg_t  hw_cfg;
 } adc_ctx_t;
@@ -147,7 +148,7 @@ typedef struct {
 
 /** @} */ // End of interface adc_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_ADC_H_ */
 
 /***************************************************************************************************

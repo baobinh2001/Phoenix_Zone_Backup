@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_UART
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } uart_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_UART
-        uart_id_e        id;
-    #endif
+    uart_id_e     id;
     uart_sw_data_t sw_data;
     uart_hw_cfg_t  hw_cfg;
 } uart_ctx_t;
@@ -147,7 +148,7 @@ typedef struct {
 
 /** @} */ // End of interface uart_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_UART_H_ */
 
 /***************************************************************************************************

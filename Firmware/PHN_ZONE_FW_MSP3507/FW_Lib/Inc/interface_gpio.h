@@ -27,6 +27,8 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_GPIO
+#include "drv_config.h"
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +90,7 @@ typedef struct {
 } gpio_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_GPIO
-        gpio_id_e        id;
-    #endif
+    gpio_id_e      id;
     gpio_sw_data_t sw_data;
     gpio_hw_cfg_t  hw_cfg;
 } gpio_ctx_t;
@@ -149,7 +149,7 @@ typedef struct {
 
 /** @} */ // End of interface gpio_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_GPIO_H_ */
 
 /***************************************************************************************************

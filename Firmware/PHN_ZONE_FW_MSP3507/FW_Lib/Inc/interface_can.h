@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_CAN
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } can_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_CAN
-        can_id_e        id;
-    #endif
+    can_id_e      id;
     can_sw_data_t sw_data;
     can_hw_cfg_t  hw_cfg;
 } can_ctx_t;
@@ -147,7 +148,7 @@ typedef struct {
 
 /** @} */ // End of interface can_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_CAN_H_ */
 
 /***************************************************************************************************

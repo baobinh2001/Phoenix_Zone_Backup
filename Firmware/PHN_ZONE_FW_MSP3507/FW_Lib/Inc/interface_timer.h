@@ -27,6 +27,9 @@
  */
 #include "_config_lib.h"
 
+#ifdef ENABLE_TIMER
+#include "drv_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -88,9 +91,7 @@ typedef struct {
 } timer_hw_cfg_t;
 
 typedef struct {
-    #ifdef ENABLE_TIMER
-        timer_id_e        id;
-    #endif
+    timer_id_e    id;
     timer_sw_data_t sw_data;
     timer_hw_cfg_t  hw_cfg;
 } timer_ctx_t;
@@ -146,7 +147,7 @@ typedef struct {
 
 /** @} */ // End of interface timer_group
 /** @} */ // End of layer_group
-
+#endif
 #endif /* INTERFACE_TIMER_H_ */
 
 /***************************************************************************************************

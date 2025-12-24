@@ -29,14 +29,14 @@
 // Enable or disable peripheral
 // Uncomment to enable peripheral 
 */
+#define ENABLE_GPIO
+#define ENABLE_ADC
+#define ENABLE_PWM
 // #define ENABLE_ISR
 // #define ENABLE_TIMER
-// #define ENABLE_GPIO
-// #define ENABLE_ADC
-// #define ENABLE_PWM
-// #define ENABLE_UART
-// #define ENABLE_SPI
-// #define ENABLE_CAN
+#define ENABLE_UART
+#define ENABLE_SPI
+#define ENABLE_CAN
 // #define ENABLE_DAC
 
 #endif /* _CONFIG_LIB_H_ */
