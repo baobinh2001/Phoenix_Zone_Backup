@@ -70,7 +70,7 @@
 /*==================================================================================================
  *                                    FUNCTION DEFINITIONS
  ==================================================================================================*/
-#ifdef NO_FPU
+#ifdef NON_FPU
     void meas_config_para_q15(meas_obj_t *p_meas_obj, uq31_t scale_factor, uq15_t high_limit_soft, uq15_t adc_resolution)
     {
         p_meas_obj->cnv_real_method = CNV_Q15;

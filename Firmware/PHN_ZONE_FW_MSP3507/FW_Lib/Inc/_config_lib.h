@@ -23,7 +23,7 @@
 #include "stdbool.h"
 #include "math.h"
 
-// #define NON_FPU               // Uncomment this define if MCU doesnot has FPU (FLoating point unit)
+#define NON_FPU               // Uncomment this define if MCU doesnot has FPU (FLoating point unit)
 
 /*
 // Enable or disable peripheral

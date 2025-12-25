@@ -25,7 +25,10 @@
 /**
  * @brief Include required header files.
  */
-
+#include "_config_lib.h"
+#ifdef NON_FPU
+    #include "util_iqmath.h"
+#endif
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

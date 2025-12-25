@@ -41,20 +41,19 @@
 /**
  * @brief Public constant definitions.
  */
-#ifdef NON_FPU
-    #define _q15(a) 			    (q31_t)(a * 32768.0f - 0.5f)
-    #define _q15_sub(a, b)		    (q31_t)((a)	- (b))
-    #define _q15_add(a, b)		    (q31_t)((a)	+ (b))
-    #define _q15_mul(a, b) 		    (q31_t)(((q31_t)(a) * (b)) >> 15)
-    #define _q15_i2f(a)			    ((float)(0.000030517578125f*(a)))
+#define _q15(a) 			    (q31_t)(a * 32768.0f + 0.5f)
+#define _q15_sub(a, b)		    (q31_t)((a)	- (b))
+#define _q15_add(a, b)		    (q31_t)((a)	+ (b))
+#define _q15_mul(a, b) 		    (q31_t)(((q31_t)(a) * (b)) >> 15)
+#define _q15_i2f(a)			    ((float)(0.000030517578125f*(a)))
 
-    typedef uint16_t		        uq15_t;
-    typedef uint32_t		        uq31_t;
-    typedef uint64_t		        uq63_t;
-    typedef int16_t		            q15_t;
-    typedef int32_t		            q31_t;
-    typedef int64_t                 q63_t;
-#endif
+typedef uint16_t		        uq15_t;
+typedef uint32_t		        uq31_t;
+typedef uint64_t		        uq63_t;
+typedef int16_t		            q15_t;
+typedef int32_t		            q31_t;
+typedef int64_t                 q63_t;
+
 
 /***************************************************************************************************
 * Naming Conventions for DEFINES:

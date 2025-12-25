@@ -29,7 +29,7 @@
 #include <math.h>
 #include "_config_lib.h"
 
-#ifdef NO_FPU
+#ifdef NON_FPU
     #include "util_iqmath.h"
 #endif
 /*==================================================================================================
@@ -59,7 +59,7 @@ typedef enum {
 
 typedef struct
 {
-    #ifdef NO_FPU
+    #ifdef NON_FPU
         cnv_real_method_e   cnv_real_method;
         uq15_t              adc_resolution;
         uq15_t              raw;               // Raw ADC value
@@ -85,7 +85,7 @@ typedef struct
 /**
  * @brief Function prototypes for measurement.
  */
-#ifdef NO_FPU
+#ifdef NON_FPU
     void meas_config_para_q15(meas_obj_t *p_meas_obj, uq31_t scale_factor, uq15_t high_limit_soft, uq15_t adc_resolution);
     void meas_config_para_f32(meas_obj_t *p_meas_obj, float gain, float offset, uq15_t adc_resolution);
     void meas_get_value_q15(meas_obj_t *p_meas_obj);
