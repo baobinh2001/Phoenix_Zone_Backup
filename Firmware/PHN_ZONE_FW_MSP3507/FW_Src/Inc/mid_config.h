@@ -43,29 +43,29 @@
 /**
  * @brief Public constant definitions.
  */
-#define TEMP1_GAIN_F32						// Use for calculate real value
-#define TEMP1_OFFSET_F32				    // Use for calculate real value
+#define TEMP1_GAIN_F32						1.0 // Use for calculate real value
+#define TEMP1_OFFSET_F32				    0.0 // Use for calculate real value
 
-#define TEMP2_GAIN_F32						// Use for calculate real value
-#define TEMP2_OFFSET_F32				    // Use for calculate real value
+#define TEMP2_GAIN_F32						1.0 // Use for calculate real value
+#define TEMP2_OFFSET_F32				    0.0 // Use for calculate real value
 
-#define TEMP3_GAIN_F32						// Use for calculate real value
-#define TEMP3_OFFSET_F32				    // Use for calculate real value
+#define TEMP3_GAIN_F32						1.0 // Use for calculate real value
+#define TEMP3_OFFSET_F32				    0.0 // Use for calculate real value
 
-#define TEMP4_GAIN_F32						// Use for calculate real value
-#define TEMP4_OFFSET_F32				    // Use for calculate real value
+#define TEMP4_GAIN_F32						1.0 // Use for calculate real value
+#define TEMP4_OFFSET_F32				    0.0 // Use for calculate real value
 
-#define HUM1_GAIN_F32						// Use for calculate real value
-#define HUM1_OFFSET_F32					    // Use for calculate real value
+#define HUM1_GAIN_F32						1.0 // Use for calculate real value
+#define HUM1_OFFSET_F32					    0.0 // Use for calculate real value
 
-#define HUM2_GAIN_F32						// Use for calculate real value
-#define HUM2_OFFSET_F32					    // Use for calculate real value
+#define HUM2_GAIN_F32						1.0 // Use for calculate real value
+#define HUM2_OFFSET_F32					    0.0 // Use for calculate real value
 
-#define HUM3_GAIN_F32						// Use for calculate real value
-#define HUM3_OFFSET_F32					    // Use for calculate real value
+#define HUM3_GAIN_F32						1.0 // Use for calculate real value
+#define HUM3_OFFSET_F32					    0.0 // Use for calculate real value
 
-#define HUM4_GAIN_F32						// Use for calculate real value
-#define HUM4_OFFSET_F32					    // Use for calculate real value
+#define HUM4_GAIN_F32						1.0 // Use for calculate real value
+#define HUM4_OFFSET_F32					    0.0 // Use for calculate real value
 
 #define VOL1_HIGH_LIMIT_HARD                112.2f         
 #define VOL1_HIGH_LIMIT_SOFT                95.0f
@@ -190,14 +190,14 @@ typedef enum {
 } locker_id_e;
 
 typedef enum {
-    EMETER_CHANNEL_1 = 0,
-    EMETER_CHANNEL_2 = 1,
-    EMETER_CHANNEL_3 = 2,
-    EMETER_CHANNEL_4 = 3,
-    EMETER_CHANNEL_5 = 4,
-    EMETER_CHANNEL_6 = 5,
-    EMETER_CHANNEL_7 = 6,
-    EMETER_CHANNEL_8 = 7,
+    EMETER_CUR_1 = 0,
+    EMETER_CUR_2 = 1,
+    EMETER_CUR_3 = 2,
+    EMETER_CUR_4 = 3,
+    EMETER_VOL_1 = 4,
+    EMETER_VOL_2 = 5,
+    EMETER_VOL_3 = 6,
+    EMETER_VOL_4 = 7,
     EMETER_CHANNEL_ID_MAX
 } emeter_channel_id_e;
 
@@ -240,8 +240,8 @@ typedef struct {
 } state_door_stt_t;
 
 typedef struct {
-    q15_t value_15[EMETER_CHANNEL_ID_MAX];
-} meas_emeter_value_t;
+    q15_t value_q15[EMETER_CHANNEL_ID_MAX];
+} meas_emeter_t;
 
 typedef struct {
     charger_stt_e status;

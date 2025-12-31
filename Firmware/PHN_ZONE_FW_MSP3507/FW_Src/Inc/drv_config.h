@@ -47,6 +47,9 @@
 #define SAMPLE_FREQ                 10000U                      // Unit: Hz
 #define SAMPLE_TIME                 1.0f/SAMPLE_FREQ            // Unit: s
 
+#define ADC_RESOLUTION              12
+#define EMETER_ADC_RESOLUTION       8
+
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
 * ------------------------------
@@ -132,8 +135,20 @@ typedef enum {
 } spi_id_e;
 
 typedef enum {
-    ADC_ALL = 0
+    ADC_TEMP1 = 0,
+    ADC_TEMP2 = 1,
+    ADC_TEMP3 = 2,
+    ADC_TEMP4 = 3,
+    ADC_HUMI1 = 4,
+    ADC_HUMI2 = 5,
+    ADC_HUMI3 = 6,
+    ADC_HUMI4 = 7,
+    ADC_ID_MAX
 } adc_id_e;
+
+typedef struct {
+    q15_t value_q15[ADC_ID_MAX];
+} meas_adc_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
