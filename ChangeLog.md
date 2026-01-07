@@ -1,7 +1,9 @@
 # ChangeLog
-| STT | Ngày thay đổi | Phiên bản Firmware  | Nội dung cập nhật                                                          | Người thực hiện   | Status   |
-|-----|---------------|---------------------|----------------------------------------------------------------------------|-------------------|----------|
-| 1   | 24/12/2025    | v0.0.1              | Khởi tạo folder code cho dự án Phoenix - Zone                              | Nguyễn Quốc Uy    | Active   |
+| STT | Ngày thay đổi | Phiên bản Firmware  | Nội dung cập nhật                                                          | Người thực hiện   | Status     |
+|-----|---------------|---------------------|----------------------------------------------------------------------------|-------------------|------------|
+| 1   | 24/12/2025    | v0.0.1              | Khởi tạo folder code cho dự án Phoenix - Zone                              | Nguyễn Quốc Uy    | Obsoleted  |
+| 2   | 07/01/2026    | v0.0.2              | Khởi tạo file drv_config.h                                                 | Nguyễn Quốc Uy    | Active     |
+
 
 
 
