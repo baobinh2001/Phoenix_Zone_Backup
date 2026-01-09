@@ -41,8 +41,9 @@
 #include "ti_msp_dl_config.h"
 
 DL_TimerG_backupConfig gFAN1Backup;
-DL_TimerA_backupConfig gFAN2Backup;
+DL_TimerG_backupConfig gFAN2Backup;
 DL_TimerA_backupConfig gFAN3_4Backup;
+DL_TimerA_backupConfig gTIMER_ISRBackup;
 DL_SPI_backupConfig gSPI_COMMBackup;
 DL_MCAN_backupConfig gCAN_CHG_BATBackup;
 DL_MCAN_backupConfig gCAN_GWBackup;
@@ -60,6 +61,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_init(void)
     SYSCFG_DL_FAN1_init();
     SYSCFG_DL_FAN2_init();
     SYSCFG_DL_FAN3_4_init();
+    SYSCFG_DL_TIMER_ISR_init();
     SYSCFG_DL_UART_RS485_init();
     SYSCFG_DL_UART_DEBUG_init();
     SYSCFG_DL_SPI_COMM_init();
@@ -71,6 +73,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_init(void)
 	gFAN1Backup.backupRdy 	= false;
 	gFAN2Backup.backupRdy 	= false;
 	gFAN3_4Backup.backupRdy 	= false;
+	gTIMER_ISRBackup.backupRdy 	= false;
 
 	gSPI_COMMBackup.backupRdy 	= false;
 	gCAN_CHG_BATBackup.backupRdy 	= false;
@@ -86,8 +89,9 @@ SYSCONFIG_WEAK bool SYSCFG_DL_saveConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerG_saveConfiguration(FAN1_INST, &gFAN1Backup);
-	retStatus &= DL_TimerA_saveConfiguration(FAN2_INST, &gFAN2Backup);
+	retStatus &= DL_TimerG_saveConfiguration(FAN2_INST, &gFAN2Backup);
 	retStatus &= DL_TimerA_saveConfiguration(FAN3_4_INST, &gFAN3_4Backup);
+	retStatus &= DL_TimerA_saveConfiguration(TIMER_ISR_INST, &gTIMER_ISRBackup);
 	retStatus &= DL_SPI_saveConfiguration(SPI_COMM_INST, &gSPI_COMMBackup);
 	retStatus &= DL_MCAN_saveConfiguration(CAN_CHG_BAT_INST, &gCAN_CHG_BATBackup);
 	retStatus &= DL_MCAN_saveConfiguration(CAN_GW_INST, &gCAN_GWBackup);
@@ -101,8 +105,9 @@ SYSCONFIG_WEAK bool SYSCFG_DL_restoreConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerG_restoreConfiguration(FAN1_INST, &gFAN1Backup, false);
-	retStatus &= DL_TimerA_restoreConfiguration(FAN2_INST, &gFAN2Backup, false);
+	retStatus &= DL_TimerG_restoreConfiguration(FAN2_INST, &gFAN2Backup, false);
 	retStatus &= DL_TimerA_restoreConfiguration(FAN3_4_INST, &gFAN3_4Backup, false);
+	retStatus &= DL_TimerA_restoreConfiguration(TIMER_ISR_INST, &gTIMER_ISRBackup, false);
 	retStatus &= DL_SPI_restoreConfiguration(SPI_COMM_INST, &gSPI_COMMBackup);
 	retStatus &= DL_MCAN_restoreConfiguration(CAN_CHG_BAT_INST, &gCAN_CHG_BATBackup);
 	retStatus &= DL_MCAN_restoreConfiguration(CAN_GW_INST, &gCAN_GWBackup);
@@ -115,8 +120,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
     DL_GPIO_reset(GPIOA);
     DL_GPIO_reset(GPIOB);
     DL_TimerG_reset(FAN1_INST);
-    DL_TimerA_reset(FAN2_INST);
+    DL_TimerG_reset(FAN2_INST);
     DL_TimerA_reset(FAN3_4_INST);
+    DL_TimerA_reset(TIMER_ISR_INST);
     DL_UART_Main_reset(UART_RS485_INST);
     DL_UART_Main_reset(UART_DEBUG_INST);
     DL_SPI_reset(SPI_COMM_INST);
@@ -128,8 +134,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
     DL_GPIO_enablePower(GPIOA);
     DL_GPIO_enablePower(GPIOB);
     DL_TimerG_enablePower(FAN1_INST);
-    DL_TimerA_enablePower(FAN2_INST);
+    DL_TimerG_enablePower(FAN2_INST);
     DL_TimerA_enablePower(FAN3_4_INST);
+    DL_TimerA_enablePower(TIMER_ISR_INST);
     DL_UART_Main_enablePower(UART_RS485_INST);
     DL_UART_Main_enablePower(UART_DEBUG_INST);
     DL_SPI_enablePower(SPI_COMM_INST);
@@ -173,102 +180,102 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
     DL_GPIO_initPeripheralOutputFunction(
         GPIO_SPI_COMM_IOMUX_CS0, GPIO_SPI_COMM_IOMUX_CS0_FUNC);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_MCU_RL2_IOMUX);
+    DL_GPIO_initDigitalOutput(CTRL_RL_CTRL_RL_L1_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_MCU_RL1_IOMUX);
+    DL_GPIO_initDigitalOutput(CTRL_RL_CTRL_RL_L2_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_DL_4_R_IOMUX);
+    DL_GPIO_initDigitalOutput(CTRL_RL_CTRL_RL_L3_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_DL_4_G_IOMUX);
+    DL_GPIO_initDigitalOutput(CTRL_RL_CTRL_RL_L4_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_DL_3_R_IOMUX);
+    DL_GPIO_initDigitalOutput(DL_DL_1_G_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_UPPER_DL_3_G_IOMUX);
+    DL_GPIO_initDigitalOutput(DL_DL_1_R_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_LOWER_DL_2_R_IOMUX);
+    DL_GPIO_initDigitalOutput(DL_DL_2_G_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_LOWER_DL_2_G_IOMUX);
+    DL_GPIO_initDigitalOutput(DL_DL_2_R_IOMUX);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_LOWER_CTRL_RL_L1_IOMUX);
+    DL_GPIO_initDigitalOutput(DL_DL_3_G_IOMUX);
 
-    DL_GPIO_initDigitalInputFeatures(GPIO_A_LOWER_LOCK_STT_03_IOMUX,
+    DL_GPIO_initDigitalOutput(DL_DL_3_R_IOMUX);
+
+    DL_GPIO_initDigitalOutput(DL_DL_4_G_IOMUX);
+
+    DL_GPIO_initDigitalOutput(DL_DL_4_R_IOMUX);
+
+    DL_GPIO_initDigitalOutput(RS485_GPIO_DE_IOMUX);
+
+    DL_GPIO_initDigitalOutput(RS485_GPIO_RE_IOMUX);
+
+    DL_GPIO_initDigitalInputFeatures(LOCK_STT_LOCK_STT_01_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
-    DL_GPIO_initDigitalOutput(GPIO_A_LOWER_LOCK_STT_02_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_A_LOWER_LOCK_STT_01_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_UPPER_GPIO_DE_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_UPPER_MCU_LED1_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_UPPER_GPIO_RE_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_DL_1_R_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_DL_1_G_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_CTRL_RL_L2_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_CTRL_RL_L3_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_CTRL_RL_L4_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_MCU_LED2_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_MCU_RL4_IOMUX);
-
-    DL_GPIO_initDigitalOutput(GPIO_B_LOWER_MCU_RL3_IOMUX);
-
-    DL_GPIO_initDigitalInputFeatures(GPIO_B_LOWER_LOCK_STT_04_IOMUX,
+    DL_GPIO_initDigitalInputFeatures(LOCK_STT_LOCK_STT_02_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
-    DL_GPIO_clearPins(GPIOA, GPIO_A_UPPER_MCU_RL2_PIN |
-		GPIO_A_UPPER_MCU_RL1_PIN |
-		GPIO_A_UPPER_DL_4_R_PIN |
-		GPIO_A_UPPER_DL_4_G_PIN |
-		GPIO_A_UPPER_DL_3_R_PIN |
-		GPIO_A_UPPER_DL_3_G_PIN |
-		GPIO_A_LOWER_DL_2_R_PIN |
-		GPIO_A_LOWER_DL_2_G_PIN |
-		GPIO_A_LOWER_CTRL_RL_L1_PIN |
-		GPIO_A_LOWER_LOCK_STT_02_PIN |
-		GPIO_A_LOWER_LOCK_STT_01_PIN);
-    DL_GPIO_enableOutput(GPIOA, GPIO_A_UPPER_MCU_RL2_PIN |
-		GPIO_A_UPPER_MCU_RL1_PIN |
-		GPIO_A_UPPER_DL_4_R_PIN |
-		GPIO_A_UPPER_DL_4_G_PIN |
-		GPIO_A_UPPER_DL_3_R_PIN |
-		GPIO_A_UPPER_DL_3_G_PIN |
-		GPIO_A_LOWER_DL_2_R_PIN |
-		GPIO_A_LOWER_DL_2_G_PIN |
-		GPIO_A_LOWER_CTRL_RL_L1_PIN |
-		GPIO_A_LOWER_LOCK_STT_02_PIN |
-		GPIO_A_LOWER_LOCK_STT_01_PIN);
-    DL_GPIO_clearPins(GPIOB, GPIO_B_UPPER_GPIO_DE_PIN |
-		GPIO_B_UPPER_MCU_LED1_PIN |
-		GPIO_B_UPPER_GPIO_RE_PIN |
-		GPIO_B_LOWER_DL_1_R_PIN |
-		GPIO_B_LOWER_DL_1_G_PIN |
-		GPIO_B_LOWER_CTRL_RL_L2_PIN |
-		GPIO_B_LOWER_CTRL_RL_L3_PIN |
-		GPIO_B_LOWER_CTRL_RL_L4_PIN |
-		GPIO_B_LOWER_MCU_LED2_PIN |
-		GPIO_B_LOWER_MCU_RL4_PIN |
-		GPIO_B_LOWER_MCU_RL3_PIN);
-    DL_GPIO_enableOutput(GPIOB, GPIO_B_UPPER_GPIO_DE_PIN |
-		GPIO_B_UPPER_MCU_LED1_PIN |
-		GPIO_B_UPPER_GPIO_RE_PIN |
-		GPIO_B_LOWER_DL_1_R_PIN |
-		GPIO_B_LOWER_DL_1_G_PIN |
-		GPIO_B_LOWER_CTRL_RL_L2_PIN |
-		GPIO_B_LOWER_CTRL_RL_L3_PIN |
-		GPIO_B_LOWER_CTRL_RL_L4_PIN |
-		GPIO_B_LOWER_MCU_LED2_PIN |
-		GPIO_B_LOWER_MCU_RL4_PIN |
-		GPIO_B_LOWER_MCU_RL3_PIN);
+    DL_GPIO_initDigitalInputFeatures(LOCK_STT_LOCK_STT_03_IOMUX,
+		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
+		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
+
+    DL_GPIO_initDigitalInputFeatures(LOCK_STT_LOCK_STT_04_IOMUX,
+		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
+		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
+
+    DL_GPIO_initDigitalOutput(MCU_LED_MCU_LED_1_IOMUX);
+
+    DL_GPIO_initDigitalOutput(MCU_LED_MCU_LED_2_IOMUX);
+
+    DL_GPIO_initDigitalOutput(MCU_RL_MCU_RL1_IOMUX);
+
+    DL_GPIO_initDigitalOutput(MCU_RL_MCU_RL2_IOMUX);
+
+    DL_GPIO_initDigitalOutput(MCU_RL_MCU_RL3_IOMUX);
+
+    DL_GPIO_initDigitalOutput(MCU_RL_MCU_RL4_IOMUX);
+
+    DL_GPIO_clearPins(GPIOA, CTRL_RL_CTRL_RL_L1_PIN |
+		DL_DL_2_G_PIN |
+		DL_DL_2_R_PIN |
+		DL_DL_3_G_PIN |
+		DL_DL_3_R_PIN |
+		DL_DL_4_G_PIN |
+		DL_DL_4_R_PIN |
+		MCU_RL_MCU_RL1_PIN |
+		MCU_RL_MCU_RL2_PIN);
+    DL_GPIO_enableOutput(GPIOA, CTRL_RL_CTRL_RL_L1_PIN |
+		DL_DL_2_G_PIN |
+		DL_DL_2_R_PIN |
+		DL_DL_3_G_PIN |
+		DL_DL_3_R_PIN |
+		DL_DL_4_G_PIN |
+		DL_DL_4_R_PIN |
+		MCU_RL_MCU_RL1_PIN |
+		MCU_RL_MCU_RL2_PIN);
+    DL_GPIO_clearPins(GPIOB, CTRL_RL_CTRL_RL_L2_PIN |
+		CTRL_RL_CTRL_RL_L3_PIN |
+		CTRL_RL_CTRL_RL_L4_PIN |
+		DL_DL_1_G_PIN |
+		DL_DL_1_R_PIN |
+		RS485_GPIO_DE_PIN |
+		RS485_GPIO_RE_PIN |
+		MCU_LED_MCU_LED_1_PIN |
+		MCU_LED_MCU_LED_2_PIN |
+		MCU_RL_MCU_RL3_PIN |
+		MCU_RL_MCU_RL4_PIN);
+    DL_GPIO_enableOutput(GPIOB, CTRL_RL_CTRL_RL_L2_PIN |
+		CTRL_RL_CTRL_RL_L3_PIN |
+		CTRL_RL_CTRL_RL_L4_PIN |
+		DL_DL_1_G_PIN |
+		DL_DL_1_R_PIN |
+		RS485_GPIO_DE_PIN |
+		RS485_GPIO_RE_PIN |
+		MCU_LED_MCU_LED_1_PIN |
+		MCU_LED_MCU_LED_2_PIN |
+		MCU_RL_MCU_RL3_PIN |
+		MCU_RL_MCU_RL4_PIN);
 
     DL_GPIO_initPeripheralOutputFunction(
         GPIO_CAN_CHG_BAT_IOMUX_CAN_TX, GPIO_CAN_CHG_BAT_IOMUX_CAN_TX_FUNC);
@@ -282,27 +289,43 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 }
 
 
-
+static const DL_SYSCTL_SYSPLLConfig gSYSPLLConfig = {
+    .inputFreq              = DL_SYSCTL_SYSPLL_INPUT_FREQ_16_32_MHZ,
+	.rDivClk2x              = 1,
+	.rDivClk1               = 1,
+	.rDivClk0               = 0,
+	.enableCLK2x            = DL_SYSCTL_SYSPLL_CLK2X_DISABLE,
+	.enableCLK1             = DL_SYSCTL_SYSPLL_CLK1_ENABLE,
+	.enableCLK0             = DL_SYSCTL_SYSPLL_CLK0_ENABLE,
+	.sysPLLMCLK             = DL_SYSCTL_SYSPLL_MCLK_CLK0,
+	.sysPLLRef              = DL_SYSCTL_SYSPLL_REF_HFCLK,
+	.qDiv                   = 7,
+	.pDiv                   = DL_SYSCTL_SYSPLL_PDIV_1
+};
 SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
 {
 
 	//Low Power Mode is configured to be SLEEP0
     DL_SYSCTL_setBORThreshold(DL_SYSCTL_BOR_THRESHOLD_LEVEL_0);
+    DL_SYSCTL_setFlashWaitState(DL_SYSCTL_FLASH_WAIT_STATE_2);
 
     
 	DL_SYSCTL_setSYSOSCFreq(DL_SYSCTL_SYSOSC_FREQ_BASE);
 	/* Set default configuration */
 	DL_SYSCTL_disableHFXT();
 	DL_SYSCTL_disableSYSPLL();
-    DL_SYSCTL_setHFCLKSourceHFXTParams(DL_SYSCTL_HFXT_RANGE_32_48_MHZ,0, false);
+    DL_SYSCTL_setHFCLKSourceHFXTParams(DL_SYSCTL_HFXT_RANGE_16_32_MHZ,0, false);
+    DL_SYSCTL_configSYSPLL((DL_SYSCTL_SYSPLLConfig *) &gSYSPLLConfig);
+    DL_SYSCTL_setULPCLKDivider(DL_SYSCTL_ULPCLK_DIV_2);
+    DL_SYSCTL_setMCLKSource(SYSOSC, HSCLK, DL_SYSCTL_HSCLK_SOURCE_SYSPLL);
 
 }
 
 
 /*
- * Timer clock configuration to be sourced by  / 1 (32000000 Hz)
+ * Timer clock configuration to be sourced by  / 1 (80000000 Hz)
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
- *   32000000 Hz = 32000000 Hz / (1 * (0 + 1))
+ *   80000000 Hz = 80000000 Hz / (1 * (0 + 1))
  */
 static const DL_TimerG_ClockConfig gFAN1ClockConfig = {
     .clockSel = DL_TIMER_CLOCK_BUSCLK,
@@ -348,13 +371,13 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN1_init(void) {
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
  *   32768 Hz = 32768 Hz / (1 * (0 + 1))
  */
-static const DL_TimerA_ClockConfig gFAN2ClockConfig = {
+static const DL_TimerG_ClockConfig gFAN2ClockConfig = {
     .clockSel = DL_TIMER_CLOCK_LFCLK,
     .divideRatio = DL_TIMER_CLOCK_DIVIDE_1,
     .prescale = 0U
 };
 
-static const DL_TimerA_PWMConfig gFAN2Config = {
+static const DL_TimerG_PWMConfig gFAN2Config = {
     .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN,
     .period = 32,
     .isTimerWithFourCC = false,
@@ -363,34 +386,34 @@ static const DL_TimerA_PWMConfig gFAN2Config = {
 
 SYSCONFIG_WEAK void SYSCFG_DL_FAN2_init(void) {
 
-    DL_TimerA_setClockConfig(
-        FAN2_INST, (DL_TimerA_ClockConfig *) &gFAN2ClockConfig);
+    DL_TimerG_setClockConfig(
+        FAN2_INST, (DL_TimerG_ClockConfig *) &gFAN2ClockConfig);
 
-    DL_TimerA_initPWMMode(
-        FAN2_INST, (DL_TimerA_PWMConfig *) &gFAN2Config);
+    DL_TimerG_initPWMMode(
+        FAN2_INST, (DL_TimerG_PWMConfig *) &gFAN2Config);
 
     // Set Counter control to the smallest CC index being used
-    DL_TimerA_setCounterControl(FAN2_INST,DL_TIMER_CZC_CCCTL0_ZCOND,DL_TIMER_CAC_CCCTL0_ACOND,DL_TIMER_CLC_CCCTL0_LCOND);
+    DL_TimerG_setCounterControl(FAN2_INST,DL_TIMER_CZC_CCCTL0_ZCOND,DL_TIMER_CAC_CCCTL0_ACOND,DL_TIMER_CLC_CCCTL0_LCOND);
 
-    DL_TimerA_setCaptureCompareOutCtl(FAN2_INST, DL_TIMER_CC_OCTL_INIT_VAL_LOW,
+    DL_TimerG_setCaptureCompareOutCtl(FAN2_INST, DL_TIMER_CC_OCTL_INIT_VAL_LOW,
 		DL_TIMER_CC_OCTL_INV_OUT_DISABLED, DL_TIMER_CC_OCTL_SRC_FUNCVAL,
-		DL_TIMERA_CAPTURE_COMPARE_0_INDEX);
+		DL_TIMERG_CAPTURE_COMPARE_0_INDEX);
 
-    DL_TimerA_setCaptCompUpdateMethod(FAN2_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERA_CAPTURE_COMPARE_0_INDEX);
-    DL_TimerA_setCaptureCompareValue(FAN2_INST, 24, DL_TIMER_CC_0_INDEX);
+    DL_TimerG_setCaptCompUpdateMethod(FAN2_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERG_CAPTURE_COMPARE_0_INDEX);
+    DL_TimerG_setCaptureCompareValue(FAN2_INST, 24, DL_TIMER_CC_0_INDEX);
 
-    DL_TimerA_enableClock(FAN2_INST);
+    DL_TimerG_enableClock(FAN2_INST);
 
 
     
-    DL_TimerA_setCCPDirection(FAN2_INST , DL_TIMER_CC0_OUTPUT );
+    DL_TimerG_setCCPDirection(FAN2_INST , DL_TIMER_CC0_OUTPUT );
 
 
 }
 /*
- * Timer clock configuration to be sourced by  / 1 (32000000 Hz)
+ * Timer clock configuration to be sourced by  / 1 (80000000 Hz)
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
- *   32000000 Hz = 32000000 Hz / (1 * (0 + 1))
+ *   80000000 Hz = 80000000 Hz / (1 * (0 + 1))
  */
 static const DL_TimerA_ClockConfig gFAN3_4ClockConfig = {
     .clockSel = DL_TIMER_CLOCK_BUSCLK,
@@ -440,6 +463,46 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN3_4_init(void) {
 }
 
 
+
+/*
+ * Timer clock configuration to be sourced by BUSCLK /  (80000000 Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   80000000 Hz = 80000000 Hz / (1 * (0 + 1))
+ */
+static const DL_TimerA_ClockConfig gTIMER_ISRClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_BUSCLK,
+    .divideRatio = DL_TIMER_CLOCK_DIVIDE_1,
+    .prescale    = 0U,
+};
+
+/*
+ * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
+ * TIMER_ISR_INST_LOAD_VALUE = (100 us * 80000000 Hz) - 1
+ */
+static const DL_TimerA_TimerConfig gTIMER_ISRTimerConfig = {
+    .period     = TIMER_ISR_INST_LOAD_VALUE,
+    .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC_UP,
+    .startTimer = DL_TIMER_START,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_TIMER_ISR_init(void) {
+
+    DL_TimerA_setClockConfig(TIMER_ISR_INST,
+        (DL_TimerA_ClockConfig *) &gTIMER_ISRClockConfig);
+
+    DL_TimerA_initTimerMode(TIMER_ISR_INST,
+        (DL_TimerA_TimerConfig *) &gTIMER_ISRTimerConfig);
+    DL_TimerA_enableInterrupt(TIMER_ISR_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(TIMER_ISR_INST_INT_IRQN, 1);
+    DL_TimerA_enableClock(TIMER_ISR_INST);
+
+
+
+
+
+}
+
+
 static const DL_UART_Main_ClockConfig gUART_RS485ClockConfig = {
     .clockSel    = DL_UART_MAIN_CLOCK_BUSCLK,
     .divideRatio = DL_UART_MAIN_CLOCK_DIVIDE_RATIO_1
@@ -462,10 +525,10 @@ SYSCONFIG_WEAK void SYSCFG_DL_UART_RS485_init(void)
     /*
      * Configure baud rate by setting oversampling and baud rate divisors.
      *  Target baud rate: 9600
-     *  Actual baud rate: 9600.24
+     *  Actual baud rate: 9599.81
      */
     DL_UART_Main_setOversampling(UART_RS485_INST, DL_UART_OVERSAMPLING_RATE_16X);
-    DL_UART_Main_setBaudRateDivisor(UART_RS485_INST, UART_RS485_IBRD_32_MHZ_9600_BAUD, UART_RS485_FBRD_32_MHZ_9600_BAUD);
+    DL_UART_Main_setBaudRateDivisor(UART_RS485_INST, UART_RS485_IBRD_40_MHZ_9600_BAUD, UART_RS485_FBRD_40_MHZ_9600_BAUD);
 
 
 
@@ -493,10 +556,10 @@ SYSCONFIG_WEAK void SYSCFG_DL_UART_DEBUG_init(void)
     /*
      * Configure baud rate by setting oversampling and baud rate divisors.
      *  Target baud rate: 9600
-     *  Actual baud rate: 9600.24
+     *  Actual baud rate: 9599.81
      */
     DL_UART_Main_setOversampling(UART_DEBUG_INST, DL_UART_OVERSAMPLING_RATE_16X);
-    DL_UART_Main_setBaudRateDivisor(UART_DEBUG_INST, UART_DEBUG_IBRD_32_MHZ_9600_BAUD, UART_DEBUG_FBRD_32_MHZ_9600_BAUD);
+    DL_UART_Main_setBaudRateDivisor(UART_DEBUG_INST, UART_DEBUG_IBRD_40_MHZ_9600_BAUD, UART_DEBUG_FBRD_40_MHZ_9600_BAUD);
 
 
 
@@ -526,9 +589,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_SPI_COMM_init(void) {
     /*
      * Set the bit rate clock divider to generate the serial output clock
      *     outputBitRate = (spiInputClock) / ((1 + SCR) * 2)
-     *     8000000 = (32000000)/((1 + 1) * 2)
+     *     8000000 = (80000000)/((1 + 4) * 2)
      */
-    DL_SPI_setBitRateSerialClockDivider(SPI_COMM_INST, 1);
+    DL_SPI_setBitRateSerialClockDivider(SPI_COMM_INST, 4);
     /* Set RX and TX FIFO threshold levels */
     DL_SPI_setFIFOThreshold(SPI_COMM_INST, DL_SPI_RX_FIFO_LEVEL_1_2_FULL, DL_SPI_TX_FIFO_LEVEL_1_2_EMPTY);
 
@@ -584,7 +647,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_ADC0_init(void)
 }
 
 static const DL_MCAN_ClockConfig gCAN_CHG_BATClockConf = {
-    .clockSel = DL_MCAN_FCLK_HFCLK,
+    .clockSel = DL_MCAN_FCLK_SYSPLLCLK1,
     .divider  = DL_MCAN_FCLK_DIV_1,
 };
 
@@ -725,7 +788,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_CAN_CHG_BAT_init(void) {
 
 }
 static const DL_MCAN_ClockConfig gCAN_GWClockConf = {
-    .clockSel = DL_MCAN_FCLK_HFCLK,
+    .clockSel = DL_MCAN_FCLK_SYSPLLCLK1,
     .divider  = DL_MCAN_FCLK_DIV_1,
 };
 

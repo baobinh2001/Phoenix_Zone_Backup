@@ -6,4 +6,6 @@
 *.xml
 *.opt
 *.map
+*.o
+*.out
 makefile
