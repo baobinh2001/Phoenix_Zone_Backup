@@ -78,7 +78,7 @@ extern "C" {
 #define GPIO_HFXIN_IOMUX                                         (IOMUX_PINCM10)
 #define GPIO_HFXOUT_PIN                                            DL_GPIO_PIN_6
 #define GPIO_HFXOUT_IOMUX                                        (IOMUX_PINCM11)
-#define CPUCLK_FREQ                                                     32000000
+#define CPUCLK_FREQ                                                     80000000
 
 
 
@@ -86,7 +86,7 @@ extern "C" {
 #define FAN1_INST                                                          TIMG7
 #define FAN1_INST_IRQHandler                                    TIMG7_IRQHandler
 #define FAN1_INST_INT_IRQN                                      (TIMG7_INT_IRQn)
-#define FAN1_INST_CLK_FREQ                                              32000000
+#define FAN1_INST_CLK_FREQ                                              80000000
 /* GPIO defines for channel 1 */
 #define GPIO_FAN1_C1_PORT                                                  GPIOA
 #define GPIO_FAN1_C1_PIN                                           DL_GPIO_PIN_7
@@ -95,22 +95,22 @@ extern "C" {
 #define GPIO_FAN1_C1_IDX                                     DL_TIMER_CC_1_INDEX
 
 /* Defines for FAN2 */
-#define FAN2_INST                                                          TIMA1
-#define FAN2_INST_IRQHandler                                    TIMA1_IRQHandler
-#define FAN2_INST_INT_IRQN                                      (TIMA1_INT_IRQn)
+#define FAN2_INST                                                          TIMG6
+#define FAN2_INST_IRQHandler                                    TIMG6_IRQHandler
+#define FAN2_INST_INT_IRQN                                      (TIMG6_INT_IRQn)
 #define FAN2_INST_CLK_FREQ                                                 32768
 /* GPIO defines for channel 0 */
 #define GPIO_FAN2_C0_PORT                                                  GPIOB
 #define GPIO_FAN2_C0_PIN                                           DL_GPIO_PIN_2
 #define GPIO_FAN2_C0_IOMUX                                       (IOMUX_PINCM15)
-#define GPIO_FAN2_C0_IOMUX_FUNC                      IOMUX_PINCM15_PF_TIMA1_CCP0
+#define GPIO_FAN2_C0_IOMUX_FUNC                      IOMUX_PINCM15_PF_TIMG6_CCP0
 #define GPIO_FAN2_C0_IDX                                     DL_TIMER_CC_0_INDEX
 
 /* Defines for FAN3_4 */
 #define FAN3_4_INST                                                        TIMA0
 #define FAN3_4_INST_IRQHandler                                  TIMA0_IRQHandler
 #define FAN3_4_INST_INT_IRQN                                    (TIMA0_INT_IRQn)
-#define FAN3_4_INST_CLK_FREQ                                            32000000
+#define FAN3_4_INST_CLK_FREQ                                            80000000
 /* GPIO defines for channel 0 */
 #define GPIO_FAN3_4_C0_PORT                                                GPIOB
 #define GPIO_FAN3_4_C0_PIN                                         DL_GPIO_PIN_3
@@ -126,9 +126,17 @@ extern "C" {
 
 
 
+/* Defines for TIMER_ISR */
+#define TIMER_ISR_INST                                                   (TIMA1)
+#define TIMER_ISR_INST_IRQHandler                               TIMA1_IRQHandler
+#define TIMER_ISR_INST_INT_IRQN                                 (TIMA1_INT_IRQn)
+#define TIMER_ISR_INST_LOAD_VALUE                                        (7999U)
+
+
+
 /* Defines for UART_RS485 */
 #define UART_RS485_INST                                                    UART7
-#define UART_RS485_INST_FREQUENCY                                       32000000
+#define UART_RS485_INST_FREQUENCY                                       40000000
 #define UART_RS485_INST_IRQHandler                              UART7_IRQHandler
 #define UART_RS485_INST_INT_IRQN                                  UART7_INT_IRQn
 #define GPIO_UART_RS485_RX_PORT                                            GPIOA
@@ -140,11 +148,11 @@ extern "C" {
 #define GPIO_UART_RS485_IOMUX_RX_FUNC                  IOMUX_PINCM54_PF_UART7_RX
 #define GPIO_UART_RS485_IOMUX_TX_FUNC                  IOMUX_PINCM53_PF_UART7_TX
 #define UART_RS485_BAUD_RATE                                              (9600)
-#define UART_RS485_IBRD_32_MHZ_9600_BAUD                                   (208)
-#define UART_RS485_FBRD_32_MHZ_9600_BAUD                                    (21)
+#define UART_RS485_IBRD_40_MHZ_9600_BAUD                                   (260)
+#define UART_RS485_FBRD_40_MHZ_9600_BAUD                                    (27)
 /* Defines for UART_DEBUG */
 #define UART_DEBUG_INST                                                    UART1
-#define UART_DEBUG_INST_FREQUENCY                                       32000000
+#define UART_DEBUG_INST_FREQUENCY                                       40000000
 #define UART_DEBUG_INST_IRQHandler                              UART1_IRQHandler
 #define UART_DEBUG_INST_INT_IRQN                                  UART1_INT_IRQn
 #define GPIO_UART_DEBUG_RX_PORT                                            GPIOA
@@ -156,8 +164,8 @@ extern "C" {
 #define GPIO_UART_DEBUG_IOMUX_RX_FUNC                  IOMUX_PINCM40_PF_UART1_RX
 #define GPIO_UART_DEBUG_IOMUX_TX_FUNC                  IOMUX_PINCM39_PF_UART1_TX
 #define UART_DEBUG_BAUD_RATE                                              (9600)
-#define UART_DEBUG_IBRD_32_MHZ_9600_BAUD                                   (208)
-#define UART_DEBUG_FBRD_32_MHZ_9600_BAUD                                    (21)
+#define UART_DEBUG_IBRD_40_MHZ_9600_BAUD                                   (260)
+#define UART_DEBUG_FBRD_40_MHZ_9600_BAUD                                    (27)
 
 
 
@@ -246,90 +254,104 @@ extern "C" {
 
 
 
-/* Port definition for Pin Group GPIO_A_UPPER */
-#define GPIO_A_UPPER_PORT                                                (GPIOA)
-
-/* Defines for MCU_RL2: GPIOA.21 with pinCMx 46 on package pin 17 */
-#define GPIO_A_UPPER_MCU_RL2_PIN                                (DL_GPIO_PIN_21)
-#define GPIO_A_UPPER_MCU_RL2_IOMUX                               (IOMUX_PINCM46)
-/* Defines for MCU_RL1: GPIOA.22 with pinCMx 47 on package pin 18 */
-#define GPIO_A_UPPER_MCU_RL1_PIN                                (DL_GPIO_PIN_22)
-#define GPIO_A_UPPER_MCU_RL1_IOMUX                               (IOMUX_PINCM47)
-/* Defines for DL_4_R: GPIOA.28 with pinCMx 3 on package pin 35 */
-#define GPIO_A_UPPER_DL_4_R_PIN                                 (DL_GPIO_PIN_28)
-#define GPIO_A_UPPER_DL_4_R_IOMUX                                 (IOMUX_PINCM3)
-/* Defines for DL_4_G: GPIOA.29 with pinCMx 4 on package pin 36 */
-#define GPIO_A_UPPER_DL_4_G_PIN                                 (DL_GPIO_PIN_29)
-#define GPIO_A_UPPER_DL_4_G_IOMUX                                 (IOMUX_PINCM4)
-/* Defines for DL_3_R: GPIOA.30 with pinCMx 5 on package pin 37 */
-#define GPIO_A_UPPER_DL_3_R_PIN                                 (DL_GPIO_PIN_30)
-#define GPIO_A_UPPER_DL_3_R_IOMUX                                 (IOMUX_PINCM5)
-/* Defines for DL_3_G: GPIOA.31 with pinCMx 6 on package pin 39 */
-#define GPIO_A_UPPER_DL_3_G_PIN                                 (DL_GPIO_PIN_31)
-#define GPIO_A_UPPER_DL_3_G_IOMUX                                 (IOMUX_PINCM6)
-/* Port definition for Pin Group GPIO_A_LOWER */
-#define GPIO_A_LOWER_PORT                                                (GPIOA)
-
-/* Defines for DL_2_R: GPIOA.3 with pinCMx 8 on package pin 43 */
-#define GPIO_A_LOWER_DL_2_R_PIN                                  (DL_GPIO_PIN_3)
-#define GPIO_A_LOWER_DL_2_R_IOMUX                                 (IOMUX_PINCM8)
-/* Defines for DL_2_G: GPIOA.4 with pinCMx 9 on package pin 44 */
-#define GPIO_A_LOWER_DL_2_G_PIN                                  (DL_GPIO_PIN_4)
-#define GPIO_A_LOWER_DL_2_G_IOMUX                                 (IOMUX_PINCM9)
 /* Defines for CTRL_RL_L1: GPIOA.9 with pinCMx 20 on package pin 55 */
-#define GPIO_A_LOWER_CTRL_RL_L1_PIN                              (DL_GPIO_PIN_9)
-#define GPIO_A_LOWER_CTRL_RL_L1_IOMUX                            (IOMUX_PINCM20)
-/* Defines for LOCK_STT_03: GPIOA.8 with pinCMx 19 on package pin 54 */
-#define GPIO_A_LOWER_LOCK_STT_03_PIN                             (DL_GPIO_PIN_8)
-#define GPIO_A_LOWER_LOCK_STT_03_IOMUX                           (IOMUX_PINCM19)
-/* Defines for LOCK_STT_02: GPIOA.10 with pinCMx 21 on package pin 56 */
-#define GPIO_A_LOWER_LOCK_STT_02_PIN                            (DL_GPIO_PIN_10)
-#define GPIO_A_LOWER_LOCK_STT_02_IOMUX                           (IOMUX_PINCM21)
-/* Defines for LOCK_STT_01: GPIOA.11 with pinCMx 22 on package pin 57 */
-#define GPIO_A_LOWER_LOCK_STT_01_PIN                            (DL_GPIO_PIN_11)
-#define GPIO_A_LOWER_LOCK_STT_01_IOMUX                           (IOMUX_PINCM22)
-/* Port definition for Pin Group GPIO_B_UPPER */
-#define GPIO_B_UPPER_PORT                                                (GPIOB)
+#define CTRL_RL_CTRL_RL_L1_PORT                                          (GPIOA)
+#define CTRL_RL_CTRL_RL_L1_PIN                                   (DL_GPIO_PIN_9)
+#define CTRL_RL_CTRL_RL_L1_IOMUX                                 (IOMUX_PINCM20)
+/* Defines for CTRL_RL_L2: GPIOB.6 with pinCMx 23 on package pin 58 */
+#define CTRL_RL_CTRL_RL_L2_PORT                                          (GPIOB)
+#define CTRL_RL_CTRL_RL_L2_PIN                                   (DL_GPIO_PIN_6)
+#define CTRL_RL_CTRL_RL_L2_IOMUX                                 (IOMUX_PINCM23)
+/* Defines for CTRL_RL_L3: GPIOB.7 with pinCMx 24 on package pin 59 */
+#define CTRL_RL_CTRL_RL_L3_PORT                                          (GPIOB)
+#define CTRL_RL_CTRL_RL_L3_PIN                                   (DL_GPIO_PIN_7)
+#define CTRL_RL_CTRL_RL_L3_IOMUX                                 (IOMUX_PINCM24)
+/* Defines for CTRL_RL_L4: GPIOB.8 with pinCMx 25 on package pin 60 */
+#define CTRL_RL_CTRL_RL_L4_PORT                                          (GPIOB)
+#define CTRL_RL_CTRL_RL_L4_PIN                                   (DL_GPIO_PIN_8)
+#define CTRL_RL_CTRL_RL_L4_IOMUX                                 (IOMUX_PINCM25)
+/* Defines for DL_1_G: GPIOB.1 with pinCMx 13 on package pin 48 */
+#define DL_DL_1_G_PORT                                                   (GPIOB)
+#define DL_DL_1_G_PIN                                            (DL_GPIO_PIN_1)
+#define DL_DL_1_G_IOMUX                                          (IOMUX_PINCM13)
+/* Defines for DL_1_R: GPIOB.0 with pinCMx 12 on package pin 47 */
+#define DL_DL_1_R_PORT                                                   (GPIOB)
+#define DL_DL_1_R_PIN                                            (DL_GPIO_PIN_0)
+#define DL_DL_1_R_IOMUX                                          (IOMUX_PINCM12)
+/* Defines for DL_2_G: GPIOA.4 with pinCMx 9 on package pin 44 */
+#define DL_DL_2_G_PORT                                                   (GPIOA)
+#define DL_DL_2_G_PIN                                            (DL_GPIO_PIN_4)
+#define DL_DL_2_G_IOMUX                                           (IOMUX_PINCM9)
+/* Defines for DL_2_R: GPIOA.3 with pinCMx 8 on package pin 43 */
+#define DL_DL_2_R_PORT                                                   (GPIOA)
+#define DL_DL_2_R_PIN                                            (DL_GPIO_PIN_3)
+#define DL_DL_2_R_IOMUX                                           (IOMUX_PINCM8)
+/* Defines for DL_3_G: GPIOA.31 with pinCMx 6 on package pin 39 */
+#define DL_DL_3_G_PORT                                                   (GPIOA)
+#define DL_DL_3_G_PIN                                           (DL_GPIO_PIN_31)
+#define DL_DL_3_G_IOMUX                                           (IOMUX_PINCM6)
+/* Defines for DL_3_R: GPIOA.30 with pinCMx 5 on package pin 37 */
+#define DL_DL_3_R_PORT                                                   (GPIOA)
+#define DL_DL_3_R_PIN                                           (DL_GPIO_PIN_30)
+#define DL_DL_3_R_IOMUX                                           (IOMUX_PINCM5)
+/* Defines for DL_4_G: GPIOA.29 with pinCMx 4 on package pin 36 */
+#define DL_DL_4_G_PORT                                                   (GPIOA)
+#define DL_DL_4_G_PIN                                           (DL_GPIO_PIN_29)
+#define DL_DL_4_G_IOMUX                                           (IOMUX_PINCM4)
+/* Defines for DL_4_R: GPIOA.28 with pinCMx 3 on package pin 35 */
+#define DL_DL_4_R_PORT                                                   (GPIOA)
+#define DL_DL_4_R_PIN                                           (DL_GPIO_PIN_28)
+#define DL_DL_4_R_IOMUX                                           (IOMUX_PINCM3)
+/* Port definition for Pin Group RS485 */
+#define RS485_PORT                                                       (GPIOB)
 
 /* Defines for GPIO_DE: GPIOB.24 with pinCMx 52 on package pin 23 */
-#define GPIO_B_UPPER_GPIO_DE_PIN                                (DL_GPIO_PIN_24)
-#define GPIO_B_UPPER_GPIO_DE_IOMUX                               (IOMUX_PINCM52)
-/* Defines for MCU_LED1: GPIOB.25 with pinCMx 56 on package pin 27 */
-#define GPIO_B_UPPER_MCU_LED1_PIN                               (DL_GPIO_PIN_25)
-#define GPIO_B_UPPER_MCU_LED1_IOMUX                              (IOMUX_PINCM56)
+#define RS485_GPIO_DE_PIN                                       (DL_GPIO_PIN_24)
+#define RS485_GPIO_DE_IOMUX                                      (IOMUX_PINCM52)
 /* Defines for GPIO_RE: GPIOB.23 with pinCMx 51 on package pin 22 */
-#define GPIO_B_UPPER_GPIO_RE_PIN                                (DL_GPIO_PIN_23)
-#define GPIO_B_UPPER_GPIO_RE_IOMUX                               (IOMUX_PINCM51)
-/* Port definition for Pin Group GPIO_B_LOWER */
-#define GPIO_B_LOWER_PORT                                                (GPIOB)
-
-/* Defines for DL_1_R: GPIOB.0 with pinCMx 12 on package pin 47 */
-#define GPIO_B_LOWER_DL_1_R_PIN                                  (DL_GPIO_PIN_0)
-#define GPIO_B_LOWER_DL_1_R_IOMUX                                (IOMUX_PINCM12)
-/* Defines for DL_1_G: GPIOB.1 with pinCMx 13 on package pin 48 */
-#define GPIO_B_LOWER_DL_1_G_PIN                                  (DL_GPIO_PIN_1)
-#define GPIO_B_LOWER_DL_1_G_IOMUX                                (IOMUX_PINCM13)
-/* Defines for CTRL_RL_L2: GPIOB.6 with pinCMx 23 on package pin 58 */
-#define GPIO_B_LOWER_CTRL_RL_L2_PIN                              (DL_GPIO_PIN_6)
-#define GPIO_B_LOWER_CTRL_RL_L2_IOMUX                            (IOMUX_PINCM23)
-/* Defines for CTRL_RL_L3: GPIOB.7 with pinCMx 24 on package pin 59 */
-#define GPIO_B_LOWER_CTRL_RL_L3_PIN                              (DL_GPIO_PIN_7)
-#define GPIO_B_LOWER_CTRL_RL_L3_IOMUX                            (IOMUX_PINCM24)
-/* Defines for CTRL_RL_L4: GPIOB.8 with pinCMx 25 on package pin 60 */
-#define GPIO_B_LOWER_CTRL_RL_L4_PIN                              (DL_GPIO_PIN_8)
-#define GPIO_B_LOWER_CTRL_RL_L4_IOMUX                            (IOMUX_PINCM25)
-/* Defines for MCU_LED2: GPIOB.10 with pinCMx 27 on package pin 62 */
-#define GPIO_B_LOWER_MCU_LED2_PIN                               (DL_GPIO_PIN_10)
-#define GPIO_B_LOWER_MCU_LED2_IOMUX                              (IOMUX_PINCM27)
-/* Defines for MCU_RL4: GPIOB.11 with pinCMx 28 on package pin 63 */
-#define GPIO_B_LOWER_MCU_RL4_PIN                                (DL_GPIO_PIN_11)
-#define GPIO_B_LOWER_MCU_RL4_IOMUX                               (IOMUX_PINCM28)
-/* Defines for MCU_RL3: GPIOB.12 with pinCMx 29 on package pin 64 */
-#define GPIO_B_LOWER_MCU_RL3_PIN                                (DL_GPIO_PIN_12)
-#define GPIO_B_LOWER_MCU_RL3_IOMUX                               (IOMUX_PINCM29)
+#define RS485_GPIO_RE_PIN                                       (DL_GPIO_PIN_23)
+#define RS485_GPIO_RE_IOMUX                                      (IOMUX_PINCM51)
+/* Defines for LOCK_STT_01: GPIOA.11 with pinCMx 22 on package pin 57 */
+#define LOCK_STT_LOCK_STT_01_PORT                                        (GPIOA)
+#define LOCK_STT_LOCK_STT_01_PIN                                (DL_GPIO_PIN_11)
+#define LOCK_STT_LOCK_STT_01_IOMUX                               (IOMUX_PINCM22)
+/* Defines for LOCK_STT_02: GPIOA.10 with pinCMx 21 on package pin 56 */
+#define LOCK_STT_LOCK_STT_02_PORT                                        (GPIOA)
+#define LOCK_STT_LOCK_STT_02_PIN                                (DL_GPIO_PIN_10)
+#define LOCK_STT_LOCK_STT_02_IOMUX                               (IOMUX_PINCM21)
+/* Defines for LOCK_STT_03: GPIOA.8 with pinCMx 19 on package pin 54 */
+#define LOCK_STT_LOCK_STT_03_PORT                                        (GPIOA)
+#define LOCK_STT_LOCK_STT_03_PIN                                 (DL_GPIO_PIN_8)
+#define LOCK_STT_LOCK_STT_03_IOMUX                               (IOMUX_PINCM19)
 /* Defines for LOCK_STT_04: GPIOB.5 with pinCMx 18 on package pin 53 */
-#define GPIO_B_LOWER_LOCK_STT_04_PIN                             (DL_GPIO_PIN_5)
-#define GPIO_B_LOWER_LOCK_STT_04_IOMUX                           (IOMUX_PINCM18)
+#define LOCK_STT_LOCK_STT_04_PORT                                        (GPIOB)
+#define LOCK_STT_LOCK_STT_04_PIN                                 (DL_GPIO_PIN_5)
+#define LOCK_STT_LOCK_STT_04_IOMUX                               (IOMUX_PINCM18)
+/* Port definition for Pin Group MCU_LED */
+#define MCU_LED_PORT                                                     (GPIOB)
+
+/* Defines for MCU_LED_1: GPIOB.25 with pinCMx 56 on package pin 27 */
+#define MCU_LED_MCU_LED_1_PIN                                   (DL_GPIO_PIN_25)
+#define MCU_LED_MCU_LED_1_IOMUX                                  (IOMUX_PINCM56)
+/* Defines for MCU_LED_2: GPIOB.10 with pinCMx 27 on package pin 62 */
+#define MCU_LED_MCU_LED_2_PIN                                   (DL_GPIO_PIN_10)
+#define MCU_LED_MCU_LED_2_IOMUX                                  (IOMUX_PINCM27)
+/* Defines for MCU_RL1: GPIOA.22 with pinCMx 47 on package pin 18 */
+#define MCU_RL_MCU_RL1_PORT                                              (GPIOA)
+#define MCU_RL_MCU_RL1_PIN                                      (DL_GPIO_PIN_22)
+#define MCU_RL_MCU_RL1_IOMUX                                     (IOMUX_PINCM47)
+/* Defines for MCU_RL2: GPIOA.21 with pinCMx 46 on package pin 17 */
+#define MCU_RL_MCU_RL2_PORT                                              (GPIOA)
+#define MCU_RL_MCU_RL2_PIN                                      (DL_GPIO_PIN_21)
+#define MCU_RL_MCU_RL2_IOMUX                                     (IOMUX_PINCM46)
+/* Defines for MCU_RL3: GPIOB.12 with pinCMx 29 on package pin 64 */
+#define MCU_RL_MCU_RL3_PORT                                              (GPIOB)
+#define MCU_RL_MCU_RL3_PIN                                      (DL_GPIO_PIN_12)
+#define MCU_RL_MCU_RL3_IOMUX                                     (IOMUX_PINCM29)
+/* Defines for MCU_RL4: GPIOB.11 with pinCMx 28 on package pin 63 */
+#define MCU_RL_MCU_RL4_PORT                                              (GPIOB)
+#define MCU_RL_MCU_RL4_PIN                                      (DL_GPIO_PIN_11)
+#define MCU_RL_MCU_RL4_IOMUX                                     (IOMUX_PINCM28)
 
 
 /* Defines for CAN_CHG_BAT */
@@ -401,6 +423,7 @@ void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_FAN1_init(void);
 void SYSCFG_DL_FAN2_init(void);
 void SYSCFG_DL_FAN3_4_init(void);
+void SYSCFG_DL_TIMER_ISR_init(void);
 void SYSCFG_DL_UART_RS485_init(void);
 void SYSCFG_DL_UART_DEBUG_init(void);
 void SYSCFG_DL_SPI_COMM_init(void);
