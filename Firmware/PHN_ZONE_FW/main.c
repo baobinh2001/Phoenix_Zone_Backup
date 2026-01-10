@@ -33,25 +33,20 @@
 #include <ti/driverlib/m0p/dl_interrupt.h>
 #include "ti_msp_dl_config.h"
 
-uint16_t cnt_100ms = 0;
-uint16_t temp_state;
+// User's library
+#include "app_system.h"
 
 void TIMER_ISR_INST_IRQHandler(void)
 {
-    if (cnt_100ms++ >= 1000) {
-        cnt_100ms = 0;
-        DL_GPIO_togglePins(MCU_LED_PORT, MCU_LED_MCU_LED_1_PIN);
-    }
+    sys_interrupt_service_routine();
 }
 
 int main(void)
 {
     SYSCFG_DL_init();
-
-    NVIC_EnableIRQ(TIMER_ISR_INST_INT_IRQN);
-    DL_TimerG_startCounter(TIMER_ISR_INST);
+    sys_initialization();
 
     while (1) {
-
+        sys_infinite_loop();
     }
 }

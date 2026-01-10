@@ -131,6 +131,11 @@ extern "C" {
 #define TIMER_ISR_INST_IRQHandler                               TIMA1_IRQHandler
 #define TIMER_ISR_INST_INT_IRQN                                 (TIMA1_INT_IRQn)
 #define TIMER_ISR_INST_LOAD_VALUE                                        (7999U)
+/* Defines for TIMER */
+#define TIMER_INST                                                      (TIMG12)
+#define TIMER_INST_IRQHandler                                  TIMG12_IRQHandler
+#define TIMER_INST_INT_IRQN                                    (TIMG12_INT_IRQn)
+#define TIMER_INST_LOAD_VALUE                                      (3999999999U)
 
 
 
@@ -424,6 +429,7 @@ void SYSCFG_DL_FAN1_init(void);
 void SYSCFG_DL_FAN2_init(void);
 void SYSCFG_DL_FAN3_4_init(void);
 void SYSCFG_DL_TIMER_ISR_init(void);
+void SYSCFG_DL_TIMER_init(void);
 void SYSCFG_DL_UART_RS485_init(void);
 void SYSCFG_DL_UART_DEBUG_init(void);
 void SYSCFG_DL_SPI_COMM_init(void);

@@ -106,7 +106,8 @@
 /**
  * @brief Module-scope variables.
  */
-
+uint16_t cnt_100ms = 0;
+uint32_t begin, end, elapsed;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -131,12 +132,22 @@
  */
 void sys_initialization(void)
 {
-
+    isr_init();
+    
+    DL_Timer_startCounter(TIMER_INST);
 }
 
 void sys_interrupt_service_routine(void)
 {
+    begin = DL_TimerG_getTimerCount(TIMER_INST);
+    if (cnt_100ms++ >= 1000) {
+        cnt_100ms = 0;
+        DL_GPIO_togglePins(MCU_LED_PORT, MCU_LED_MCU_LED_1_PIN);
+    }
 
+    
+    end = DL_TimerG_getTimerCount(TIMER_INST);
+    elapsed = end - begin;
 }
 
 void sys_infinite_loop(void)

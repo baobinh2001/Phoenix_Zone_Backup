@@ -83,11 +83,12 @@
  * @brief Public data types and enumerations for interface isr.
  */
 typedef struct {
-
+    uint16_t freq_sample;
 } isr_sw_data_t;
 
 typedef struct {
-
+    GPTIMER_Regs*   timer_base;
+    IRQn_Type       timer_isr_int_irqn;
 } isr_hw_cfg_t;
 
 typedef struct {
@@ -105,7 +106,9 @@ typedef struct {
 typedef struct {
     isr_ctx_t    ctx;
     isr_method_t *method;
-} isr_objt_t;
+} isr_obj_t;
+
+void isr_create_obj(isr_obj_t *p_isr_obj);
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
