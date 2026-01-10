@@ -30,6 +30,9 @@
     #include "util_iqmath.h"
 #endif
 
+#include <ti/driverlib/m0p/dl_interrupt.h>
+#include "ti_msp_dl_config.h"
+
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
@@ -145,6 +148,16 @@ typedef enum {
     ADC_HUMI4 = 7,
     ADC_ID_MAX
 } adc_id_e;
+
+typedef enum {
+    ISR_TIMER = 0,
+    ISR_ID_MAX
+} isr_id_e;
+
+typedef enum {
+    TIMER = 0,
+    TIMER_ID_MAX
+} timer_id_e;
 
 typedef struct {
     q15_t value_q15[ADC_ID_MAX];
