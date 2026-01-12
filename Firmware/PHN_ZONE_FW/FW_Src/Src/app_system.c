@@ -106,7 +106,6 @@
 /**
  * @brief Module-scope variables.
  */
-uint16_t cnt_100ms = 0;
 uint32_t begin, end, elapsed;
 
 /***************************************************************************************************
@@ -132,21 +131,20 @@ uint32_t begin, end, elapsed;
  */
 void sys_initialization(void)
 {
-    isr_init();
     gpio_init();
+    indi_init();
     
     DL_Timer_startCounter(TIMER_INST);
+    isr_init();
 }
 
 void sys_interrupt_service_routine(void)
 {
     begin = DL_TimerG_getTimerCount(TIMER_INST);
-    if (cnt_100ms++ >= 5000) {
-        cnt_100ms = 0;
-        gpio_toggle_pin(GPIO_MCU_LED1);
-        gpio_toggle_pin(GPIO_MCU_LED2);
-    }
+    // Heart beat LED
+    indi_process(INDI_LED1);
 
+    
     
     end = DL_TimerG_getTimerCount(TIMER_INST);
     elapsed = end - begin;
