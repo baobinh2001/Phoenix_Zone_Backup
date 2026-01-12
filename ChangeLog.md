@@ -5,8 +5,8 @@
 | 2   | 07/01/2026    | v0.0.2              | Khởi tạo file drv_config.h                                                 | Nguyễn Quốc Uy    | Obsoleted  |
 | 3   | 07/01/2026    | v0.0.3              | Khởi tạo file mid_config.h                                                 | Nguyễn Quốc Uy    | Obsoleted  |
 | 4   | 07/01/2026    | v0.0.4              | Khởi tạo module measurement                                                | Nguyễn Quốc Uy    | Obsoleted  |
-| 5   | 10/01/2026    | v0.0.5              | Khởi tạo module isr                                                        | Nguyễn Quốc Uy    | Active     |
-
+| 5   | 10/01/2026    | v0.0.5              | Khởi tạo module isr                                                        | Nguyễn Quốc Uy    | Obsoleted  |
+| 6   | 12/01/2026    | v0.0.6              | Khởi tạo module gpio                                                       | Nguyễn Quốc Uy    | Active     |
 
 
 
