@@ -27,6 +27,7 @@
  */
 #include "drv_isr.h"
 #include "drv_gpio.h"
+#include "mid_indicator.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

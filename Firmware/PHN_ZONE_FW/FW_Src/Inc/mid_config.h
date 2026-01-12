@@ -27,6 +27,7 @@
  */
 #include "mid_meas_lib.h"
 #include "mid_fault_lib.h"
+#include "mid_indicator_lib.h"
 #include "drv_config.h"
 
 /***************************************************************************************************
