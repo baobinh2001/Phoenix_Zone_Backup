@@ -26,6 +26,7 @@
  * @brief Include required header files.
  */
 #include "drv_isr.h"
+#include "drv_gpio.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

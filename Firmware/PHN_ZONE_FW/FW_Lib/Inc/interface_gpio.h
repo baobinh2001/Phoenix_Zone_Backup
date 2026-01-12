@@ -82,11 +82,12 @@
  * @brief Public data types and enumerations for interface gpio.
  */
 typedef struct {
-
+    uint8_t value;
 } gpio_sw_data_t;
-
+    
 typedef struct {
-
+    GPIO_Regs*  port_base;
+    uint32_t    pin_number;
 } gpio_hw_cfg_t;
 
 typedef struct {
@@ -96,17 +97,18 @@ typedef struct {
 } gpio_ctx_t;
 
 typedef struct {
-    void (*init)(gpio_ctx_t *ctx);
     void (*set)(gpio_ctx_t *ctx);
     void (*clear)(gpio_ctx_t *ctx);
-    uint8_t (*read)(gpio_ctx_t *ctx);
+    void (*read)(gpio_ctx_t *ctx);
     void (*toggle)(gpio_ctx_t *ctx);
 } gpio_method_t;
 
 typedef struct {
     gpio_ctx_t    ctx;
     gpio_method_t *method;
-} gpio_objt_t;
+} gpio_obj_t;
+
+void gpio_create_method(gpio_obj_t *p_gpio_obj);
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
