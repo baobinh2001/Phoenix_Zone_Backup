@@ -243,6 +243,12 @@ GPIO7.associatedPins[0].assignedPin = "13";
 GPIO7.associatedPins[0].pin.$assign = "PB13";
 
 MCAN1.$name                            = "CAN_CHG_BAT";
+MCAN1.fdMode                           = false;
+MCAN1.tdcEnable                        = true;
+MCAN1.stdFiltElem                      = "111";
+MCAN1.stdFiltType                      = "00";
+MCAN1.stdFiltID1                       = 4;
+MCAN1.loopbackMode                     = "external";
 MCAN1.peripheral.$assign               = "CANFD1";
 MCAN1.peripheral.rxPin.$assign         = "PB22";
 MCAN1.peripheral.txPin.$assign         = "PB21";
@@ -257,6 +263,13 @@ MCAN1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
 MCAN1.rxPinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric9";
 
 MCAN2.$name                            = "CAN_GW";
+MCAN2.fdMode                           = false;
+MCAN2.tdcEnable                        = true;
+MCAN2.stdFiltElem                      = "111";
+MCAN2.stdFiltType                      = "00";
+MCAN2.stdFiltID1                       = 4;
+MCAN2.rxFIFO0waterMark                 = 0;
+MCAN2.loopbackMode                     = "external";
 MCAN2.peripheral.$assign               = "CANFD0";
 MCAN2.peripheral.rxPin.$assign         = "PA27";
 MCAN2.peripheral.txPin.$assign         = "PA26";

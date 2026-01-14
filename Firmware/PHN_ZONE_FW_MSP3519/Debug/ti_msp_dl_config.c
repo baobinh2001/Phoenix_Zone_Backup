@@ -755,8 +755,8 @@ static const DL_MCAN_ClockConfig gCAN_CHG_BATClockConf = {
 static const DL_MCAN_InitParams gCAN_CHG_BATInitParams= {
 
 /* Initialize MCAN Init parameters.    */
-    .fdMode            = true,
-    .brsEnable         = true,
+    .fdMode            = false,
+    .brsEnable         = false,
     .txpEnable         = false,
     .efbi              = false,
     .pxhddisable       = false,
@@ -764,7 +764,7 @@ static const DL_MCAN_InitParams gCAN_CHG_BATInitParams= {
     .wkupReqEnable     = false,
     .autoWkupEnable    = false,
     .emulationEnable   = false,
-    .tdcEnable         = false,
+    .tdcEnable         = true,
     .wdcPreload        = 255,
 
 /* Transmitter Delay Compensation parameters. */
@@ -822,25 +822,31 @@ static const DL_MCAN_MsgRAMConfigParams gCAN_CHG_BATMsgRAMConfigParams ={
     .rxFIFO1ElemSize      = DL_MCAN_ELEM_SIZE_64BYTES,
 };
 
+static const DL_MCAN_StdMsgIDFilterElement gCAN_CHG_BATStdFiltelem = {
+    .sfec = 0x7,
+    .sft  = 0x0,
+    .sfid1 = 4,
+    .sfid2 = 0,
+};
 
 
 static const DL_MCAN_BitTimingParams   gCAN_CHG_BATBitTimes = {
     /* Arbitration Baud Rate Pre-scaler. */
-    .nomRatePrescalar   = 1,
+    .nomRatePrescalar   = 0,
     /* Arbitration Time segment before sample point. */
-    .nomTimeSeg1        = 33,
+    .nomTimeSeg1        = 68,
     /* Arbitration Time segment after sample point. */
-    .nomTimeSeg2        = 4,
+    .nomTimeSeg2        = 9,
     /* Arbitration (Re)Synchronization Jump Width Range. */
-    .nomSynchJumpWidth  = 4,
+    .nomSynchJumpWidth  = 9,
     /* Data Baud Rate Pre-scaler. */
-    .dataRatePrescalar  = 1,
+    .dataRatePrescalar  = 0,
     /* Data Time segment before sample point. */
-    .dataTimeSeg1       = 16,
+    .dataTimeSeg1       = 0,
     /* Data Time segment after sample point. */
-    .dataTimeSeg2       = 1,
+    .dataTimeSeg2       = 0,
     /* Data (Re)Synchronization Jump Width.   */
-    .dataSynchJumpWidth = 1,
+    .dataSynchJumpWidth = 0,
 };
 
 
@@ -874,12 +880,15 @@ SYSCONFIG_WEAK void SYSCFG_DL_CAN_CHG_BAT_init(void) {
     /* Configure Message RAM Sections */
     DL_MCAN_msgRAMConfig(CAN_CHG_BAT_INST, (DL_MCAN_MsgRAMConfigParams*) &gCAN_CHG_BATMsgRAMConfigParams);
 
+    /* Configure Standard ID filter element */
+    DL_MCAN_addStdMsgIDFilter(CAN_CHG_BAT_INST, 0U, (DL_MCAN_StdMsgIDFilterElement *) &gCAN_CHG_BATStdFiltelem);
 
 
     /* Set Extended ID Mask. */
     DL_MCAN_setExtIDAndMask(CAN_CHG_BAT_INST, CAN_CHG_BAT_INST_MCAN_EXT_ID_AND_MASK );
 
     /* Loopback mode */
+    DL_MCAN_lpbkModeEnable(CAN_CHG_BAT_INST, DL_MCAN_LPBK_MODE_EXTERNAL, true);
 
     /* Take MCAN out of the SW initialization mode */
     DL_MCAN_setOpMode(CAN_CHG_BAT_INST, DL_MCAN_OPERATION_MODE_NORMAL);
@@ -896,8 +905,8 @@ static const DL_MCAN_ClockConfig gCAN_GWClockConf = {
 static const DL_MCAN_InitParams gCAN_GWInitParams= {
 
 /* Initialize MCAN Init parameters.    */
-    .fdMode            = true,
-    .brsEnable         = true,
+    .fdMode            = false,
+    .brsEnable         = false,
     .txpEnable         = false,
     .efbi              = false,
     .pxhddisable       = false,
@@ -905,7 +914,7 @@ static const DL_MCAN_InitParams gCAN_GWInitParams= {
     .wkupReqEnable     = false,
     .autoWkupEnable    = false,
     .emulationEnable   = false,
-    .tdcEnable         = false,
+    .tdcEnable         = true,
     .wdcPreload        = 255,
 
 /* Transmitter Delay Compensation parameters. */
@@ -943,7 +952,7 @@ static const DL_MCAN_MsgRAMConfigParams gCAN_GWMsgRAMConfigParams ={
     /* Number of Rx FIFO elements. */
     .rxFIFO0size          = CAN_GW_INST_MCAN_FIFO_0_NUM,
     /* Rx FIFO0 Watermark. */
-    .rxFIFO0waterMark     = 3,
+    .rxFIFO0waterMark     = 0,
     .rxFIFO0OpMode        = 0,
     /* Rx FIFO1 Start Address. */
     .rxFIFO1startAddr     = CAN_GW_INST_MCAN_FIFO_1_START_ADDR,
@@ -963,25 +972,31 @@ static const DL_MCAN_MsgRAMConfigParams gCAN_GWMsgRAMConfigParams ={
     .rxFIFO1ElemSize      = DL_MCAN_ELEM_SIZE_64BYTES,
 };
 
+static const DL_MCAN_StdMsgIDFilterElement gCAN_GWStdFiltelem = {
+    .sfec = 0x7,
+    .sft  = 0x0,
+    .sfid1 = 4,
+    .sfid2 = 0,
+};
 
 
 static const DL_MCAN_BitTimingParams   gCAN_GWBitTimes = {
     /* Arbitration Baud Rate Pre-scaler. */
-    .nomRatePrescalar   = 1,
+    .nomRatePrescalar   = 0,
     /* Arbitration Time segment before sample point. */
-    .nomTimeSeg1        = 33,
+    .nomTimeSeg1        = 68,
     /* Arbitration Time segment after sample point. */
-    .nomTimeSeg2        = 4,
+    .nomTimeSeg2        = 9,
     /* Arbitration (Re)Synchronization Jump Width Range. */
-    .nomSynchJumpWidth  = 4,
+    .nomSynchJumpWidth  = 9,
     /* Data Baud Rate Pre-scaler. */
-    .dataRatePrescalar  = 1,
+    .dataRatePrescalar  = 0,
     /* Data Time segment before sample point. */
-    .dataTimeSeg1       = 16,
+    .dataTimeSeg1       = 0,
     /* Data Time segment after sample point. */
-    .dataTimeSeg2       = 1,
+    .dataTimeSeg2       = 0,
     /* Data (Re)Synchronization Jump Width.   */
-    .dataSynchJumpWidth = 1,
+    .dataSynchJumpWidth = 0,
 };
 
 
@@ -1015,12 +1030,15 @@ SYSCONFIG_WEAK void SYSCFG_DL_CAN_GW_init(void) {
     /* Configure Message RAM Sections */
     DL_MCAN_msgRAMConfig(CAN_GW_INST, (DL_MCAN_MsgRAMConfigParams*) &gCAN_GWMsgRAMConfigParams);
 
+    /* Configure Standard ID filter element */
+    DL_MCAN_addStdMsgIDFilter(CAN_GW_INST, 0U, (DL_MCAN_StdMsgIDFilterElement *) &gCAN_GWStdFiltelem);
 
 
     /* Set Extended ID Mask. */
     DL_MCAN_setExtIDAndMask(CAN_GW_INST, CAN_GW_INST_MCAN_EXT_ID_AND_MASK );
 
     /* Loopback mode */
+    DL_MCAN_lpbkModeEnable(CAN_GW_INST, DL_MCAN_LPBK_MODE_EXTERNAL, true);
 
     /* Take MCAN out of the SW initialization mode */
     DL_MCAN_setOpMode(CAN_GW_INST, DL_MCAN_OPERATION_MODE_NORMAL);

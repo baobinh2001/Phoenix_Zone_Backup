@@ -118,7 +118,11 @@ uint16_t cnt_sample_2s = 0;
 int index_channel_emeter = 0;
 bool flag_start_trans_spi = false;
 
-bool flag_sample_2s = false;
+// Variable for developing CAN
+volatile uint8_t gMsgCount;
+DL_MCAN_TxBufElement txMsg;
+DL_MCAN_RxBufElement rxMsg;
+DL_MCAN_RxNewDataStatus newData;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -152,6 +156,33 @@ void sys_initialization(void)
     meas_init();
     peri_init();
 
+    // Init CAN Peripheral
+    txMsg.id = ((uint32_t)(0x4)) << 18U;
+    /* Transmit data frame. */
+    txMsg.rtr = 0U;
+    /* 11-bit standard identifier. */
+    txMsg.xtd = 0U;
+    /* ESI bit in CAN FD format depends only on gError passive flag. */
+    txMsg.esi = 0U;
+    /* Transmitting 4 bytes. */
+    txMsg.dlc = 4U;
+    /* CAN FD frames transmitted with bit rate switching. */
+    txMsg.brs = 1U;
+    /* Frame transmitted in CAN FD format. */
+    txMsg.fdf = 1U;
+    /* Store Tx events. */
+    txMsg.efc = 1U;
+    /* Message Marker. */
+    txMsg.mm = 0xAAU;
+
+    /* Data bytes. */
+    txMsg.data[0] = 0x00;
+    txMsg.data[1] = 0x34;
+    txMsg.data[2] = 0x56;
+    txMsg.data[3] = 0x78;
+
+    
+    
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -226,6 +257,23 @@ void sys_infinite_loop(void)
         }
         flag_start_trans_spi = false;
     }
+    
+    DL_MCAN_writeMsgRam(CAN_GW_INST, DL_MCAN_MEM_TYPE_BUF, 1U, &txMsg);
+
+    /* Enable Transmission interrupt.*/
+    // DL_MCAN_TXBufTransIntrEnable(MCAN0_INST, 1U, 1U);
+
+    /* Add request for transmission. */
+    DL_MCAN_TXBufAddReq(CAN_GW_INST, 1U);
+
+    DL_MCAN_readMsgRam(CAN_GW_INST, DL_MCAN_MEM_TYPE_BUF, 0U, DL_MCAN_RX_FIFO_NUM_1, &rxMsg);
+
+    DL_MCAN_getNewDataStatus(CAN_GW_INST, &newData);
+
+    DL_MCAN_clearNewDataStatus(CAN_GW_INST, &newData);
+
+    gMsgCount++;
+    txMsg.data[0] = gMsgCount;
 }
 
 void sys_restart(void)
