@@ -22,6 +22,7 @@
 #include "stdint.h"
 #include "stdbool.h"
 #include "math.h"
+#include "stdio.h"
 
 #define NON_FPU               // Uncomment this define if MCU doesnot has FPU (FLoating point unit)
 

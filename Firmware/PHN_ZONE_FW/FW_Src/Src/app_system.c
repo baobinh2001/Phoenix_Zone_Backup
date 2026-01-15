@@ -106,8 +106,11 @@
 /**
  * @brief Module-scope variables.
  */
-uint32_t begin, end, elapsed;
+uint32_t begin = 0, end = 0, elapsed = 0;
 
+uint16_t cnt_1s = 0, cnt_2s = 0;
+float_t num_float = -115.2;
+int16_t num_int = -35;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -133,7 +136,7 @@ void sys_initialization(void)
 {
     gpio_init();
     indi_init();
-    
+
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -144,15 +147,26 @@ void sys_interrupt_service_routine(void)
     // Heart beat LED
     indi_process(INDI_LED1);
 
-    
-    
+    if (cnt_1s++ >= 10000) {
+        cnt_1s         = 0;
+    }
+
+    if (cnt_2s++ >= 20000) {
+        cnt_2s         = 0;
+    }
+ 
     end = DL_TimerG_getTimerCount(TIMER_INST);
     elapsed = end - begin;
 }
 
 void sys_infinite_loop(void)
 {
-
+    // Monitor system through UART
+    snprintf(debug_buffer, sizeof(debug_buffer), "cnt_1s = %d, float = %.2f, int = %d\r\n", cnt_1s, num_float, num_int);
+    for (uint8_t i = 0; debug_buffer[i] != '\0'; i++) {
+        DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
+        delay_cycles(100000);
+    }
 }
 
 void sys_restart(void)
