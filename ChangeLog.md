@@ -7,7 +7,8 @@
 | 4   | 07/01/2026    | v0.0.4              | Khởi tạo module measurement                                                | Nguyễn Quốc Uy    | Obsoleted  |
 | 5   | 10/01/2026    | v0.0.5              | Khởi tạo module isr                                                        | Nguyễn Quốc Uy    | Obsoleted  |
 | 6   | 12/01/2026    | v0.0.6              | Khởi tạo module gpio                                                       | Nguyễn Quốc Uy    | Obsoleted  |
-| 7   | 13/01/2026    | v0.0.7              | Khởi tạo module indicator                                                  | Nguyễn Quốc Uy    | Active     |
+| 7   | 13/01/2026    | v0.0.7              | Khởi tạo module indicator                                                  | Nguyễn Quốc Uy    | Obsoleted  |
+| 8   | 15/01/2026    | v0.0.8              | Fix: sửa lỗi không nạp được code vào flash                                 | Nguyễn Quốc Uy    | Active     |
 
 
 
