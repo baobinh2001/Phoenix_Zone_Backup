@@ -314,6 +314,7 @@ PWM3.ccp1PinConfig.passedPeripheralType = scripting.forceWrite("Digital");
 PWM3.ccp1PinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric25";
 
 SPI1.$name                              = "SPI_COMM";
+SPI1.targetBitRate                      = 500000;
 SPI1.peripheral.$assign                 = "SPI1";
 SPI1.peripheral.sclkPin.$assign         = "PB16";
 SPI1.peripheral.mosiPin.$assign         = "PB15";

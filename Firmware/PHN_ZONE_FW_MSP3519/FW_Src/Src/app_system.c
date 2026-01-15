@@ -111,6 +111,10 @@ uint32_t end = 0;
 uint32_t elapsed = 0;
 uint16_t cnt_1s = 0;
 uint16_t cnt_2s = 0;
+
+bool    flag_enable_spi_tx = false;
+volatile uint8_t gRxData;
+volatile uint8_t gTxData[3];
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -141,6 +145,10 @@ void sys_initialization(void)
     indi_init();
     peri_init();
 
+    gTxData[0] = 1;
+    gTxData[1] = 192;
+    gTxData[2] = 85;
+
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -158,6 +166,7 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_1s++ >= 10000) {
         cnt_1s         = 0;
+        flag_enable_spi_tx = true;
     }
 
     if (cnt_2s++ >= 20000) {
@@ -184,6 +193,20 @@ void sys_infinite_loop(void)
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++) {
         DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
         delay_cycles(100000);
+    }
+
+    if (flag_enable_spi_tx == true) {
+        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[0]);
+        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[1]);
+        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[2]);
+        gRxData = DL_SPI_receiveDataBlocking8(SPI_COMM_INST);
+        // // /* Toggle LED and USER_TEST pin */
+        // DL_GPIO_togglePins(MCU_LED_PORT, MCU_LED_MCU_LED_1_PIN);
+
+        /* Pause code execution to allow user to check value of gRxData */
+        // __BKPT(0);
+        // gTxData++;
+        flag_enable_spi_tx = false;
     }
 }
 

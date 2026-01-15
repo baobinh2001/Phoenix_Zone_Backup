@@ -675,9 +675,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_SPI_COMM_init(void) {
     /*
      * Set the bit rate clock divider to generate the serial output clock
      *     outputBitRate = (spiInputClock) / ((1 + SCR) * 2)
-     *     8000000 = (80000000)/((1 + 4) * 2)
+     *     500000 = (80000000)/((1 + 79) * 2)
      */
-    DL_SPI_setBitRateSerialClockDivider(SPI_COMM_INST, 4);
+    DL_SPI_setBitRateSerialClockDivider(SPI_COMM_INST, 79);
     /* Set RX and TX FIFO threshold levels */
     DL_SPI_setFIFOThreshold(SPI_COMM_INST, DL_SPI_RX_FIFO_LEVEL_1_2_FULL, DL_SPI_TX_FIFO_LEVEL_1_2_EMPTY);
 
