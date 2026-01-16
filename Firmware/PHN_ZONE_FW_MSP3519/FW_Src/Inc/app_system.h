@@ -31,6 +31,7 @@
 #include "drv_isr.h"
 #include "drv_gpio.h"
 #include "drv_uart.h"
+#include "drv_adc.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

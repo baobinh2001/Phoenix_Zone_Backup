@@ -136,6 +136,8 @@ void sys_initialization(void)
 {
     gpio_init();
     indi_init();
+    adc_init();
+    adc_start_conversion();
 
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
@@ -154,15 +156,24 @@ void sys_interrupt_service_routine(void)
     if (cnt_2s++ >= 20000) {
         cnt_2s         = 0;
     }
- 
+    adc_get_value();
     end = DL_TimerG_getTimerCount(TIMER_INST);
-    elapsed = end - begin;
+    elapsed = end - begin; 
 }
 
 void sys_infinite_loop(void)
 {
     // Monitor system through UART
-    snprintf(debug_buffer, sizeof(debug_buffer), "cnt_1s = %d, float = %.2f, int = %d\r\n", cnt_1s, num_float, num_int);
+    snprintf(debug_buffer, sizeof(debug_buffer), "%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld\r\n", 
+    adc_inst[ADC_HUMI1].ctx.sw_data.value,
+    adc_inst[ADC_HUMI2].ctx.sw_data.value,
+    adc_inst[ADC_HUMI3].ctx.sw_data.value,
+    adc_inst[ADC_HUMI4].ctx.sw_data.value,
+    adc_inst[ADC_TEMP1].ctx.sw_data.value,
+    adc_inst[ADC_TEMP2].ctx.sw_data.value,
+    adc_inst[ADC_TEMP3].ctx.sw_data.value,
+    adc_inst[ADC_TEMP4].ctx.sw_data.value);
+
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++) {
         DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
         delay_cycles(100000);
