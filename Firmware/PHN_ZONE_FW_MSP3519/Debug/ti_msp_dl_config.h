@@ -143,6 +143,13 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 #define TIMER_INST_IRQHandler                                  TIMG12_IRQHandler
 #define TIMER_INST_INT_IRQN                                    (TIMG12_INT_IRQn)
 #define TIMER_INST_LOAD_VALUE                                      (3999999999U)
+/* Defines for ADC_Trigger */
+#define ADC_Trigger_INST                                                 (TIMG0)
+#define ADC_Trigger_INST_IRQHandler                             TIMG0_IRQHandler
+#define ADC_Trigger_INST_INT_IRQN                               (TIMG0_INT_IRQn)
+#define ADC_Trigger_INST_LOAD_VALUE                                      (3999U)
+#define ADC_Trigger_INST_PUB_0_CH                                            (1)
+#define ADC_Trigger_INST_PUB_1_CH                                            (2)
 
 
 
@@ -220,6 +227,7 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 #define ADC1_ADCMEM_HUM3_MCU_REF            DL_ADC12_REFERENCE_VOLTAGE_VDDA_VSSA
 #define ADC1_ADCMEM_HUM4_MCU                                  DL_ADC12_MEM_IDX_4
 #define ADC1_ADCMEM_HUM4_MCU_REF            DL_ADC12_REFERENCE_VOLTAGE_VDDA_VSSA
+#define ADC1_INST_SUB_CH                                                     (2)
 #define GPIO_ADC1_C0_PORT                                                  GPIOA
 #define GPIO_ADC1_C0_PIN                                          DL_GPIO_PIN_15
 #define GPIO_ADC1_IOMUX_C0                                       (IOMUX_PINCM37)
@@ -251,6 +259,7 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 #define ADC0_ADCMEM_TEMP3_MCU_REF           DL_ADC12_REFERENCE_VOLTAGE_VDDA_VSSA
 #define ADC0_ADCMEM_TEMP2_MCU                                 DL_ADC12_MEM_IDX_2
 #define ADC0_ADCMEM_TEMP2_MCU_REF           DL_ADC12_REFERENCE_VOLTAGE_VDDA_VSSA
+#define ADC0_INST_SUB_CH                                                     (1)
 #define GPIO_ADC0_C8_PORT                                                  GPIOA
 #define GPIO_ADC0_C8_PIN                                          DL_GPIO_PIN_12
 #define GPIO_ADC0_IOMUX_C8                                       (IOMUX_PINCM34)
@@ -439,6 +448,7 @@ void SYSCFG_DL_FAN2_init(void);
 void SYSCFG_DL_FAN3_4_init(void);
 void SYSCFG_DL_TIMER_ISR_init(void);
 void SYSCFG_DL_TIMER_init(void);
+void SYSCFG_DL_ADC_Trigger_init(void);
 void SYSCFG_DL_UART_RS485_init(void);
 void SYSCFG_DL_UART_DEBUG_init(void);
 void SYSCFG_DL_SPI_COMM_init(void);

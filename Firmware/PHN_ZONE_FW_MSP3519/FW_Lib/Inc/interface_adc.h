@@ -83,11 +83,12 @@
  * @brief Public data types and enumerations for interface adc.
  */
 typedef struct {
-
+    uint32_t value;
 } adc_sw_data_t;
 
 typedef struct {
-
+    ADC12_Regs* adc_reg;
+    DL_ADC12_MEM_IDX mem_index;
 } adc_hw_cfg_t;
 
 typedef struct {
@@ -99,13 +100,13 @@ typedef struct {
 typedef struct {
     void (*init)(adc_ctx_t *ctx);
     void (*start_cnv)(adc_ctx_t *ctx);
-    uint16_t (*get_value)(adc_ctx_t *ctx);
+    void (*get_value)(adc_ctx_t *ctx);
 } adc_method_t;
 
 typedef struct {
     adc_ctx_t    ctx;
     adc_method_t *method;
-} adc_objt_t;
+} adc_obj_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
@@ -124,7 +125,7 @@ typedef struct {
 /**
  * @brief Function prototypes for interface adc.
  */
-
+void adc_create_method(adc_obj_t *p_adc_obj);
 
 /***************************************************************************************************
 * Naming Conventions for FUNCTION PROTOTYPES:
