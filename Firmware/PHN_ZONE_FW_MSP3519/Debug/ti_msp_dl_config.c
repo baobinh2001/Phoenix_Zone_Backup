@@ -398,8 +398,8 @@ static const DL_TimerG_ClockConfig gFAN1ClockConfig = {
 };
 
 static const DL_TimerG_PWMConfig gFAN1Config = {
-    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN,
-    .period = 1000,
+    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN_UP,
+    .period = 1,
     .isTimerWithFourCC = false,
     .startTimer = DL_TIMER_STOP,
 };
@@ -419,8 +419,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN1_init(void) {
 		DL_TIMER_CC_OCTL_INV_OUT_DISABLED, DL_TIMER_CC_OCTL_SRC_FUNCVAL,
 		DL_TIMERG_CAPTURE_COMPARE_1_INDEX);
 
-    DL_TimerG_setCaptCompUpdateMethod(FAN1_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERG_CAPTURE_COMPARE_1_INDEX);
-    DL_TimerG_setCaptureCompareValue(FAN1_INST, 1000, DL_TIMER_CC_1_INDEX);
+    DL_TimerG_setCaptCompUpdateMethod(FAN1_INST, DL_TIMER_CC_UPDATE_METHOD_COMP_UP_EVT, DL_TIMERG_CAPTURE_COMPARE_1_INDEX);
+    DL_TimerG_setCaptureCompareValue(FAN1_INST, 0, DL_TIMER_CC_1_INDEX);
 
     DL_TimerG_enableClock(FAN1_INST);
 
@@ -431,19 +431,19 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN1_init(void) {
 
 }
 /*
- * Timer clock configuration to be sourced by  / 1 (32768 Hz)
+ * Timer clock configuration to be sourced by  / 1 (80000000 Hz)
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
- *   32768 Hz = 32768 Hz / (1 * (0 + 1))
+ *   80000000 Hz = 80000000 Hz / (1 * (0 + 1))
  */
 static const DL_TimerG_ClockConfig gFAN2ClockConfig = {
-    .clockSel = DL_TIMER_CLOCK_LFCLK,
+    .clockSel = DL_TIMER_CLOCK_BUSCLK,
     .divideRatio = DL_TIMER_CLOCK_DIVIDE_1,
     .prescale = 0U
 };
 
 static const DL_TimerG_PWMConfig gFAN2Config = {
-    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN,
-    .period = 32,
+    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN_UP,
+    .period = 1,
     .isTimerWithFourCC = false,
     .startTimer = DL_TIMER_STOP,
 };
@@ -463,8 +463,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN2_init(void) {
 		DL_TIMER_CC_OCTL_INV_OUT_DISABLED, DL_TIMER_CC_OCTL_SRC_FUNCVAL,
 		DL_TIMERG_CAPTURE_COMPARE_0_INDEX);
 
-    DL_TimerG_setCaptCompUpdateMethod(FAN2_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERG_CAPTURE_COMPARE_0_INDEX);
-    DL_TimerG_setCaptureCompareValue(FAN2_INST, 24, DL_TIMER_CC_0_INDEX);
+    DL_TimerG_setCaptCompUpdateMethod(FAN2_INST, DL_TIMER_CC_UPDATE_METHOD_COMP_UP_EVT, DL_TIMERG_CAPTURE_COMPARE_0_INDEX);
+    DL_TimerG_setCaptureCompareValue(FAN2_INST, 0, DL_TIMER_CC_0_INDEX);
 
     DL_TimerG_enableClock(FAN2_INST);
 
@@ -486,8 +486,8 @@ static const DL_TimerA_ClockConfig gFAN3_4ClockConfig = {
 };
 
 static const DL_TimerA_PWMConfig gFAN3_4Config = {
-    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN,
-    .period = 1000,
+    .pwmMode = DL_TIMER_PWM_MODE_EDGE_ALIGN_UP,
+    .period = 1,
     .isTimerWithFourCC = true,
     .startTimer = DL_TIMER_STOP,
 };
@@ -507,15 +507,15 @@ SYSCONFIG_WEAK void SYSCFG_DL_FAN3_4_init(void) {
 		DL_TIMER_CC_OCTL_INV_OUT_DISABLED, DL_TIMER_CC_OCTL_SRC_FUNCVAL,
 		DL_TIMERA_CAPTURE_COMPARE_0_INDEX);
 
-    DL_TimerA_setCaptCompUpdateMethod(FAN3_4_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERA_CAPTURE_COMPARE_0_INDEX);
-    DL_TimerA_setCaptureCompareValue(FAN3_4_INST, 1000, DL_TIMER_CC_0_INDEX);
+    DL_TimerA_setCaptCompUpdateMethod(FAN3_4_INST, DL_TIMER_CC_UPDATE_METHOD_COMP_UP_EVT, DL_TIMERA_CAPTURE_COMPARE_0_INDEX);
+    DL_TimerA_setCaptureCompareValue(FAN3_4_INST, 0, DL_TIMER_CC_0_INDEX);
 
     DL_TimerA_setCaptureCompareOutCtl(FAN3_4_INST, DL_TIMER_CC_OCTL_INIT_VAL_LOW,
 		DL_TIMER_CC_OCTL_INV_OUT_DISABLED, DL_TIMER_CC_OCTL_SRC_FUNCVAL,
 		DL_TIMERA_CAPTURE_COMPARE_1_INDEX);
 
-    DL_TimerA_setCaptCompUpdateMethod(FAN3_4_INST, DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE, DL_TIMERA_CAPTURE_COMPARE_1_INDEX);
-    DL_TimerA_setCaptureCompareValue(FAN3_4_INST, 1000, DL_TIMER_CC_1_INDEX);
+    DL_TimerA_setCaptCompUpdateMethod(FAN3_4_INST, DL_TIMER_CC_UPDATE_METHOD_ZERO_EVT, DL_TIMERA_CAPTURE_COMPARE_1_INDEX);
+    DL_TimerA_setCaptureCompareValue(FAN3_4_INST, 0, DL_TIMER_CC_1_INDEX);
 
     DL_TimerA_enableClock(FAN3_4_INST);
 

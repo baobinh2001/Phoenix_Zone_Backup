@@ -35,6 +35,7 @@
 
 // User's library
 #include "app_system.h"
+#include "drv_pwm.h"
 
 void TIMER_ISR_INST_IRQHandler(void)
 {
@@ -45,8 +46,24 @@ int main(void)
 {
     SYSCFG_DL_init();
     sys_initialization();
+    
+    pwm_init();
+
+    pwm_enable(PWM_FAN_2);
+    pwm_set_duty(PWM_FAN_2, 25);
+    pwm_set_freq(PWM_FAN_2, 15000);
+
+    pwm_enable(PWM_FAN_3);
+    pwm_set_duty(PWM_FAN_3, 35);
+    pwm_set_freq(PWM_FAN_3, 30000);
+
+    pwm_enable(PWM_FAN_4);
+    pwm_set_duty(PWM_FAN_4, 65);
+    pwm_set_freq(PWM_FAN_4, 30000);
 
     while (1) {
         sys_infinite_loop();
+        delay_cycles(50000);
+        pwm_disable(PWM_FAN_2);
     }
 }
