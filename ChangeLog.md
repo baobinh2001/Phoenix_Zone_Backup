@@ -9,8 +9,8 @@
 | 6   | 12/01/2026    | v0.0.6              | Khởi tạo module gpio                                                       | Nguyễn Quốc Uy    | Obsoleted  |
 | 7   | 13/01/2026    | v0.0.7              | Khởi tạo module indicator                                                  | Nguyễn Quốc Uy    | Obsoleted  |
 | 8   | 15/01/2026    | v0.0.8              | Fix: sửa lỗi không nạp được code vào flash                                 | Nguyễn Quốc Uy    | Obsoleted  |
-| 9   | 15/01/2026    | v0.0.9              | Feat: Khởi tạo thư viện uart phục vụ quan sát tham số hệ thống             | Nguyễn Quốc Uy    | Active     |
-
+| 9   | 15/01/2026    | v0.0.9              | Feat: Khởi tạo thư viện uart phục vụ quan sát tham số hệ thống             | Nguyễn Quốc Uy    | Obsoleted  |
+|10   | 16/01/2026    | v0.0.10             | Feat: Khởi tạo thư viện pwm                                                | Tống Văn Toàn     | Active     |
 
 > Ghi chú: Cập nhật bảng này mỗi khi có thay đổi liên quan đến firmware.
 > Thay đổi nhỏ: v1.0.1, v1.0.2,... thay đổi chỉ số thứ ba
