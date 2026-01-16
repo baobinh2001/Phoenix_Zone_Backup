@@ -105,7 +105,7 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 #define FAN2_INST                                                          TIMG6
 #define FAN2_INST_IRQHandler                                    TIMG6_IRQHandler
 #define FAN2_INST_INT_IRQN                                      (TIMG6_INT_IRQn)
-#define FAN2_INST_CLK_FREQ                                                 32768
+#define FAN2_INST_CLK_FREQ                                              80000000
 /* GPIO defines for channel 0 */
 #define GPIO_FAN2_C0_PORT                                                  GPIOB
 #define GPIO_FAN2_C0_PIN                                           DL_GPIO_PIN_2

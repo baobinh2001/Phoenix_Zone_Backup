@@ -83,11 +83,18 @@
  * @brief Public data types and enumerations for interface pwm.
  */
 typedef struct {
-
+    uint32_t freq;
+    uint16_t duty;
+    uint32_t deadtime;
 } pwm_sw_data_t;
 
 typedef struct {
-
+    uint32_t base;
+    DL_TIMER_CC_INDEX capture_compare_idx;
+    GPTIMER_Regs* pwm_reg;
+    uint32_t period;
+    uint32_t compare;
+    uint16_t cnt_deadtime;
 } pwm_hw_cfg_t;
 
 typedef struct {
@@ -102,12 +109,13 @@ typedef struct {
     void (*disable)(pwm_ctx_t *ctx);
     void (*set_duty)(pwm_ctx_t *ctx, uint16_t duty);
     void (*set_freq)(pwm_ctx_t *ctx, uint32_t freq);
+    void (*set_deadtime)(pwm_ctx_t *ctx, uint32_t freq);
 } pwm_method_t;
 
 typedef struct {
     pwm_ctx_t    ctx;
     pwm_method_t *method;
-} pwm_objt_t;
+} pwm_obj_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:

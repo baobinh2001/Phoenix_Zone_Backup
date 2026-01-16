@@ -93,7 +93,8 @@ typedef enum {
     PWM_FAN_1 = 0,
     PWM_FAN_2 = 1,
     PWM_FAN_3 = 2,
-    PWM_FAN_4 = 3,      
+    PWM_FAN_4 = 3,
+    PWM_ID_MAX      
 } pwm_id_e;
 
 typedef enum {
