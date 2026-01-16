@@ -140,20 +140,20 @@ void pwm_init(void)
 	}
 
     pwm_config(PWM_FAN_1, FAN1_INST, DL_TIMER_CC_1_INDEX);
-    pwm_set_freq(pwm_inst[PWM_FAN_1].ctx.id, 20000);
-    pwm_set_duty(pwm_inst[PWM_FAN_1].ctx.id, 50);
+    pwm_set_freq(PWM_FAN_1, PWM_FRE_INIT);
+    pwm_set_duty(PWM_FAN_1, PWM_DUTY_INIT);
 
     pwm_config(PWM_FAN_2, FAN2_INST, DL_TIMER_CC_0_INDEX);
-    pwm_set_freq(pwm_inst[PWM_FAN_2].ctx.id, 20000);
-    pwm_set_duty(pwm_inst[PWM_FAN_2].ctx.id, 50);
+    pwm_set_freq(PWM_FAN_2, PWM_FRE_INIT);
+    pwm_set_duty(PWM_FAN_2, PWM_DUTY_INIT);
 
     pwm_config(PWM_FAN_3, FAN3_4_INST, DL_TIMER_CC_0_INDEX);
-    pwm_set_freq(pwm_inst[PWM_FAN_3].ctx.id, 20000);
-    pwm_set_duty(pwm_inst[PWM_FAN_3].ctx.id, 50);
+    pwm_set_freq(PWM_FAN_3, PWM_FRE_INIT);
+    pwm_set_duty(PWM_FAN_3, PWM_DUTY_INIT);
 
     pwm_config(PWM_FAN_4, FAN3_4_INST, DL_TIMER_CC_1_INDEX);
-    pwm_set_freq(pwm_inst[PWM_FAN_4].ctx.id, 20000);
-    pwm_set_duty(pwm_inst[PWM_FAN_4].ctx.id, 50);
+    pwm_set_freq(PWM_FAN_4, PWM_FRE_INIT);
+    pwm_set_duty(PWM_FAN_4, PWM_DUTY_INIT);
 
 }
 
@@ -169,17 +169,20 @@ void pwm_disable(pwm_id_e id)
 
 void pwm_set_freq(pwm_id_e id, uint32_t fre)
 {
-    pwm_inst[id].method->set_freq(&pwm_inst[id].ctx,fre);
+    pwm_inst[id].ctx.sw_data.freq = fre;
+    pwm_inst[id].method->set_freq(&pwm_inst[id].ctx);
 }
 
 void pwm_set_duty(pwm_id_e id, uint16_t duty)
 {
-    pwm_inst[id].method->set_duty(&pwm_inst[id].ctx, duty);
+    pwm_inst[id].ctx.sw_data.duty = duty;
+    pwm_inst[id].method->set_duty(&pwm_inst[id].ctx);
 }
 
 void pwm_set_deadtime(pwm_id_e id, uint32_t deadtime)
 {
-    pwm_inst[id].method->set_deadtime(&pwm_inst[id].ctx, deadtime);
+    pwm_inst[id].ctx.sw_data.deadtime = deadtime;
+    pwm_inst[id].method->set_deadtime(&pwm_inst[id].ctx);
 }
 
 /***************************************************************************************************

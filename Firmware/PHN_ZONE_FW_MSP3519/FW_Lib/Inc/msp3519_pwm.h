@@ -45,6 +45,7 @@
  */
 #define FREQ_CLK					80000000U
 #define DEADTIME_FACTOR				0.08f    // (80MHz/10^9)
+#define DUTY_MAX                    100
 
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
@@ -101,7 +102,6 @@
 /**
  * @brief Function prototypes for pwm.
  */
-void pwm_create_method(pwm_obj_t *p_pwm_obj);
 
 
 /**

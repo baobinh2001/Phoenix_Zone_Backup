@@ -89,9 +89,9 @@
  */
 static void msp3519_pwm_enable(pwm_ctx_t *ctx);
 static void msp3519_pwm_disable(pwm_ctx_t *ctx);
-static void msp3519_pwm_set_fre(pwm_ctx_t *ctx, uint32_t fre);
-static void msp3519_pwm_set_duty(pwm_ctx_t *ctx, uint16_t duty);
-static void msp3519_pwm_set_deadtime(pwm_ctx_t *ctx, uint32_t deadtime);
+static void msp3519_pwm_set_fre(pwm_ctx_t *ctx);
+static void msp3519_pwm_set_duty(pwm_ctx_t *ctx);
+static void msp3519_pwm_set_deadtime(pwm_ctx_t *ctx);
 void pwm_create_method(pwm_obj_t *p_pwm_obj);
 
 /***************************************************************************************************
@@ -203,13 +203,12 @@ static void msp3519_pwm_disable(pwm_ctx_t *ctx)
  * @param   fre  Desired PWM frequency in Hz
  * @return  void
  */
-static void msp3519_pwm_set_fre(pwm_ctx_t *ctx, uint32_t fre)
+static void msp3519_pwm_set_fre(pwm_ctx_t *ctx)
 {
-    ctx->sw_data.freq  = fre;
-	ctx->hw_cfg.period = FREQ_CLK / fre;
+	ctx->hw_cfg.period = FREQ_CLK / ctx->sw_data.freq;
     ctx->hw_cfg.pwm_reg->COUNTERREGS.LOAD = ctx->hw_cfg.period;
 
-    msp3519_pwm_set_duty(ctx,ctx->sw_data.duty);
+    msp3519_pwm_set_duty(ctx);
 }
 
 /**
@@ -221,11 +220,9 @@ static void msp3519_pwm_set_fre(pwm_ctx_t *ctx, uint32_t fre)
  * @param   duty  Duty cycle in percentage (0–100)
  * @return  void
  */
-static void msp3519_pwm_set_duty(pwm_ctx_t *ctx, uint16_t duty)
+static void msp3519_pwm_set_duty(pwm_ctx_t *ctx)
 {
-    ctx->sw_data.duty = duty;
-    if (ctx->sw_data.duty != 50)   {ctx->hw_cfg.compare  = (ctx->hw_cfg.period* ctx->sw_data.duty) / 100;}
-    else                           {ctx->hw_cfg.compare  = ctx->hw_cfg.period>>1;}
+    ctx->hw_cfg.compare  = (ctx->hw_cfg.period* ctx->sw_data.duty) / DUTY_MAX;
     DL_Timer_setCaptureCompareValue(ctx->hw_cfg.pwm_reg, ctx->hw_cfg.compare , ctx->hw_cfg.capture_compare_idx);
 }
 
@@ -239,9 +236,8 @@ static void msp3519_pwm_set_duty(pwm_ctx_t *ctx, uint16_t duty)
  * @param   deadtime  Dead-time value in time units defined by DEADTIME_FACTOR
  * @return  void
  */
-static void msp3519_pwm_set_deadtime(pwm_ctx_t *ctx, uint32_t deadtime)
+static void msp3519_pwm_set_deadtime(pwm_ctx_t *ctx)
 {
-    ctx->sw_data.deadtime = deadtime;
 	ctx->hw_cfg.cnt_deadtime = ctx->sw_data.deadtime * DEADTIME_FACTOR;
     ctx->hw_cfg.pwm_reg->COUNTERREGS.DBCTL =
                (((uint32_t) ctx->hw_cfg.cnt_deadtime << GPTIMER_DBCTL_FALLDELAY_OFS) |

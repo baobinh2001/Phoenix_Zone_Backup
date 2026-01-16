@@ -89,7 +89,6 @@ typedef struct {
 } pwm_sw_data_t;
 
 typedef struct {
-    uint32_t base;
     DL_TIMER_CC_INDEX capture_compare_idx;
     GPTIMER_Regs* pwm_reg;
     uint32_t period;
@@ -104,12 +103,11 @@ typedef struct {
 } pwm_ctx_t;
 
 typedef struct {
-    void (*init)(pwm_ctx_t *ctx);
     void (*enable)(pwm_ctx_t *ctx);
     void (*disable)(pwm_ctx_t *ctx);
-    void (*set_duty)(pwm_ctx_t *ctx, uint16_t duty);
-    void (*set_freq)(pwm_ctx_t *ctx, uint32_t freq);
-    void (*set_deadtime)(pwm_ctx_t *ctx, uint32_t freq);
+    void (*set_duty)(pwm_ctx_t *ctx);
+    void (*set_freq)(pwm_ctx_t *ctx);
+    void (*set_deadtime)(pwm_ctx_t *ctx);
 } pwm_method_t;
 
 typedef struct {
@@ -134,7 +132,7 @@ typedef struct {
 /**
  * @brief Function prototypes for interface pwm.
  */
-
+void pwm_create_method(pwm_obj_t *p_pwm_obj);
 
 /***************************************************************************************************
 * Naming Conventions for FUNCTION PROTOTYPES:
