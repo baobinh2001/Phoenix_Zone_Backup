@@ -26,8 +26,9 @@
  * @brief Include required header files.
  */
 #include "interface_pwm.h"
-#include "drv_config.h"
 #include "msp3519_pwm.h"
+#include "drv_config.h"
+
 
 
 /***************************************************************************************************

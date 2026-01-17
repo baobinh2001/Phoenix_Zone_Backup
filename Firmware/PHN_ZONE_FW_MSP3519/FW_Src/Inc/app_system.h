@@ -29,11 +29,12 @@
 #include "drv_gpio.h"
 #include "drv_uart.h"
 #include "drv_adc.h"
+#include "drv_pwm.h"
 
 #include "mid_config.h"
 #include "mid_indicator.h"
 #include "mid_peripherals.h"
-
+#include "mid_emeter.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

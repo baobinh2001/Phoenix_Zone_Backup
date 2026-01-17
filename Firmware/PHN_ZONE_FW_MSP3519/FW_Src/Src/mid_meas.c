@@ -154,17 +154,14 @@ void meas_init(void)
     meas_config_para_f32(&meas_inst.obj[MEAS_HUM4_MCU], HUM4_GAIN_F32, HUM4_OFFSET_F32, ADC_RESOLUTION);    
 }
 
-void meas_get_adc_value(meas_adc_t *p_meas_adc)
+void meas_get_adc_value(void)
 {
-    meas_inst.adc_value.value_q15[ADC_TEMP1] = p_meas_adc->value_q15[ADC_TEMP1];
-    meas_inst.adc_value.value_q15[ADC_TEMP2] = p_meas_adc->value_q15[ADC_TEMP2];
-    meas_inst.adc_value.value_q15[ADC_TEMP3] = p_meas_adc->value_q15[ADC_TEMP3];
-    meas_inst.adc_value.value_q15[ADC_TEMP4] = p_meas_adc->value_q15[ADC_TEMP4];
-    
-    meas_inst.adc_value.value_q15[ADC_HUMI1]  = p_meas_adc->value_q15[ADC_HUMI1];
-    meas_inst.adc_value.value_q15[ADC_HUMI2]  = p_meas_adc->value_q15[ADC_HUMI2];
-    meas_inst.adc_value.value_q15[ADC_HUMI3]  = p_meas_adc->value_q15[ADC_HUMI3];
-    meas_inst.adc_value.value_q15[ADC_HUMI4]  = p_meas_adc->value_q15[ADC_HUMI4];
+
+}
+
+void meas_get_emeter_value(void)
+{
+
 }
 
 void meas_process(void)
@@ -220,24 +217,24 @@ void meas_export_to_state(state_meas_t *p_state_meas)
  ==================================================================================================*/
 void meas_update_raw_values(void)
 {
-    meas_inst.obj[MEAS_TEMP1_MCU].raw = meas_inst.adc_value.value_q15[ADC_TEMP1];
-    meas_inst.obj[MEAS_TEMP2_MCU].raw = meas_inst.adc_value.value_q15[ADC_TEMP2];
-    meas_inst.obj[MEAS_TEMP3_MCU].raw = meas_inst.adc_value.value_q15[ADC_TEMP3];
-    meas_inst.obj[MEAS_TEMP4_MCU].raw = meas_inst.adc_value.value_q15[ADC_TEMP4];
-    meas_inst.obj[MEAS_HUM1_MCU].raw  = meas_inst.adc_value.value_q15[ADC_HUMI1];
-    meas_inst.obj[MEAS_HUM2_MCU].raw  = meas_inst.adc_value.value_q15[ADC_HUMI2];
-    meas_inst.obj[MEAS_HUM3_MCU].raw  = meas_inst.adc_value.value_q15[ADC_HUMI3];
-    meas_inst.obj[MEAS_HUM4_MCU].raw  = meas_inst.adc_value.value_q15[ADC_HUMI4];
+    meas_inst.obj[MEAS_TEMP1_MCU].raw = meas_inst.adc_value.value[ADC_TEMP1];
+    meas_inst.obj[MEAS_TEMP2_MCU].raw = meas_inst.adc_value.value[ADC_TEMP2];
+    meas_inst.obj[MEAS_TEMP3_MCU].raw = meas_inst.adc_value.value[ADC_TEMP3];
+    meas_inst.obj[MEAS_TEMP4_MCU].raw = meas_inst.adc_value.value[ADC_TEMP4];
+    meas_inst.obj[MEAS_HUM1_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI1];
+    meas_inst.obj[MEAS_HUM2_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI2];
+    meas_inst.obj[MEAS_HUM3_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI3];
+    meas_inst.obj[MEAS_HUM4_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI4];
 
-    meas_inst.obj[MEAS_CUR1_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_CUR_1];
-    meas_inst.obj[MEAS_CUR2_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_CUR_2];
-    meas_inst.obj[MEAS_CUR3_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_CUR_3];
-    meas_inst.obj[MEAS_CUR4_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_CUR_4];
+    meas_inst.obj[MEAS_CUR1_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_1];
+    meas_inst.obj[MEAS_CUR2_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_2];
+    meas_inst.obj[MEAS_CUR3_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_3];
+    meas_inst.obj[MEAS_CUR4_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_4];
 
-    meas_inst.obj[MEAS_VOL1_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_VOL_1];
-    meas_inst.obj[MEAS_VOL2_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_VOL_2];
-    meas_inst.obj[MEAS_VOL3_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_VOL_3];
-    meas_inst.obj[MEAS_VOL4_BATT].raw = meas_inst.emeter_value.value_q15[EMETER_VOL_4];
+    meas_inst.obj[MEAS_VOL1_BATT].raw = meas_inst.emeter_value.value[EMETER_VOL_1];
+    meas_inst.obj[MEAS_VOL2_BATT].raw = meas_inst.emeter_value.value[EMETER_VOL_2];
+    meas_inst.obj[MEAS_VOL3_BATT].raw = meas_inst.emeter_value.value[EMETER_VOL_3];
+    meas_inst.obj[MEAS_VOL4_BATT].raw = meas_inst.emeter_value.value[EMETER_VOL_4];
 }
 
  void meas_update_values_q15(void)

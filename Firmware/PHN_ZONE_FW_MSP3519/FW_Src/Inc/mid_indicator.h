@@ -25,8 +25,9 @@
 /**
  * @brief Include required header files.
  */
-#include "mid_config.h"
 #include "drv_gpio.h"
+#include "mid_config.h"
+
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

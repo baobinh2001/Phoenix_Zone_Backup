@@ -51,7 +51,7 @@
 #define SAMPLE_TIME                 1.0f/SAMPLE_FREQ            // Unit: s
 
 #define ADC_RESOLUTION              12
-#define EMETER_ADC_RESOLUTION       8
+#define EMETER_ADC_RESOLUTION       10
 
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
@@ -136,7 +136,8 @@ typedef enum {
 } can_id_e;
 
 typedef enum {
-    SPI_E_METER = 0
+    SPI_E_METER = 0,
+    SPI_ID_MAX
 } spi_id_e;
 
 typedef enum {
@@ -162,7 +163,7 @@ typedef enum {
 } timer_id_e;
 
 typedef struct {
-    q15_t value_q15[ADC_ID_MAX];
+    q15_t value[ADC_ID_MAX];
 } meas_adc_t;
 
 /***************************************************************************************************
