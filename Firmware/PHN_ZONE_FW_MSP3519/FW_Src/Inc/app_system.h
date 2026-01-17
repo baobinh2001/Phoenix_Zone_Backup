@@ -30,6 +30,7 @@
 #include "drv_uart.h"
 #include "drv_adc.h"
 #include "drv_pwm.h"
+#include "drv_spi.h"
 
 #include "mid_config.h"
 #include "mid_indicator.h"

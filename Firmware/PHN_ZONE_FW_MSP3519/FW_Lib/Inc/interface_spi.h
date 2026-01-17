@@ -88,7 +88,7 @@ typedef struct {
 } spi_sw_data_t;
 
 typedef struct {
-
+    SPI_Regs*    spi_base;
 } spi_hw_cfg_t;
 
 typedef struct {

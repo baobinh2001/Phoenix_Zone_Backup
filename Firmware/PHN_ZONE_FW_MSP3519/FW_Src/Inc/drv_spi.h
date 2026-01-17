@@ -25,6 +25,7 @@
 /**
  * @brief Include required header files.
  */
+#include "msp3519_spi.h"
 #include "interface_spi.h"
 #include "drv_config.h"
 

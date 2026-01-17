@@ -87,7 +87,7 @@
 /**
  * @brief Static helper function prototypes.
  */
-
+void spi_test(void);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -110,11 +110,13 @@ uint32_t begin = 0;
 uint32_t end = 0;
 uint32_t elapsed = 0;
 uint16_t cnt_1s = 0;
-uint16_t cnt_2s = 0;
+uint32_t cnt_5s = 0;
 
 bool    flag_enable_spi_tx = false;
-volatile uint8_t gRxData;
+volatile uint8_t gRxData[3];
 volatile uint8_t gTxData[3];
+volatile uint8_t debug[10];
+uint8_t index;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -141,15 +143,18 @@ void sys_initialization(void)
     gpio_init();
     adc_init();
     pwm_init();
+    spi_init();
 
     indi_init();
     peri_init();
 
-    gTxData[0] = 1;
-    gTxData[1] = 192;
-    gTxData[2] = 85;
+    
 
     DL_Timer_startCounter(TIMER_INST);
+
+    // Transmit msg through SPI
+
+
     isr_init();
 }
 
@@ -166,11 +171,13 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_1s++ >= 10000) {
         cnt_1s         = 0;
-        flag_enable_spi_tx = true;
+   
     }
 
-    if (cnt_2s++ >= 20000) {
-        cnt_2s         = 0;
+    if (cnt_5s++ >= 50000) {
+        cnt_5s         = 0;
+        flag_enable_spi_tx = true;
+        // DL_GPIO_setPins(GPIO_SPI_PORT, GPIO_SPI_CS_PIN);
     }
 
     end = DL_TimerG_getTimerCount(TIMER_INST);
@@ -180,15 +187,20 @@ void sys_interrupt_service_routine(void)
 void sys_infinite_loop(void)
 {
     // Monitor system through UART
-    snprintf(debug_buffer, sizeof(debug_buffer), "%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld\r\n", 
-    adc_inst[ADC_HUMI1].ctx.sw_data.value,
-    adc_inst[ADC_HUMI2].ctx.sw_data.value,
-    adc_inst[ADC_HUMI3].ctx.sw_data.value,
-    adc_inst[ADC_HUMI4].ctx.sw_data.value,
-    adc_inst[ADC_TEMP1].ctx.sw_data.value,
-    adc_inst[ADC_TEMP2].ctx.sw_data.value,
-    adc_inst[ADC_TEMP3].ctx.sw_data.value,
-    adc_inst[ADC_TEMP4].ctx.sw_data.value);
+    // snprintf(debug_buffer, sizeof(debug_buffer), "%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld\r\n", 
+    // adc_inst[ADC_HUMI1].ctx.sw_data.value,
+    // adc_inst[ADC_HUMI2].ctx.sw_data.value,
+    // adc_inst[ADC_HUMI3].ctx.sw_data.value,
+    // adc_inst[ADC_HUMI4].ctx.sw_data.value,
+    // adc_inst[ADC_TEMP1].ctx.sw_data.value,
+    // adc_inst[ADC_TEMP2].ctx.sw_data.value,
+    // adc_inst[ADC_TEMP3].ctx.sw_data.value,
+    // adc_inst[ADC_TEMP4].ctx.sw_data.value);
+
+    snprintf(debug_buffer, sizeof(debug_buffer), "%u, %u, %u\r\n", 
+        gRxData[0],
+        gRxData[1],
+        gRxData[2]);
 
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++) {
         DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
@@ -196,18 +208,22 @@ void sys_infinite_loop(void)
     }
 
     if (flag_enable_spi_tx == true) {
-        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[0]);
-        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[1]);
-        DL_SPI_transmitData8(SPI_COMM_INST, gTxData[2]);
-        gRxData = DL_SPI_receiveDataBlocking8(SPI_COMM_INST);
+        // DL_GPIO_setPins(GPIO_SPI_PORT, GPIO_SPI_CS_PIN);
+        // gRxData = DL_SPI_receiveDataBlocking8(SPI_COMM_INST);
         // // /* Toggle LED and USER_TEST pin */
         // DL_GPIO_togglePins(MCU_LED_PORT, MCU_LED_MCU_LED_1_PIN);
 
         /* Pause code execution to allow user to check value of gRxData */
         // __BKPT(0);
-        // gTxData++;
+        spi_test();
         flag_enable_spi_tx = false;
     }
+    
+    // gRxData = DL_SPI_receiveDataBlocking8(SPI_COMM_INST);
+    // if ((gRxData != 0)&&(index < 10)) {
+    //     debug[index] = gRxData;
+    //     index++;
+    // }
 }
 
 void sys_restart(void)
@@ -230,7 +246,30 @@ void sys_restart(void)
 /*==================================================================================================
  *                               LOCAL FUNCTION DEFINITIONS
  ==================================================================================================*/
+void spi_test(void)
+{
+    gTxData[0] = 1;
+    gTxData[1] = 192;
+    gTxData[2] = 85;
+    DL_GPIO_clearPins(GPIO_SPI_PORT, GPIO_SPI_CS_PIN);
 
+    // DL_SPI_transmitData8(SPI_COMM_INST, gTxData[0]);
+    // DL_SPI_transmitData8(SPI_COMM_INST, gTxData[1]);
+    // DL_SPI_transmitData8(SPI_COMM_INST, gTxData[2]);
+
+    spi_transmit_msg(SPI_E_METER, gTxData[0]);
+    spi_transmit_msg(SPI_E_METER, gTxData[1]);
+    spi_transmit_msg(SPI_E_METER, gTxData[2]);
+
+    // delay_cycles(8000);
+    for (uint8_t i = 0; i < 3; i++) {
+        // gRxData[i] = DL_SPI_receiveDataBlocking8(SPI_COMM_INST);
+        spi_receive_msg(SPI_E_METER, &gRxData[i]);
+    }
+
+    DL_GPIO_setPins(GPIO_SPI_PORT, GPIO_SPI_CS_PIN);
+    gpio_toggle_pin(GPIO_MCU_LED2);
+}
 
 /***************************************************************************************************
  * End of file

@@ -183,8 +183,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
         GPIO_SPI_COMM_IOMUX_PICO, GPIO_SPI_COMM_IOMUX_PICO_FUNC);
     DL_GPIO_initPeripheralInputFunction(
         GPIO_SPI_COMM_IOMUX_POCI, GPIO_SPI_COMM_IOMUX_POCI_FUNC);
-    DL_GPIO_initPeripheralOutputFunction(
-        GPIO_SPI_COMM_IOMUX_CS0, GPIO_SPI_COMM_IOMUX_CS0_FUNC);
+
+    DL_GPIO_initDigitalOutput(GPIO_SPI_CS_IOMUX);
 
     DL_GPIO_initDigitalOutput(CTRL_RL_CTRL_RL_L1_IOMUX);
 
@@ -260,7 +260,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		DL_DL_4_R_PIN |
 		MCU_RL_MCU_RL1_PIN |
 		MCU_RL_MCU_RL2_PIN);
-    DL_GPIO_clearPins(GPIOB, CTRL_RL_CTRL_RL_L2_PIN |
+    DL_GPIO_clearPins(GPIOB, GPIO_SPI_CS_PIN |
+		CTRL_RL_CTRL_RL_L2_PIN |
 		CTRL_RL_CTRL_RL_L3_PIN |
 		CTRL_RL_CTRL_RL_L4_PIN |
 		DL_DL_1_G_PIN |
@@ -271,7 +272,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		MCU_LED_MCU_LED_2_PIN |
 		MCU_RL_MCU_RL3_PIN |
 		MCU_RL_MCU_RL4_PIN);
-    DL_GPIO_enableOutput(GPIOB, CTRL_RL_CTRL_RL_L2_PIN |
+    DL_GPIO_enableOutput(GPIOB, GPIO_SPI_CS_PIN |
+		CTRL_RL_CTRL_RL_L2_PIN |
 		CTRL_RL_CTRL_RL_L3_PIN |
 		CTRL_RL_CTRL_RL_L4_PIN |
 		DL_DL_1_G_PIN |
@@ -654,11 +656,10 @@ SYSCONFIG_WEAK void SYSCFG_DL_UART_DEBUG_init(void)
 
 static const DL_SPI_Config gSPI_COMM_config = {
     .mode        = DL_SPI_MODE_CONTROLLER,
-    .frameFormat = DL_SPI_FRAME_FORMAT_MOTO4_POL0_PHA0,
+    .frameFormat = DL_SPI_FRAME_FORMAT_MOTO3_POL0_PHA0,
     .parity      = DL_SPI_PARITY_NONE,
     .dataSize    = DL_SPI_DATA_SIZE_8,
     .bitOrder    = DL_SPI_BIT_ORDER_MSB_FIRST,
-    .chipSelectPin = DL_SPI_CHIP_SELECT_0,
 };
 
 static const DL_SPI_ClockConfig gSPI_COMM_clockConfig = {

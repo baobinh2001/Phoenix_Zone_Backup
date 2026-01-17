@@ -199,10 +199,6 @@ extern "C" {
 #define GPIO_SPI_COMM_SCLK_PIN                                   DL_GPIO_PIN_16
 #define GPIO_SPI_COMM_IOMUX_SCLK                                (IOMUX_PINCM33)
 #define GPIO_SPI_COMM_IOMUX_SCLK_FUNC                IOMUX_PINCM33_PF_SPI1_SCLK
-#define GPIO_SPI_COMM_CS0_PORT                                            GPIOB
-#define GPIO_SPI_COMM_CS0_PIN                                    DL_GPIO_PIN_13
-#define GPIO_SPI_COMM_IOMUX_CS0                                 (IOMUX_PINCM30)
-#define GPIO_SPI_COMM_IOMUX_CS0_FUNC                  IOMUX_PINCM30_PF_SPI1_CS0
 
 
 
@@ -268,6 +264,12 @@ extern "C" {
 
 
 
+/* Port definition for Pin Group GPIO_SPI */
+#define GPIO_SPI_PORT                                                    (GPIOB)
+
+/* Defines for CS: GPIOB.13 with pinCMx 30 on package pin 1 */
+#define GPIO_SPI_CS_PIN                                         (DL_GPIO_PIN_13)
+#define GPIO_SPI_CS_IOMUX                                        (IOMUX_PINCM30)
 /* Defines for CTRL_RL_L1: GPIOA.9 with pinCMx 20 on package pin 55 */
 #define CTRL_RL_CTRL_RL_L1_PORT                                          (GPIOA)
 #define CTRL_RL_CTRL_RL_L1_PIN                                   (DL_GPIO_PIN_9)
