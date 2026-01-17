@@ -82,7 +82,7 @@
  * @brief Public data types and enumerations for interface gpio.
  */
 typedef struct {
-    uint8_t value;
+    uint16_t value;
 } gpio_sw_data_t;
     
 typedef struct {

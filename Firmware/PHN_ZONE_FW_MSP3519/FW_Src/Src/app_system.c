@@ -106,11 +106,11 @@
 /**
  * @brief Module-scope variables.
  */
-uint32_t begin = 0, end = 0, elapsed = 0;
-
-uint16_t cnt_1s = 0, cnt_2s = 0;
-float_t num_float = -115.2;
-int16_t num_int = -35;
+uint32_t begin = 0;
+uint32_t end = 0;
+uint32_t elapsed = 0;
+uint16_t cnt_1s = 0;
+uint16_t cnt_2s = 0;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -135,9 +135,11 @@ int16_t num_int = -35;
 void sys_initialization(void)
 {
     gpio_init();
-    indi_init();
     adc_init();
-    adc_start_conversion();
+    pwm_init();
+
+    indi_init();
+    peri_init();
 
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
@@ -149,6 +151,11 @@ void sys_interrupt_service_routine(void)
     // Heart beat LED
     indi_process(INDI_LED1);
 
+    adc_get_value();
+
+
+
+
     if (cnt_1s++ >= 10000) {
         cnt_1s         = 0;
     }
@@ -156,7 +163,7 @@ void sys_interrupt_service_routine(void)
     if (cnt_2s++ >= 20000) {
         cnt_2s         = 0;
     }
-    adc_get_value();
+
     end = DL_TimerG_getTimerCount(TIMER_INST);
     elapsed = end - begin; 
 }

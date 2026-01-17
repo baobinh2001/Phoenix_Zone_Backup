@@ -148,6 +148,7 @@ void adc_init(void)
     adc_config(ADC_HUMI3, ADC1, ADC1_ADCMEM_HUM3_MCU);
     adc_config(ADC_HUMI4, ADC1, ADC1_ADCMEM_HUM4_MCU);
 
+    adc_start_conversion();
 }
 
 void adc_start_conversion(void)

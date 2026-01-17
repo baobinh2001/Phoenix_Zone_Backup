@@ -182,9 +182,10 @@ void gpio_toggle_pin(gpio_id_e id)
     gpio_inst[id].method->toggle(&gpio_inst[id].ctx);
 }
 
-void gpio_read_pin(gpio_id_e id)
+uint16_t gpio_read_pin(gpio_id_e id)
 {
     gpio_inst[id].method->read(&gpio_inst[id].ctx);
+    return gpio_inst[id].ctx.sw_data.value;
 }
 
 

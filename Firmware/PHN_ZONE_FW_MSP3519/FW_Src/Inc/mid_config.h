@@ -228,6 +228,22 @@ typedef enum {
     GW_DISABLE_CHARGE = 1
 } charger_permission_e;
 
+typedef enum {
+    FAN_1 = 0,
+    FAN_2 = 1,
+    FAN_3 = 2,
+    FAN_4 = 3,
+    FAN_ID_MAX
+} fan_id_e;
+
+typedef enum {
+    DOOR_LIGHT_1 = 0,
+    DOOR_LIGHT_2 = 1,
+    DOOR_LIGHT_3 = 2,
+    DOOR_LIGHT_4 = 3,
+    DOOR_LIGHT_ID_MAX
+} door_light_id_e;
+
 typedef struct {
     q15_t value_15[MEAS_ID_MAX];
 } state_meas_t;
