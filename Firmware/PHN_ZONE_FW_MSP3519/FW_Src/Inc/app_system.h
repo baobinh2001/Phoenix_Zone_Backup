@@ -25,13 +25,15 @@
 /**
  * @brief Include required header files.
  */
-#include "mid_config.h"
-#include "mid_indicator.h"
-
 #include "drv_isr.h"
 #include "drv_gpio.h"
 #include "drv_uart.h"
 #include "drv_adc.h"
+
+#include "mid_config.h"
+#include "mid_indicator.h"
+#include "mid_peripherals.h"
+
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

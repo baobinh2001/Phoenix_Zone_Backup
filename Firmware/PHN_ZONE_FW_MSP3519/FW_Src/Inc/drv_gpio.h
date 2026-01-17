@@ -110,7 +110,7 @@ void gpio_init(void);
 void gpio_set_pin(gpio_id_e id);
 void gpio_clear_pin(gpio_id_e id);
 void gpio_toggle_pin(gpio_id_e id);
-void gpio_read_pin(gpio_id_e id);
+uint16_t gpio_read_pin(gpio_id_e id);
 // void gpio_export_to_state(state_gpio_t *p_state_gpio);
 
 /**
