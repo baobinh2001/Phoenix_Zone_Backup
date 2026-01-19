@@ -36,6 +36,10 @@
 #include "mid_indicator.h"
 #include "mid_peripherals.h"
 #include "mid_emeter.h"
+#include "mid_meas.h"
+
+#include "app_statemgt.h"
+
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

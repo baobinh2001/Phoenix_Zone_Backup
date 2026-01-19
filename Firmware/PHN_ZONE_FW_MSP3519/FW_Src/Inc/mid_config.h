@@ -275,6 +275,10 @@ typedef struct {
     charger_permission_e permission_charge[CHARGER_ID_MAX];
 } state_gw_t;
 
+typedef struct {
+    
+} state_peri_t;
+
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
 * ----------------------------------------

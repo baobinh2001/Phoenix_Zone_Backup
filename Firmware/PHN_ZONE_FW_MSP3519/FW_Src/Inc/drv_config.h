@@ -53,6 +53,9 @@
 #define ADC_RESOLUTION              12
 #define EMETER_ADC_RESOLUTION       10
 
+#define CNT_1S                      (uint16_t) 1 * SAMPLE_FREQ
+#define CNT_2S                      (uint16_t) 2 * SAMPLE_FREQ
+
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
 * ------------------------------

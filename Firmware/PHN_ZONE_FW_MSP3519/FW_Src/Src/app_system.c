@@ -109,8 +109,8 @@
 uint32_t begin = 0;
 uint32_t end = 0;
 uint32_t elapsed = 0;
-uint16_t cnt_1s = 0;
-uint16_t cnt_2s = 0;
+uint16_t cnt_sample_1s = 0;
+uint16_t cnt_sample_2s = 0;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -139,8 +139,9 @@ void sys_initialization(void)
     pwm_init();
 
     indi_init();
+    meas_init();
     peri_init();
-
+   
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -150,18 +151,18 @@ void sys_interrupt_service_routine(void)
     begin = DL_TimerG_getTimerCount(TIMER_INST);
     // Heart beat LED
     indi_process(INDI_LED1);
+    
+    meas_get_adc_value();
+    meas_get_emeter_value();
+    meas_process();
+    meas_export_to_state(&state_inst.data.meas);
 
-    adc_get_value();
-
-
-
-
-    if (cnt_1s++ >= 10000) {
-        cnt_1s         = 0;
+    if (cnt_sample_1s++ >= CNT_1S) {
+        cnt_sample_1s = 0;
     }
 
-    if (cnt_2s++ >= 20000) {
-        cnt_2s         = 0;
+    if (cnt_sample_2s++ >= CNT_2S) {
+        cnt_sample_2s = 0;
     }
 
     end = DL_TimerG_getTimerCount(TIMER_INST);

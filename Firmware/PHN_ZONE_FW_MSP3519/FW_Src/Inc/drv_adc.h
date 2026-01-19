@@ -109,6 +109,7 @@
 void adc_init(void);
 void adc_start_conversion(void);
 void adc_get_value(void);
+void adc_export_to_meas(meas_adc_t *p_meas_adc);
 
 /**
  * @brief   Function description
