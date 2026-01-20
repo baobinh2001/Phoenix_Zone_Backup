@@ -12,7 +12,8 @@
 | 9   | 15/01/2026    | v0.0.9              | Feat: Khởi tạo thư viện uart phục vụ quan sát tham số hệ thống             | Nguyễn Quốc Uy    | Obsoleted  |
 |10   | 16/01/2026    | v0.0.10             | Feat: Khởi tạo thư viện pwm                                                | Tống Văn Toàn     | Obsoleted  |
 |11   | 16/01/2026    | v0.0.11             | Feat: Khởi tạo thư viện adc                                                | Tống Văn Toàn     | Obsoleted  |
-|12   | 17/01/2026    | v0.0.12             | Feat: Khởi tạo module peripherals                                          | Nguyễn Quốc Uy    | Active     |
+|12   | 17/01/2026    | v0.0.12             | Feat: Khởi tạo module peripherals                                          | Nguyễn Quốc Uy    | Obsoleted  |
+|13   | 20/01/2026    | v0.0.13             | Feat: Init code for emeter module                                          | Nguyễn Quốc Uy    | Active     |
 
 
 > Ghi chú: Cập nhật bảng này mỗi khi có thay đổi liên quan đến firmware.
