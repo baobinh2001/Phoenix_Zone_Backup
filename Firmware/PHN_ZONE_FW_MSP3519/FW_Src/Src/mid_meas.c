@@ -169,7 +169,7 @@ void meas_get_emeter_value(void)
 
 void meas_process(void)
 {
-    // meas_update_raw_values();
+    meas_update_raw_values();
     meas_update_values_q15();
     // meas_update_values_f32();
 }

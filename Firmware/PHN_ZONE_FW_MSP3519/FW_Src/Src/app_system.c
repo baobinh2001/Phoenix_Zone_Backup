@@ -109,6 +109,7 @@
 uint32_t begin = 0;
 uint32_t end = 0;
 uint32_t elapsed = 0;
+uint32_t elapsed_max = 0;
 uint16_t cnt_sample_1s = 0;
 uint16_t cnt_sample_2s = 0;
 /***************************************************************************************************
@@ -146,12 +147,21 @@ void sys_initialization(void)
     isr_init();
 }
 
+/*
+    Total time = 80M / 10kHz = 8000 cycles
+    
+
+    Additional time execute when using for loop: 3.5 cycle/statement
+*/
 void sys_interrupt_service_routine(void)
 {
+     // Get counter to measure time execute
     begin = DL_TimerG_getTimerCount(TIMER_INST);
+    
     // Heart beat LED
     indi_process(INDI_LED1);
     
+    // Measurement module
     meas_get_adc_value();
     meas_get_emeter_value();
     meas_process();
@@ -165,8 +175,12 @@ void sys_interrupt_service_routine(void)
         cnt_sample_2s = 0;
     }
 
+    // Get counter to measure time execute
     end = DL_TimerG_getTimerCount(TIMER_INST);
-    elapsed = end - begin; 
+    elapsed = end - begin;
+    if ((elapsed > elapsed_max) && (end > begin)) {
+        elapsed_max = elapsed;
+    }
 }
 
 void sys_infinite_loop(void)
