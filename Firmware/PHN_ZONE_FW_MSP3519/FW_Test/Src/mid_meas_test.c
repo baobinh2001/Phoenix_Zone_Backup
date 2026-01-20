@@ -137,7 +137,7 @@ void meas_test(meas_adc_t *p_meas_adc)
         meas_init();
         flag_init_module_success = true;
     } else {
-        meas_get_adc_value(p_meas_adc);
+        meas_get_adc_value();
         meas_process();
         meas_export_to_state(&test_meas_results);
     }

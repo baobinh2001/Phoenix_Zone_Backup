@@ -25,10 +25,11 @@
 /**
  * @brief Include required header files.
  */
+#include "drv_config.h"
+
 #include "mid_meas_lib.h"
 #include "mid_fault_lib.h"
 #include "mid_indicator_lib.h"
-#include "drv_config.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
@@ -257,7 +258,7 @@ typedef struct {
 } state_door_stt_t;
 
 typedef struct {
-    q15_t value_q15[EMETER_CHANNEL_ID_MAX];
+    q15_t value[EMETER_CHANNEL_ID_MAX];
 } meas_emeter_t;
 
 typedef struct {

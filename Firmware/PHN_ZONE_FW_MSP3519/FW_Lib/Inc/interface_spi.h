@@ -83,7 +83,8 @@
  * @brief Public data types and enumerations for interface spi.
  */
 typedef struct {
-
+    uint8_t tx_buffer;
+    uint8_t rx_buffer;
 } spi_sw_data_t;
 
 typedef struct {
@@ -98,15 +99,16 @@ typedef struct {
 
 typedef struct {
     void (*init)(spi_ctx_t *ctx);
-    void (*send)(spi_ctx_t *ctx, uint8_t *data, uint16_t size);
-    void (*receive)(spi_ctx_t *ctx, uint8_t *data, uint16_t size);
+    void (*transmit)(spi_ctx_t *ctx);
+    void (*receive)(spi_ctx_t *ctx);
 } spi_method_t;
 
 typedef struct {
     spi_ctx_t    ctx;
     spi_method_t *method;
-} spi_objt_t;
+} spi_obj_t;
 
+void spi_create_method(spi_obj_t *p_spi_obj);
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
 * ----------------------------------------
