@@ -38,6 +38,7 @@
 #include "mid_peripherals.h"
 #include "mid_emeter.h"
 #include "mid_meas.h"
+#include "mid_faultmgt.h"
 
 #include "app_statemgt.h"
 

@@ -89,7 +89,7 @@ typedef enum {
 } fault_mode_t;
 
 typedef struct {
-    uint32_t counter;
+    uint32_t cnt_debounce;
 } fault_obj_t;
 
 /*==================================================================================================

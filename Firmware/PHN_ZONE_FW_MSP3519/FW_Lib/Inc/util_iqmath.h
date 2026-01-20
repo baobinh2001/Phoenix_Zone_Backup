@@ -41,6 +41,8 @@
 /**
  * @brief Public constant definitions.
  */
+#define IQ_MATH_FORMAT          15                                      // Q15 Format
+
 #define _q15(a) 			    (q31_t)(a * 32768.0f + 0.5f)
 #define _q15_sub(a, b)		    (q31_t)((a)	- (b))
 #define _q15_add(a, b)		    (q31_t)((a)	+ (b))

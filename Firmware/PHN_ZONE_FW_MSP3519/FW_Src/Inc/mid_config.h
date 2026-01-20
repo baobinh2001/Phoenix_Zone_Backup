@@ -28,7 +28,7 @@
 #include "drv_config.h"
 
 #include "mid_meas_lib.h"
-#include "mid_fault_lib.h"
+#include "mid_faultmgt_lib.h"
 #include "mid_indicator_lib.h"
 
 /***************************************************************************************************
@@ -45,29 +45,29 @@
 /**
  * @brief Public constant definitions.
  */
-#define TEMP1_GAIN_F32						1.0 // Use for calculate real value
-#define TEMP1_OFFSET_F32				    0.0 // Use for calculate real value
+#define TEMP1_GAIN_F32						0.025f // Use for calculate real value
+#define TEMP1_OFFSET_F32				    50.0f // Use for calculate real value
 
-#define TEMP2_GAIN_F32						1.0 // Use for calculate real value
-#define TEMP2_OFFSET_F32				    0.0 // Use for calculate real value
+#define TEMP2_GAIN_F32						0.025f // Use for calculate real value
+#define TEMP2_OFFSET_F32				    50.0f // Use for calculate real value
 
-#define TEMP3_GAIN_F32						1.0 // Use for calculate real value
-#define TEMP3_OFFSET_F32				    0.0 // Use for calculate real value
+#define TEMP3_GAIN_F32						0.025f // Use for calculate real value
+#define TEMP3_OFFSET_F32				    50.0f // Use for calculate real value
 
-#define TEMP4_GAIN_F32						1.0 // Use for calculate real value
-#define TEMP4_OFFSET_F32				    0.0 // Use for calculate real value
+#define TEMP4_GAIN_F32						0.025f // Use for calculate real value
+#define TEMP4_OFFSET_F32				    50.0f // Use for calculate real value
 
-#define HUM1_GAIN_F32						1.0 // Use for calculate real value
-#define HUM1_OFFSET_F32					    0.0 // Use for calculate real value
+#define HUM1_GAIN_F32						0.025f // Use for calculate real value
+#define HUM1_OFFSET_F32					    50.0f // Use for calculate real value
 
-#define HUM2_GAIN_F32						1.0 // Use for calculate real value
-#define HUM2_OFFSET_F32					    0.0 // Use for calculate real value
+#define HUM2_GAIN_F32						0.025f // Use for calculate real value
+#define HUM2_OFFSET_F32					    50.0f // Use for calculate real value
 
-#define HUM3_GAIN_F32						1.0 // Use for calculate real value
-#define HUM3_OFFSET_F32					    0.0 // Use for calculate real value
+#define HUM3_GAIN_F32						0.025f // Use for calculate real value
+#define HUM3_OFFSET_F32					    50.0f // Use for calculate real value
 
-#define HUM4_GAIN_F32						1.0 // Use for calculate real value
-#define HUM4_OFFSET_F32					    0.0 // Use for calculate real value
+#define HUM4_GAIN_F32						0.025f // Use for calculate real value
+#define HUM4_OFFSET_F32					    50.0f // Use for calculate real value
 
 #define VOL1_HIGH_LIMIT_HARD                112.2f         
 #define VOL1_HIGH_LIMIT_SOFT                95.0f
@@ -86,19 +86,19 @@
 #define VOL4_SCALE_FACTOR                   _q15(VOL4_HIGH_LIMIT_HARD/VOL4_HIGH_LIMIT_SOFT)
 
 #define CUR1_HIGH_LIMIT_HARD                33.0f        
-#define CUR1_HIGH_LIMIT_SOFT                17.0f
+#define CUR1_HIGH_LIMIT_SOFT                20.0f
 #define CUR1_SCALE_FACTOR                   _q15(CUR1_HIGH_LIMIT_HARD/CUR1_HIGH_LIMIT_SOFT)
 
 #define CUR2_HIGH_LIMIT_HARD                33.0f         
-#define CUR2_HIGH_LIMIT_SOFT                17.0f
+#define CUR2_HIGH_LIMIT_SOFT                20.0f
 #define CUR2_SCALE_FACTOR                   _q15(CUR2_HIGH_LIMIT_HARD/CUR2_HIGH_LIMIT_SOFT)
 
 #define CUR3_HIGH_LIMIT_HARD                33.0f       
-#define CUR3_HIGH_LIMIT_SOFT                17.0f
+#define CUR3_HIGH_LIMIT_SOFT                20.0f
 #define CUR3_SCALE_FACTOR                   _q15(CUR3_HIGH_LIMIT_HARD/CUR3_HIGH_LIMIT_SOFT)
 
 #define CUR4_HIGH_LIMIT_HARD                33.0f 
-#define CUR4_HIGH_LIMIT_SOFT                17.0f
+#define CUR4_HIGH_LIMIT_SOFT                20.0f
 #define CUR4_SCALE_FACTOR                   _q15(CUR4_HIGH_LIMIT_HARD/CUR4_HIGH_LIMIT_SOFT)
 
 /***************************************************************************************************
@@ -166,6 +166,14 @@ typedef enum {
     FAULT_HUM2_OHP  = 5,
     FAULT_HUM3_OHP  = 6,
     FAULT_HUM4_OHP  = 7,
+    FAULT_CURR1_OCP = 8,
+    FAULT_CURR2_OCP = 9,
+    FAULT_CURR3_OCP = 10,
+    FAULT_CURR4_OCP = 11,
+    FAULT_VOLT1_OVP = 12,
+    FAULT_VOLT2_OVP = 13,
+    FAULT_VOLT3_OVP = 14,
+    FAULT_VOLT4_OVP = 15,
     FAULT_ID_MAX
 } fault_id_e;
 
