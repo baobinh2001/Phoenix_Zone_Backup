@@ -133,8 +133,6 @@ meas_inst_t meas_inst;
  */
 void meas_init(void)
 {
-    adc_init();
-
     meas_config_para_q15(&meas_inst.obj[MEAS_VOL1_BATT], VOL1_SCALE_FACTOR, VOL1_HIGH_LIMIT_SOFT, EMETER_ADC_RESOLUTION);
     meas_config_para_q15(&meas_inst.obj[MEAS_VOL2_BATT], VOL2_SCALE_FACTOR, VOL2_HIGH_LIMIT_SOFT, EMETER_ADC_RESOLUTION);
     meas_config_para_q15(&meas_inst.obj[MEAS_VOL3_BATT], VOL3_SCALE_FACTOR, VOL3_HIGH_LIMIT_SOFT, EMETER_ADC_RESOLUTION);
@@ -164,7 +162,7 @@ void meas_get_adc_value(void)
 
 void meas_get_emeter_value(void)
 {
-    
+    emeter_export_to_meas(&meas_inst.emeter_value);
 }
 
 void meas_process(void)

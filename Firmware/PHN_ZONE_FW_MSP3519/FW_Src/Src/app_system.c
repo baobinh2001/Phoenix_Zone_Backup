@@ -110,8 +110,15 @@ uint32_t begin = 0;
 uint32_t end = 0;
 uint32_t elapsed = 0;
 uint32_t elapsed_max = 0;
+uint16_t cnt_sample_10ms = 0;
 uint16_t cnt_sample_1s = 0;
 uint16_t cnt_sample_2s = 0;
+
+// emeter variables
+int index_channel_emeter = 0;
+bool flag_start_trans_spi = false;
+
+bool flag_sample_2s = false;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -138,11 +145,13 @@ void sys_initialization(void)
     gpio_init();
     adc_init();
     pwm_init();
+    spi_init();
 
     indi_init();
+    emeter_init();
     meas_init();
     peri_init();
-   
+
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -167,6 +176,13 @@ void sys_interrupt_service_routine(void)
     meas_process();
     meas_export_to_state(&state_inst.data.meas);
 
+
+    if (cnt_sample_10ms++ >= 100)
+    {
+        cnt_sample_10ms = 0;
+        flag_start_trans_spi = true;
+    }
+
     if (cnt_sample_1s++ >= CNT_1S) {
         cnt_sample_1s = 0;
     }
@@ -186,19 +202,29 @@ void sys_interrupt_service_routine(void)
 void sys_infinite_loop(void)
 {
     // Monitor system through UART
-    snprintf(debug_buffer, sizeof(debug_buffer), "%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld ,%ld\r\n", 
-    adc_inst[ADC_HUMI1].ctx.sw_data.value,
-    adc_inst[ADC_HUMI2].ctx.sw_data.value,
-    adc_inst[ADC_HUMI3].ctx.sw_data.value,
-    adc_inst[ADC_HUMI4].ctx.sw_data.value,
-    adc_inst[ADC_TEMP1].ctx.sw_data.value,
-    adc_inst[ADC_TEMP2].ctx.sw_data.value,
-    adc_inst[ADC_TEMP3].ctx.sw_data.value,
-    adc_inst[ADC_TEMP4].ctx.sw_data.value);
+    snprintf(debug_buffer, sizeof(debug_buffer), "%u,%u ,%u ,%u ,%ld ,%ld ,%ld ,%ld\r\n", 
+        emeter_inst.obj[EMETER_CUR_1].value,
+        emeter_inst.obj[EMETER_CUR_1].recv_msg[0],
+        emeter_inst.obj[EMETER_CUR_1].recv_msg[1],
+        emeter_inst.obj[EMETER_CUR_1].recv_msg[2],
+        adc_inst[ADC_TEMP1].ctx.sw_data.value,
+        adc_inst[ADC_TEMP2].ctx.sw_data.value,
+        adc_inst[ADC_TEMP3].ctx.sw_data.value,
+        adc_inst[ADC_TEMP4].ctx.sw_data.value);
 
-    for (uint8_t i = 0; debug_buffer[i] != '\0'; i++) {
+    for (uint8_t i = 0; debug_buffer[i] != '\0'; i++)
+    {
         DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
         delay_cycles(100000);
+    }
+
+    if (flag_start_trans_spi == true)
+    {
+        emeter_update_value(index_channel_emeter);
+        if (index_channel_emeter++ > EMETER_CHANNEL_ID_MAX - 2) {
+            index_channel_emeter = 0;
+        }
+        flag_start_trans_spi = false;
     }
 }
 

@@ -40,6 +40,8 @@
 
 #include "app_statemgt.h"
 
+#include "mid_emeter_test.h"
+
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

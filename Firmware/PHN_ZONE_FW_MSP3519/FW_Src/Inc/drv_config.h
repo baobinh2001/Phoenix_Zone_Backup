@@ -125,6 +125,7 @@ typedef enum {
     GPIO_LOCK_STT_02 = 21,
     GPIO_LOCK_STT_03 = 22,
     GPIO_LOCK_STT_04 = 23,
+    GPIO_SPI_CS      = 24,
     GPIO_ID_MAX
 } gpio_id_e;
 
