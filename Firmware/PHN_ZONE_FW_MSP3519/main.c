@@ -35,7 +35,6 @@
 
 // User's library
 #include "app_system.h"
-#include "drv_pwm.h"
 
 void TIMER_ISR_INST_IRQHandler(void)
 {
