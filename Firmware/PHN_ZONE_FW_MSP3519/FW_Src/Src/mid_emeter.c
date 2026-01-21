@@ -134,14 +134,19 @@ emeter_inst_t emeter_inst;
  */
 void emeter_init(void)
 {
-    
+    emeter_inst.obj[EMETER_CUR_1].tran_msg[0] = 1;
+    emeter_inst.obj[EMETER_CUR_1].tran_msg[1] = 192;
+    emeter_inst.obj[EMETER_CUR_1].tran_msg[2] = 85;
 }
 
 void emeter_update_value(emeter_channel_id_e id)
 {
-    // emeter_send_request(id);
-    // emeter_get_msg(id);
+    gpio_clear_pin(GPIO_SPI_CS);
+    emeter_send_request(id);
+    emeter_get_msg(id);
     emeter_decode_msg(id);
+    gpio_set_pin(GPIO_SPI_CS);
+    gpio_toggle_pin(GPIO_MCU_LED2);
 }
 
 void emeter_export_to_meas(meas_emeter_t *p_meas_emeter)

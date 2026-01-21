@@ -26,6 +26,7 @@
  * @brief Include required header files.
  */
 #include "drv_spi.h"
+#include "drv_gpio.h"
 
 #include "mid_config.h"
 
@@ -147,7 +148,9 @@ void emeter_export_to_meas(meas_emeter_t *p_meas_emeter);
  * @brief Extern global variables for emeter.
  */
 extern emeter_inst_t emeter_inst;
-
+extern void emeter_send_request(emeter_channel_id_e id);
+extern void emeter_get_msg(emeter_channel_id_e id);
+extern void emeter_decode_msg(emeter_channel_id_e id);
 
 /** @} */ // End of emeter_group
 /** @} */ // End of layer_group

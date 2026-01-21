@@ -53,6 +53,9 @@
 #define ADC_RESOLUTION              12
 #define EMETER_ADC_RESOLUTION       10
 
+#define CNT_1S                      (uint16_t) 1 * SAMPLE_FREQ
+#define CNT_2S                      (uint16_t) 2 * SAMPLE_FREQ
+
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
 * ------------------------------
@@ -122,6 +125,7 @@ typedef enum {
     GPIO_LOCK_STT_02 = 21,
     GPIO_LOCK_STT_03 = 22,
     GPIO_LOCK_STT_04 = 23,
+    GPIO_SPI_CS      = 24,
     GPIO_ID_MAX
 } gpio_id_e;
 

@@ -165,6 +165,13 @@ void adc_get_value(void)
 	}
 }
 
+void adc_export_to_meas(meas_adc_t *p_meas_adc)
+{
+    for (int i = 0; i < ADC_ID_MAX; i++) {
+        p_meas_adc->value[i] = adc_inst[i].ctx.sw_data.value;
+	}
+}
+
 /***************************************************************************************************
 * Function Implementation Guidelines:
 * -----------------------------------

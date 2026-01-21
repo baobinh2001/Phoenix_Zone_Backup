@@ -25,8 +25,11 @@
 /**
  * @brief Include required header files.
  */
+#include "drv_adc.h"
+
 #include "mid_config.h"
 #include "mid_meas_lib.h"
+#include "mid_emeter.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
