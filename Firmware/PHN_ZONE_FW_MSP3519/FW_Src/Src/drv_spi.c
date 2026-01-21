@@ -87,7 +87,7 @@
 /**
  * @brief Static helper function prototypes.
  */
-
+void spi_config(spi_id_e id, SPI_Regs* spi_base);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -132,6 +132,7 @@ spi_inst_t spi_inst;
 void spi_init(void)
 {
     spi_create_method(&spi_inst.obj[SPI_E_METER]);
+    spi_config(SPI_E_METER, SPI1);
 }
 
 void spi_transmit_msg(spi_id_e id, uint8_t data)
@@ -168,7 +169,11 @@ void spi_receive_msg(spi_id_e id, uint8_t *p_data)
 /*==================================================================================================
  *                               LOCAL FUNCTION DEFINITIONS
  ==================================================================================================*/
-
+void spi_config(spi_id_e id, SPI_Regs* spi_base)
+{
+    spi_inst.obj[id].ctx.id = id;
+    spi_inst.obj[id].ctx.hw_cfg.spi_base = spi_base;
+}
 
 /***************************************************************************************************
  * End of file

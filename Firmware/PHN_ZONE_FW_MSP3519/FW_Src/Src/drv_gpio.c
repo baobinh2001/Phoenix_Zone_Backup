@@ -164,7 +164,7 @@ void gpio_init(void)
     gpio_config(GPIO_LOCK_STT_03, LOCK_STT_LOCK_STT_03_PORT, LOCK_STT_LOCK_STT_03_PIN);
     gpio_config(GPIO_LOCK_STT_04, LOCK_STT_LOCK_STT_04_PORT, LOCK_STT_LOCK_STT_04_PIN);
 
-    gpio_set_pin(GPIO_MCU_LED2);
+    // gpio_set_pin(GPIO_MCU_LED2);
 }
 
 void gpio_set_pin(gpio_id_e id)
