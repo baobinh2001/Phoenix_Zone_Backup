@@ -270,10 +270,10 @@ extern "C" {
 /* Defines for CS: GPIOB.13 with pinCMx 30 on package pin 1 */
 #define GPIO_SPI_CS_PIN                                         (DL_GPIO_PIN_13)
 #define GPIO_SPI_CS_IOMUX                                        (IOMUX_PINCM30)
-/* Defines for CTRL_RL_L1: GPIOA.9 with pinCMx 20 on package pin 55 */
+/* Defines for CTRL_RL_L1: GPIOA.11 with pinCMx 22 on package pin 57 */
 #define CTRL_RL_CTRL_RL_L1_PORT                                          (GPIOA)
-#define CTRL_RL_CTRL_RL_L1_PIN                                   (DL_GPIO_PIN_9)
-#define CTRL_RL_CTRL_RL_L1_IOMUX                                 (IOMUX_PINCM20)
+#define CTRL_RL_CTRL_RL_L1_PIN                                  (DL_GPIO_PIN_11)
+#define CTRL_RL_CTRL_RL_L1_IOMUX                                 (IOMUX_PINCM22)
 /* Defines for CTRL_RL_L2: GPIOB.6 with pinCMx 23 on package pin 58 */
 #define CTRL_RL_CTRL_RL_L2_PORT                                          (GPIOB)
 #define CTRL_RL_CTRL_RL_L2_PIN                                   (DL_GPIO_PIN_6)
@@ -327,14 +327,14 @@ extern "C" {
 /* Defines for GPIO_RE: GPIOB.23 with pinCMx 51 on package pin 22 */
 #define RS485_GPIO_RE_PIN                                       (DL_GPIO_PIN_23)
 #define RS485_GPIO_RE_IOMUX                                      (IOMUX_PINCM51)
-/* Defines for LOCK_STT_01: GPIOA.11 with pinCMx 22 on package pin 57 */
+/* Defines for LOCK_STT_01: GPIOA.10 with pinCMx 21 on package pin 56 */
 #define LOCK_STT_LOCK_STT_01_PORT                                        (GPIOA)
-#define LOCK_STT_LOCK_STT_01_PIN                                (DL_GPIO_PIN_11)
-#define LOCK_STT_LOCK_STT_01_IOMUX                               (IOMUX_PINCM22)
-/* Defines for LOCK_STT_02: GPIOA.10 with pinCMx 21 on package pin 56 */
+#define LOCK_STT_LOCK_STT_01_PIN                                (DL_GPIO_PIN_10)
+#define LOCK_STT_LOCK_STT_01_IOMUX                               (IOMUX_PINCM21)
+/* Defines for LOCK_STT_02: GPIOA.9 with pinCMx 20 on package pin 55 */
 #define LOCK_STT_LOCK_STT_02_PORT                                        (GPIOA)
-#define LOCK_STT_LOCK_STT_02_PIN                                (DL_GPIO_PIN_10)
-#define LOCK_STT_LOCK_STT_02_IOMUX                               (IOMUX_PINCM21)
+#define LOCK_STT_LOCK_STT_02_PIN                                 (DL_GPIO_PIN_9)
+#define LOCK_STT_LOCK_STT_02_IOMUX                               (IOMUX_PINCM20)
 /* Defines for LOCK_STT_03: GPIOA.8 with pinCMx 19 on package pin 54 */
 #define LOCK_STT_LOCK_STT_03_PORT                                        (GPIOA)
 #define LOCK_STT_LOCK_STT_03_PIN                                 (DL_GPIO_PIN_8)
