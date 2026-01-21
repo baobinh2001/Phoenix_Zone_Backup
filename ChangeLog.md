@@ -13,7 +13,9 @@
 |10   | 16/01/2026    | v0.0.10             | Feat: Khởi tạo thư viện pwm                                                | Tống Văn Toàn     | Obsoleted  |
 |11   | 16/01/2026    | v0.0.11             | Feat: Khởi tạo thư viện adc                                                | Tống Văn Toàn     | Obsoleted  |
 |12   | 17/01/2026    | v0.0.12             | Feat: Khởi tạo module peripherals                                          | Nguyễn Quốc Uy    | Obsoleted  |
-|13   | 20/01/2026    | v0.0.13             | Feat: Init code for emeter module                                          | Nguyễn Quốc Uy    | Active     |
+|13   | 20/01/2026    | v0.0.13             | Feat: Init code for emeter module                                          | Nguyễn Quốc Uy    | Obsoleted  |
+|14   | 21/01/2026    | v0.0.14             | Feat: Init code for spi module                                             | Nguyễn Quốc Uy    | Active     |
+
 
 
 > Ghi chú: Cập nhật bảng này mỗi khi có thay đổi liên quan đến firmware.
