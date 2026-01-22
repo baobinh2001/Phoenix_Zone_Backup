@@ -105,7 +105,7 @@ typedef struct {
 typedef struct {
     can_ctx_t    ctx;
     can_method_t *method;
-} can_objt_t;
+} can_obj_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
