@@ -136,6 +136,7 @@ void can_init(void)
 	}
 
 	can_config(CAN_ID_GATEWAY, CAN_GW_INST);
+	can_config(CAN_ID_CHG_BATT, CAN_CHG_BAT_INST);
 }
 
 void can_transmit_msg(can_id_e id, uint8_t data)

@@ -121,6 +121,7 @@ bool flag_start_trans_spi = false;
 // CAN variables
 bool flag_start_trans_can = false;
 uint8_t can_tx_buffer = 3;
+uint8_t can_iso_tx_buffer = 5;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -235,6 +236,7 @@ void sys_infinite_loop(void)
     if (flag_start_trans_can == true)
     {
         can_transmit_msg(CAN_ID_GATEWAY, can_tx_buffer);
+        can_transmit_msg(CAN_ID_CHG_BATT, can_iso_tx_buffer);
         flag_start_trans_can = false;
     }
     
