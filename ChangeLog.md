@@ -16,7 +16,8 @@
 |13   | 20/01/2026    | v0.0.13             | Feat: Init code for emeter module                                          | Nguyễn Quốc Uy    | Obsoleted  |
 |14   | 21/01/2026    | v0.0.14             | Feat: Init code for spi module                                             | Nguyễn Quốc Uy    | Obsoleted  |
 |15   | 21/01/2026    | v0.0.15             | Feat: Init code for state management                                       | Nguyễn Quốc Uy    | Obsoleted  |
-|16   | 21/01/2026    | v0.0.16             | Fix: Sửa file sys config                                                   | Nguyễn Quốc Uy    | Active     |
+|16   | 21/01/2026    | v0.0.16             | Fix: Sửa file sys config                                                   | Nguyễn Quốc Uy    | Obsoleted  |
+|17   | 22/01/2026    | v0.0.17             | Feat: Init code for CAN communication                                      | Nguyễn Quốc Uy    | Active     |
 
 
 > Ghi chú: Cập nhật bảng này mỗi khi có thay đổi liên quan đến firmware.
