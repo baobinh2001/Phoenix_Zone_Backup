@@ -135,8 +135,9 @@ typedef enum {
 } uart_id_e;
 
 typedef enum {
-    CAN_GATEWAY  = 0,
-    CAN_CHG_BATT = 1
+    CAN_ID_GATEWAY  = 0,
+    CAN_ID_CHG_BATT = 1,
+    CAN_ID_MAX
 } can_id_e;
 
 typedef enum {

@@ -31,6 +31,7 @@
 #include "drv_adc.h"
 #include "drv_pwm.h"
 #include "drv_spi.h"
+#include "drv_can.h"
 
 #include "mid_config.h"
 #include "mid_indicator.h"

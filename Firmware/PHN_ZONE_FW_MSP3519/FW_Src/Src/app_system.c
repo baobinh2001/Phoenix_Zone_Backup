@@ -114,11 +114,15 @@ uint16_t cnt_sample_10ms = 0;
 uint16_t cnt_sample_1s = 0;
 uint16_t cnt_sample_2s = 0;
 
-// emeter variables
+// Emeter variables
 int index_channel_emeter = 0;
 bool flag_start_trans_spi = false;
 
-bool flag_sample_2s = false;
+// CAN variables
+bool flag_start_trans_can = false;
+uint8_t can_tx_buffer = 3;
+uint8_t can_iso_tx_buffer = 5;
+
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -146,12 +150,13 @@ void sys_initialization(void)
     adc_init();
     pwm_init();
     spi_init();
+    can_init();
 
     indi_init();
     emeter_init();
     meas_init();
     peri_init();
-
+    
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
 }
@@ -189,6 +194,7 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_sample_2s++ >= CNT_2S) {
         cnt_sample_2s = 0;
+        flag_start_trans_can = true;
     }
 
     // Get counter to measure time execute
@@ -226,6 +232,16 @@ void sys_infinite_loop(void)
         }
         flag_start_trans_spi = false;
     }
+
+    if (flag_start_trans_can == true)
+    {
+        can_transmit_msg(CAN_ID_GATEWAY, can_tx_buffer);
+        can_transmit_msg(CAN_ID_CHG_BATT, can_iso_tx_buffer);
+        flag_start_trans_can = false;
+    }
+    
+    
+    // ! Develop area
 }
 
 void sys_restart(void)

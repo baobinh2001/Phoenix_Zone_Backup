@@ -80,32 +80,53 @@
  *                                   TYPE DEFINITIONS
  ==================================================================================================*/
 /**
- * @brief Public data types and enumerations for interface can.
+ * @brief Public data types and enumerations for interface CAN.
+ */
+
+/**
+ * @brief CAN software data structure for runtime information
  */
 typedef struct {
-
+    uint8_t can_tx_msg;
+    uint8_t can_rx_msg;
 } can_sw_data_t;
 
+/**
+ * @brief CAN hardware configuration structure
+ */
 typedef struct {
-
+    MCAN_Regs *          can_base;
+    DL_MCAN_TxBufElement can_tx_msg;
+    DL_MCAN_RxBufElement can_rx_msg;
 } can_hw_cfg_t;
 
+/**
+ * @brief CAN context structure
+ */
 typedef struct {
-    can_id_e      id;
-    can_sw_data_t sw_data;
-    can_hw_cfg_t  hw_cfg;
+    can_id_e        id;         /**< CAN instance ID */
+    can_sw_data_t   sw_data;    /**< Software runtime data */
+    can_hw_cfg_t    hw_cfg;     /**< Hardware configuration */
 } can_ctx_t;
 
+/**
+ * @brief CAN method structure for function pointers
+ */
 typedef struct {
-    void (*init)(can_ctx_t *ctx);
-    void (*send)(can_ctx_t *ctx, uint8_t *data, uint16_t size);
-    void (*receive)(can_ctx_t *ctx, uint8_t *data, uint16_t size);
+    void (*config)(can_ctx_t* ctx);
+    void (*transmit)(can_ctx_t* ctx);
+    void (*receive)(can_ctx_t* ctx);
 } can_method_t;
 
+/**
+ * @brief CAN object structure combining method and context
+ */
 typedef struct {
-    can_ctx_t    ctx;
-    can_method_t *method;
-} can_objt_t;
+    can_ctx_t       ctx;        /**< Context data */
+    can_method_t*   method;     /**< Pointer to method table */
+} can_obj_t;
+
+void can_create_method(can_obj_t *p_can_obj);
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
