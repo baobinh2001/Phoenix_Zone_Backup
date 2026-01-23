@@ -87,7 +87,8 @@
 /**
  * @brief Static helper function prototypes.
  */
-
+void ut_doorlight_init(void);
+void ut_doorlight_blink(door_light_id_e id);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -120,8 +121,14 @@ bool flag_start_trans_spi = false;
 
 // CAN variables
 bool flag_start_trans_can = false;
-uint8_t can_tx_buffer = 3;
-uint8_t can_iso_tx_buffer = 5;
+
+// HW Unit Test variables
+door_light_id_e ut_doorlight_id = DOOR_LIGHT_1;     // Door light ID for hardware unit testing
+
+gpio_id_e ut_relay_id = GPIO_CTRL_RL_L1;            // Relay GPIO ID for hardware unit testing
+
+uint8_t ut_can_tx_buffer = 3;                       // CAN transmit data for Gateway Module communication
+uint8_t ut_can_iso_tx_buffer = 3;                   // CAN transmit data for Charger & Battery Module communication
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -156,6 +163,8 @@ void sys_initialization(void)
     emeter_init();
     meas_init();
     peri_init();
+
+    ut_doorlight_init();
     
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
@@ -189,6 +198,8 @@ void sys_interrupt_service_routine(void)
     }
 
     if (cnt_sample_1s++ >= CNT_1S) {
+        gpio_toggle_pin(ut_relay_id);
+        ut_doorlight_blink(ut_doorlight_id);
         cnt_sample_1s = 0;
     }
 
@@ -235,8 +246,8 @@ void sys_infinite_loop(void)
 
     if (flag_start_trans_can == true)
     {
-        can_transmit_msg(CAN_ID_GATEWAY, can_tx_buffer);
-        can_transmit_msg(CAN_ID_CHG_BATT, can_iso_tx_buffer);
+        can_transmit_msg(CAN_ID_GATEWAY, ut_can_tx_buffer);
+        can_transmit_msg(CAN_ID_CHG_BATT, ut_can_iso_tx_buffer);
         flag_start_trans_can = false;
     }
     
@@ -264,8 +275,42 @@ void sys_restart(void)
 /*==================================================================================================
  *                               LOCAL FUNCTION DEFINITIONS
  ==================================================================================================*/
+void ut_doorlight_init(void)
+{
+    gpio_set_pin(GPIO_DL_1_G);
+    gpio_set_pin(GPIO_DL_2_G);
+    gpio_set_pin(GPIO_DL_3_G);
+    gpio_set_pin(GPIO_DL_4_G);
+}
 
+void ut_doorlight_blink(door_light_id_e id)
+{
+    switch (id)
+    {
+    case DOOR_LIGHT_1:
+        gpio_toggle_pin(GPIO_DL_1_R);
+        gpio_toggle_pin(GPIO_DL_1_G);
+        break;
 
+    case DOOR_LIGHT_2:
+        gpio_toggle_pin(GPIO_DL_2_R);
+        gpio_toggle_pin(GPIO_DL_2_G);
+        break;
+
+    case DOOR_LIGHT_3:
+        gpio_toggle_pin(GPIO_DL_3_R);
+        gpio_toggle_pin(GPIO_DL_3_G);
+        break;
+
+    case DOOR_LIGHT_4:
+        gpio_toggle_pin(GPIO_DL_4_R);
+        gpio_toggle_pin(GPIO_DL_4_G);
+        break;
+    
+    default:
+        break;
+    }
+}
 /***************************************************************************************************
  * End of file
  **************************************************************************************************/

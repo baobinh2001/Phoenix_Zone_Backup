@@ -45,7 +45,7 @@
  */
 
  
-#define BLINK_LED_SLOW_CYCLES                0.5f      // in seconds      
+#define BLINK_LED_SLOW_CYCLES                1.0f      // in seconds      
 #define BLINK_LED_SLOW_CYCLES_THRESHOLD      (uint32_t)(BLINK_LED_SLOW_CYCLES * SAMPLE_FREQ)
 
 #define BLINK_LED_FAST_CYCLES                0.25f      // in seconds      
