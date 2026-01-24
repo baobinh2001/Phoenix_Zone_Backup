@@ -87,8 +87,8 @@
  * @brief CAN software data structure for runtime information
  */
 typedef struct {
-    uint8_t can_tx_msg;
-    uint8_t can_rx_msg;
+    uint8_t tx_msg;
+    uint8_t rx_msg;
 } can_sw_data_t;
 
 /**

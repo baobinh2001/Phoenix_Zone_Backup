@@ -136,18 +136,19 @@ void can_init(void)
 	}
 
 	can_config(CAN_ID_GATEWAY, CAN_GW_INST);
-	can_config(CAN_ID_CHG_BATT, CAN_CHG_BAT_INST);
+	// can_config(CAN_ID_CHG_BATT, CAN_CHG_BAT_INST);
 }
 
 void can_transmit_msg(can_id_e id, uint8_t data)
 {
-	can_inst.obj[id].ctx.sw_data.can_tx_msg = data;
+	can_inst.obj[id].ctx.sw_data.tx_msg = data;
     can_inst.obj[id].method->transmit(&can_inst.obj[id].ctx);
 }
 
 void can_receive_msg(can_id_e id, uint8_t *p_data)
 {
     can_inst.obj[id].method->receive(&can_inst.obj[id].ctx);
+	*p_data = can_inst.obj[id].ctx.sw_data.rx_msg;
 }
 
 /***************************************************************************************************

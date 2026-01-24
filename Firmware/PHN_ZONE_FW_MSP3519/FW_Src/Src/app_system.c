@@ -123,6 +123,8 @@ bool flag_start_trans_can = false;
 uint8_t can_tx_buffer = 3;
 uint8_t can_iso_tx_buffer = 5;
 
+// DL_MCAN_RxBufElement rxMsg;
+// DL_MCAN_RxNewDataStatus new_data;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -249,9 +251,10 @@ void sys_infinite_loop(void)
         can_transmit_msg(CAN_ID_CHG_BATT, can_iso_tx_buffer);
         flag_start_trans_can = false;
     }
-    
-    
+    can_receive_msg(CAN_ID_GATEWAY, &can_tx_buffer);
+        
     // ! Develop area
+    
 }
 
 void sys_restart(void)
