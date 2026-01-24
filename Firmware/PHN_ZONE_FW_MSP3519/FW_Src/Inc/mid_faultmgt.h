@@ -46,6 +46,16 @@
 #define HUMI_OHP_THRESHOLD              70.0f         // Unit: Percentage      
 #define CURR_OCP_THRESHOLD              15.0f         // Unit: A    
 #define VOLT_OVP_THRESHOLD              90.0f         // Unit: V
+
+#define OTP_DEBOUNCE_TIME               0.5           // Unit: s
+#define OHP_DEBOUNCE_TIME               0.5           // Unit: s
+#define OCP_DEBOUNCE_TIME               0.01          // Unit: s
+#define OVP_DEBOUNCE_TIME               0.01          // Unit: s
+
+#define OTP_DEBOUNCE_CYCLES             (uint32_t)(OTP_DEBOUNCE_TIME * SAMPLE_FREQ)
+#define OHP_DEBOUNCE_CYCLES             (uint32_t)(OHP_DEBOUNCE_TIME * SAMPLE_FREQ)
+#define OCP_DEBOUNCE_CYCLES             (uint32_t)(OCP_DEBOUNCE_TIME * SAMPLE_FREQ)
+#define OVP_DEBOUNCE_CYCLES             (uint32_t)(OVP_DEBOUNCE_TIME * SAMPLE_FREQ)
     
 #define FAULT_TEMP1_OTP_Q15       	    ((uq31_t)((TEMP_OTP_THRESHOLD - TEMP1_OFFSET_F32)/TEMP1_GAIN_F32)<<(IQ_MATH_FORMAT - ADC_RESOLUTION))
 #define FAULT_TEMP2_OTP_Q15       	    ((uq31_t)((TEMP_OTP_THRESHOLD - TEMP2_OFFSET_F32)/TEMP2_GAIN_F32)<<(IQ_MATH_FORMAT - ADC_RESOLUTION))

@@ -183,57 +183,71 @@ void faultmgt_clear_fault(void)
  ==================================================================================================*/
 void faultmgt_get_status(state_meas_t *p_state_meas)
 {
-    if (FAULT_IS_TEMP1_OTP(p_state_meas->value_15[MEAS_TEMP1_MCU])) {
-    	temp_fault_stt |= FAULT_OTP_TEMP1;
+    if (debounce_condition(FAULT_IS_TEMP1_OTP(p_state_meas->value_15[MEAS_TEMP1_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_TEMP1_OTP].cnt_debounce)) {
+        temp_fault_stt |= FAULT_OTP_TEMP1;
     }
-    if (FAULT_IS_TEMP2_OTP(p_state_meas->value_15[MEAS_TEMP2_MCU])) {
+
+    if (debounce_condition(FAULT_IS_TEMP2_OTP(p_state_meas->value_15[MEAS_TEMP2_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_TEMP2_OTP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OTP_TEMP2;
     }
-    if (FAULT_IS_TEMP3_OTP(p_state_meas->value_15[MEAS_TEMP3_MCU])) {
+    
+    if (debounce_condition(FAULT_IS_TEMP3_OTP(p_state_meas->value_15[MEAS_TEMP3_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_TEMP3_OTP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OTP_TEMP3;
     }
-    if (FAULT_IS_TEMP4_OTP(p_state_meas->value_15[MEAS_TEMP4_MCU])) {
+    
+    if (debounce_condition(FAULT_IS_TEMP4_OTP(p_state_meas->value_15[MEAS_TEMP4_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_TEMP4_OTP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OTP_TEMP4;
     }
 
-    if (FAULT_IS_HUM1_OHP(p_state_meas->value_15[MEAS_HUM1_MCU])) {
+    if (debounce_condition(FAULT_IS_HUM1_OHP(p_state_meas->value_15[MEAS_HUM1_MCU]), OHP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_HUM1_OHP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OHP_HUM1;
     }
-    if (FAULT_IS_HUM2_OHP(p_state_meas->value_15[MEAS_HUM2_MCU])) {
+    
+    if (debounce_condition(FAULT_IS_HUM2_OHP(p_state_meas->value_15[MEAS_HUM2_MCU]), OHP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_HUM2_OHP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OHP_HUM2;
     }
-    if (FAULT_IS_HUM3_OHP(p_state_meas->value_15[MEAS_HUM3_MCU])) {
+    
+    if (debounce_condition(FAULT_IS_HUM3_OHP(p_state_meas->value_15[MEAS_HUM3_MCU]), OHP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_HUM3_OHP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OHP_HUM3;
     }
-    if (FAULT_IS_HUM4_OHP(p_state_meas->value_15[MEAS_HUM4_MCU])) {
+    
+    if (debounce_condition(FAULT_IS_HUM4_OHP(p_state_meas->value_15[MEAS_HUM4_MCU]), OHP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_HUM4_OHP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OHP_HUM4;
     }
 
-    if (FAULT_IS_CURR1_OCP(p_state_meas->value_15[MEAS_CUR1_BATT])) {
+    if (debounce_condition(FAULT_IS_CURR1_OCP(p_state_meas->value_15[MEAS_CUR1_BATT]), OCP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_CURR1_OCP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OCP_CURR1;
     }
-    if (FAULT_IS_CURR2_OCP(p_state_meas->value_15[MEAS_CUR2_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_CURR2_OCP(p_state_meas->value_15[MEAS_CUR2_BATT]), OCP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_CURR2_OCP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OCP_CURR2;
     }
-    if (FAULT_IS_CURR3_OCP(p_state_meas->value_15[MEAS_CUR3_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_CURR3_OCP(p_state_meas->value_15[MEAS_CUR3_BATT]), OCP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_CURR3_OCP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OCP_CURR3;
     }
-    if (FAULT_IS_CURR4_OCP(p_state_meas->value_15[MEAS_CUR4_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_CURR4_OCP(p_state_meas->value_15[MEAS_CUR4_BATT]), OCP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_CURR4_OCP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OCP_CURR4;
     }
 
-    if (FAULT_IS_VOLT1_OVP(p_state_meas->value_15[MEAS_VOL1_BATT])) {
+    if (debounce_condition(FAULT_IS_VOLT1_OVP(p_state_meas->value_15[MEAS_VOL1_BATT]), OVP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_VOLT1_OVP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OVP_VOLT1;
     }
-    if (FAULT_IS_VOLT2_OVP(p_state_meas->value_15[MEAS_VOL2_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_VOLT2_OVP(p_state_meas->value_15[MEAS_VOL2_BATT]), OVP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_VOLT2_OVP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OVP_VOLT2;
     }
-    if (FAULT_IS_VOLT3_OVP(p_state_meas->value_15[MEAS_VOL3_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_VOLT3_OVP(p_state_meas->value_15[MEAS_VOL3_BATT]), OVP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_VOLT3_OVP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OVP_VOLT3;
     }
-    if (FAULT_IS_VOLT4_OVP(p_state_meas->value_15[MEAS_VOL4_BATT])) {
+    
+    if (debounce_condition(FAULT_IS_VOLT4_OVP(p_state_meas->value_15[MEAS_VOL4_BATT]), OVP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_VOLT4_OVP].cnt_debounce)) {
         temp_fault_stt |= FAULT_OVP_VOLT4;
     }
+
+    fault_inst.status = temp_fault_stt;
 }
 
 
