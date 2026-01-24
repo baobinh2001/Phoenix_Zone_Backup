@@ -85,19 +85,19 @@
 #define VOL4_HIGH_LIMIT_SOFT                95.0f
 #define VOL4_SCALE_FACTOR                   _q15(VOL4_HIGH_LIMIT_HARD/VOL4_HIGH_LIMIT_SOFT)
 
-#define CUR1_HIGH_LIMIT_HARD                33.0f        
+#define CUR1_HIGH_LIMIT_HARD                55.0f        
 #define CUR1_HIGH_LIMIT_SOFT                20.0f
 #define CUR1_SCALE_FACTOR                   _q15(CUR1_HIGH_LIMIT_HARD/CUR1_HIGH_LIMIT_SOFT)
 
-#define CUR2_HIGH_LIMIT_HARD                33.0f         
+#define CUR2_HIGH_LIMIT_HARD                55.0f         
 #define CUR2_HIGH_LIMIT_SOFT                20.0f
 #define CUR2_SCALE_FACTOR                   _q15(CUR2_HIGH_LIMIT_HARD/CUR2_HIGH_LIMIT_SOFT)
 
-#define CUR3_HIGH_LIMIT_HARD                33.0f       
+#define CUR3_HIGH_LIMIT_HARD                55.0f        
 #define CUR3_HIGH_LIMIT_SOFT                20.0f
 #define CUR3_SCALE_FACTOR                   _q15(CUR3_HIGH_LIMIT_HARD/CUR3_HIGH_LIMIT_SOFT)
 
-#define CUR4_HIGH_LIMIT_HARD                33.0f 
+#define CUR4_HIGH_LIMIT_HARD                55.0f  
 #define CUR4_HIGH_LIMIT_SOFT                20.0f
 #define CUR4_SCALE_FACTOR                   _q15(CUR4_HIGH_LIMIT_HARD/CUR4_HIGH_LIMIT_SOFT)
 

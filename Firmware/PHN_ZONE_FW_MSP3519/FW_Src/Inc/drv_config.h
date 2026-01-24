@@ -55,6 +55,7 @@
 
 #define CNT_1S                      (uint16_t) 1 * SAMPLE_FREQ
 #define CNT_2S                      (uint16_t) 2 * SAMPLE_FREQ
+#define CNT_5S                      (uint16_t) 5 * SAMPLE_FREQ
 
 /***************************************************************************************************
 * Naming Conventions for DEFINES:

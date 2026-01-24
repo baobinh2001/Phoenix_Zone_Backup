@@ -131,7 +131,7 @@ void uart_init(void);
 /**
  * @brief Extern global variables for uart.
  */
-extern char debug_buffer[64];
+extern char debug_buffer[256];
 
 
 /** @} */ // End of uart_group

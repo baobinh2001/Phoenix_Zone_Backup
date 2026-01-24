@@ -157,7 +157,7 @@ void emeter_update_value(emeter_channel_id_e id)
     emeter_get_msg(id);
     emeter_decode_msg(id);
     gpio_set_pin(GPIO_SPI_CS);
-    gpio_toggle_pin(GPIO_MCU_LED2);
+    // gpio_toggle_pin(GPIO_MCU_LED2);
 }
 
 void emeter_export_to_meas(meas_emeter_t *p_meas_emeter)

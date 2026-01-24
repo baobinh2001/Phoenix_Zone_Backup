@@ -230,7 +230,7 @@ void faultmgt_clear_fault(void);
 /**
  * @brief Extern global variables for faultmgt.
  */
-
+extern fault_inst_t fault_inst;
 
 
 /** @} */ // End of faultmgt_group
