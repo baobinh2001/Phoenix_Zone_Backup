@@ -145,7 +145,7 @@ void faultmgt_process(state_meas_t *p_state_meas)
 
 void faultmgt_export_to_state(state_fault_t *p_state_fault)
 {
-    // Implementation here
+    p_state_fault->mode = fault_inst.mode;
 }
 
 void faultmgt_log_error(void)

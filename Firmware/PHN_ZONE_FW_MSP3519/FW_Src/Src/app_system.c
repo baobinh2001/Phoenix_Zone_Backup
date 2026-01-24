@@ -123,8 +123,6 @@ bool flag_start_trans_can = false;
 uint8_t can_tx_buffer = 3;
 uint8_t can_iso_tx_buffer = 5;
 
-uint32_t debug_temp[16] = {0};
-
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -157,11 +155,8 @@ void sys_initialization(void)
     indi_init();
     emeter_init();
     meas_init();
+    faultmgt_init();
     peri_init();
-
-    for (int i = 0; i < 8; i++) {
-        debug_temp[i] = 20000;
-    }
     
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
@@ -175,7 +170,8 @@ void sys_initialization(void)
 */
 void sys_interrupt_service_routine(void)
 {
-
+     // Get counter to measure time execute
+    begin = DL_TimerG_getTimerCount(TIMER_INST);
     
     // Heart beat LED
     indi_process(INDI_LED1);
@@ -186,7 +182,10 @@ void sys_interrupt_service_routine(void)
     meas_process();
     meas_export_to_state(&state_inst.data.meas);
 
-
+    // Fault Management module
+    faultmgt_process(&state_inst.data.meas);
+    faultmgt_export_to_state(&state_inst.data.fault);
+    
     if (cnt_sample_10ms++ >= 100)
     {
         cnt_sample_10ms = 0;
@@ -201,28 +200,6 @@ void sys_interrupt_service_routine(void)
         cnt_sample_2s = 0;
         flag_start_trans_can = true;
     }
-
-    state_inst.data.meas.value_15[MEAS_TEMP1_MCU] = debug_temp[0];
-    state_inst.data.meas.value_15[MEAS_TEMP2_MCU] = debug_temp[1];
-    state_inst.data.meas.value_15[MEAS_TEMP3_MCU] = debug_temp[2];
-    state_inst.data.meas.value_15[MEAS_TEMP4_MCU] = debug_temp[3];
-    state_inst.data.meas.value_15[MEAS_HUM1_MCU] = debug_temp[4];
-    state_inst.data.meas.value_15[MEAS_HUM2_MCU] = debug_temp[5];
-    state_inst.data.meas.value_15[MEAS_HUM3_MCU] = debug_temp[6];
-    state_inst.data.meas.value_15[MEAS_HUM4_MCU] = debug_temp[7];
-    state_inst.data.meas.value_15[MEAS_VOL1_BATT] = debug_temp[8];
-    state_inst.data.meas.value_15[MEAS_VOL2_BATT] = debug_temp[9];
-    state_inst.data.meas.value_15[MEAS_VOL3_BATT] = debug_temp[10];
-    state_inst.data.meas.value_15[MEAS_VOL4_BATT] = debug_temp[11];
-    state_inst.data.meas.value_15[MEAS_CUR1_BATT] = debug_temp[12];
-    state_inst.data.meas.value_15[MEAS_CUR2_BATT] = debug_temp[13];
-    state_inst.data.meas.value_15[MEAS_CUR3_BATT] = debug_temp[14];
-    state_inst.data.meas.value_15[MEAS_CUR4_BATT] = debug_temp[15];
-
-     // Get counter to measure time execute
-    begin = DL_TimerG_getTimerCount(TIMER_INST);
-    
-    faultmgt_process(&state_inst.data.meas);
 
     // Get counter to measure time execute
     end = DL_TimerG_getTimerCount(TIMER_INST);
