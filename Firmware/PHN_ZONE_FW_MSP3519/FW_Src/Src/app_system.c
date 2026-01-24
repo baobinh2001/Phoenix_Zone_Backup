@@ -155,6 +155,7 @@ void sys_initialization(void)
     indi_init();
     emeter_init();
     meas_init();
+    faultmgt_init();
     peri_init();
     
     DL_Timer_startCounter(TIMER_INST);
@@ -181,7 +182,10 @@ void sys_interrupt_service_routine(void)
     meas_process();
     meas_export_to_state(&state_inst.data.meas);
 
-
+    // Fault Management module
+    faultmgt_process(&state_inst.data.meas);
+    faultmgt_export_to_state(&state_inst.data.fault);
+    
     if (cnt_sample_10ms++ >= 100)
     {
         cnt_sample_10ms = 0;

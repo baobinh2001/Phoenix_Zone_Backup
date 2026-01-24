@@ -24,7 +24,7 @@
 /**
  * @brief Include public and private headers.
  */
-#include "mid_fault_lib.h"
+#include "mid_faultmgt_lib.h"
 
 /*==================================================================================================
  *                                      LOCAL DEFINES
