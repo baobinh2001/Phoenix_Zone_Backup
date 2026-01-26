@@ -19,7 +19,8 @@
 |16   | 21/01/2026    | v0.0.16             | Fix: Sửa file sys config                                                   | Nguyễn Quốc Uy    | Obsoleted  |
 |17   | 22/01/2026    | v0.0.17             | Feat: Init code for CAN communication                                      | Nguyễn Quốc Uy    | Obsoleted  |
 |18   | 24/01/2026    | v0.0.18             | Feat: Init code for Fault Management                                       | Nguyễn Quốc Uy    | Obsoleted  |
-|19   | 26/01/2026    | v0.0.19             | Fix: Sửa hàm gpio_read_pin                                                 | Nguyễn Quốc Uy    | Active     |
+|19   | 26/01/2026    | v0.0.19             | Fix: Sửa hàm gpio_read_pin                                                 | Nguyễn Quốc Uy    | Obsoleted  |
+|20   | 26/01/2026    | v0.0.20             | Fix: Khởi tạo bản tin SPI cho từng channel                                 | Nguyễn Quốc Uy    | Active     |
 
 
 
