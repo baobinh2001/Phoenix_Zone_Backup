@@ -87,7 +87,8 @@
 /**
  * @brief Static helper function prototypes.
  */
-
+void test_update_fan_spd(fan_id_e id, uint8_t *p_index);
+void test_update_doorlight(door_light_id_e id, uint8_t *p_index);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -124,6 +125,20 @@ bool flag_start_trans_can = false;
 uint8_t can_tx_buffer = 3;
 uint8_t can_iso_tx_buffer = 5;
 
+// Fan variables
+uint8_t index_fan_1 = 0;
+uint8_t index_fan_2 = 0;
+uint8_t index_fan_3 = 0;
+uint8_t index_fan_4 = 0;
+
+uint8_t index_dl_1 = 0;
+uint8_t index_dl_2 = 0;
+uint8_t index_dl_3 = 0;
+uint8_t index_dl_4 = 0;
+
+bool flag_turn_on_all_relays = false;
+bool flag_turn_off_all_relays = false;
+
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -158,6 +173,16 @@ void sys_initialization(void)
     meas_init();
     faultmgt_init();
     peri_init();
+
+    peri_turn_on_relay(RELAY_ID_CHG_1);
+    peri_turn_on_relay(RELAY_ID_CHG_2);
+    peri_turn_on_relay(RELAY_ID_CHG_3);
+    peri_turn_on_relay(RELAY_ID_CHG_4);
+
+    pwm_enable(PWM_ID_FAN_1);
+    pwm_enable(PWM_ID_FAN_2);
+    pwm_enable(PWM_ID_FAN_3);
+    pwm_enable(PWM_ID_FAN_4);
     
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
@@ -186,6 +211,15 @@ void sys_interrupt_service_routine(void)
     // Fault Management module
     faultmgt_process(&state_inst.data.meas);
     faultmgt_export_to_state(&state_inst.data.fault);
+
+    if (state_inst.data.fault.mode == FAULT_AUTO_RECOVERY) {
+        peri_turn_off_relay(RELAY_ID_CHG_1);
+        peri_turn_off_relay(RELAY_ID_CHG_2);
+        peri_turn_off_relay(RELAY_ID_CHG_3);
+        peri_turn_off_relay(RELAY_ID_CHG_4);
+        gpio_set_pin(GPIO_ID_LED_2_R);
+        gpio_set_pin(GPIO_ID_LED_MCU_2);
+    }
     
     if (cnt_sample_10ms++ >= 100)
     {
@@ -195,11 +229,24 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_sample_1s++ >= CNT_1S) {
         cnt_sample_1s = 0;
+        test_update_doorlight(DOOR_LIGHT_ID_1, &index_dl_1);
+        test_update_doorlight(DOOR_LIGHT_ID_2, &index_dl_2);
+        test_update_doorlight(DOOR_LIGHT_ID_3, &index_dl_3);
+        test_update_doorlight(DOOR_LIGHT_ID_4, &index_dl_4);
     }
 
     if (cnt_sample_2s++ >= CNT_2S) {
         cnt_sample_2s = 0;
         flag_start_trans_can = true;
+    }
+
+    if (cnt_sample_5s++ >= CNT_5S) {
+        cnt_sample_5s = 0;
+        test_update_fan_spd(FAN_ID_1, &index_fan_1);
+        test_update_fan_spd(FAN_ID_2, &index_fan_2);
+        test_update_fan_spd(FAN_ID_3, &index_fan_3);
+        test_update_fan_spd(FAN_ID_4, &index_fan_4);
+        flag_turn_on_all_relays = true;
     }
 
     // Get counter to measure time execute
@@ -214,11 +261,15 @@ void sys_infinite_loop(void)
 {
     // Monitor system through UART
     snprintf(debug_buffer, sizeof(debug_buffer),
-        "F: %lu|"
+        "F:%lu|"
         "1:I=%u-%.2f;V=%u-%.2f|"
         "2:I=%u-%.2f;V=%u-%.2f|"
         "3:I=%u-%.2f;V=%u-%.2f|"
-        "4:I=%u-%.2f;V=%u-%.2f\r\n",
+        "4:I=%u-%.2f;V=%u-%.2f|"
+        "1:T=%u-%.2f;H=%u-%.2f|"
+        "2:T=%u-%.2f;H=%u-%.2f|"
+        "3:T=%u-%.2f;H=%u-%.2f|"
+        "4:T=%u-%.2f;H=%u-%.2f\r\n",
         fault_inst.status, 
         emeter_inst.obj[EMETER_ID_CUR_1].value,
         meas_inst.obj[MEAS_ID_CUR_1_BATT].value_f32,
@@ -235,7 +286,24 @@ void sys_infinite_loop(void)
         emeter_inst.obj[EMETER_ID_CUR_4].value,
         meas_inst.obj[MEAS_ID_CUR_4_BATT].value_f32,
         emeter_inst.obj[EMETER_ID_VOL_4].value,
-        meas_inst.obj[MEAS_ID_VOL_4_BATT].value_f32);
+        meas_inst.obj[MEAS_ID_VOL_4_BATT].value_f32,
+        
+        adc_inst[ADC_ID_TEMP_1].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_TEMP_1_MCU].value_f32,
+        adc_inst[ADC_ID_TEMP_2].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_TEMP_2_MCU].value_f32,
+        adc_inst[ADC_ID_TEMP_3].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_TEMP_3_MCU].value_f32,
+        adc_inst[ADC_ID_TEMP_4].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_TEMP_4_MCU].value_f32,
+        adc_inst[ADC_ID_HUMIDITY_1].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_HUM_1_MCU].value_f32,
+        adc_inst[ADC_ID_HUMIDITY_2].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_HUM_2_MCU].value_f32,
+        adc_inst[ADC_ID_HUMIDITY_3].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_HUM_3_MCU].value_f32,
+        adc_inst[ADC_ID_HUMIDITY_4].ctx.sw_data.value,
+        meas_inst.obj[MEAS_ID_HUM_4_MCU].value_f32);
 
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++)
     {
@@ -261,6 +329,17 @@ void sys_infinite_loop(void)
         flag_start_trans_can = false;
     }
     can_receive_msg(CAN_ID_GATEWAY, &can_tx_buffer);
+    can_receive_msg(CAN_ID_CHARGER_BATT, &can_iso_tx_buffer);
+
+    if (flag_turn_on_all_relays == true)
+    {
+        peri_turn_on_relay(RELAY_ID_CHG_1);
+        peri_turn_on_relay(RELAY_ID_CHG_2);
+        peri_turn_on_relay(RELAY_ID_CHG_3);
+        peri_turn_on_relay(RELAY_ID_CHG_4);
+        flag_turn_on_all_relays = false;
+    }
+
         
     // ! Develop area
     
@@ -286,7 +365,52 @@ void sys_restart(void)
 /*==================================================================================================
  *                               LOCAL FUNCTION DEFINITIONS
  ==================================================================================================*/
+void test_update_fan_spd(fan_id_e id, uint8_t *p_index)
+{
+    if ((*p_index)++ >= 1) {
+        *p_index = 0;
+    }
 
+    switch (*p_index)
+    {
+    case 0:
+        peri_update_fan_speed(id, FAN_SPD_ZERO);
+        break;
+
+    case 1:
+        peri_update_fan_speed(id, FAN_SPD_ULTRA_FAST);
+        break;
+
+    default:
+        peri_update_fan_speed(id, FAN_SPD_ZERO);
+        break;
+    }
+}
+
+void test_update_doorlight(door_light_id_e id, uint8_t *p_index)
+{
+    if ((*p_index)++ >= 2) {
+        *p_index = 0;
+    }
+
+    switch (*p_index)
+    {
+    case 0:
+        peri_turn_off_doorlight(id);
+        break;
+
+    case 1:
+        peri_turn_on_green_doorlight(id);
+        break;
+
+    case 2:
+        peri_turn_on_red_doorlight(id);
+        break;
+    
+    default:
+        break;
+    }
+}
 
 /***************************************************************************************************
  * End of file
