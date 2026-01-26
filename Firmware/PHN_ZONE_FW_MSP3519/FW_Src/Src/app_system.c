@@ -212,21 +212,27 @@ void sys_interrupt_service_routine(void)
 void sys_infinite_loop(void)
 {
     // Monitor system through UART
-    snprintf(debug_buffer, sizeof(debug_buffer), "%u,%u ,%u ,%u ,%ld ,%ld ,%ld ,%ld\r\n", 
+    snprintf(debug_buffer, sizeof(debug_buffer),
+        "1:I=%u;V=%u|"
+        "2:I=%u;V=%u|"
+        "3:I=%u;V=%u|"
+        "4:I=%u;V=%u\r\n", 
         emeter_inst.obj[EMETER_CUR_1].value,
-        emeter_inst.obj[EMETER_CUR_1].recv_msg[0],
-        emeter_inst.obj[EMETER_CUR_1].recv_msg[1],
-        emeter_inst.obj[EMETER_CUR_1].recv_msg[2],
-        adc_inst[ADC_TEMP1].ctx.sw_data.value,
-        adc_inst[ADC_TEMP2].ctx.sw_data.value,
-        adc_inst[ADC_TEMP3].ctx.sw_data.value,
-        adc_inst[ADC_TEMP4].ctx.sw_data.value);
+        emeter_inst.obj[EMETER_VOL_1].value,
+        emeter_inst.obj[EMETER_CUR_2].value,
+        emeter_inst.obj[EMETER_VOL_2].value,
+        emeter_inst.obj[EMETER_CUR_3].value,
+        emeter_inst.obj[EMETER_VOL_3].value,
+        emeter_inst.obj[EMETER_CUR_4].value,
+        emeter_inst.obj[EMETER_VOL_4].value);
 
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++)
     {
         DL_UART_Main_transmitData(UART_DEBUG_INST, debug_buffer[i]);
         delay_cycles(100000);
     }
+
+    // meas_update_values_f32();
 
     if (flag_start_trans_spi == true)
     {
