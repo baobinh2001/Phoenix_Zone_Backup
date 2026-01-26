@@ -134,9 +134,20 @@ emeter_inst_t emeter_inst;
  */
 void emeter_init(void)
 {
-    emeter_inst.obj[EMETER_CUR_1].tran_msg[0] = 1;
-    emeter_inst.obj[EMETER_CUR_1].tran_msg[1] = 192;
-    emeter_inst.obj[EMETER_CUR_1].tran_msg[2] = 85;
+    for (int i = 0; i < EMETER_CHANNEL_ID_MAX; i++)
+    {
+        emeter_inst.obj[i].tran_msg[0] = 1;
+        emeter_inst.obj[i].tran_msg[2] = 85;
+    }
+    
+    emeter_inst.obj[EMETER_VOL_1].tran_msg[1] = 240;              // Msg data: 1111 0000
+    emeter_inst.obj[EMETER_VOL_2].tran_msg[1] = 208;              // Msg data: 1101 0000
+    emeter_inst.obj[EMETER_VOL_3].tran_msg[1] = 128;              // Msg data: 1000 0000
+    emeter_inst.obj[EMETER_VOL_4].tran_msg[1] = 160;              // Msg data: 1010 0000
+    emeter_inst.obj[EMETER_CUR_1].tran_msg[1] = 224;              // Msg data: 1110 0000           
+    emeter_inst.obj[EMETER_CUR_2].tran_msg[1] = 192;              // Msg data: 1100 0000
+    emeter_inst.obj[EMETER_CUR_3].tran_msg[1] = 144;              // Msg data: 1001 0000
+    emeter_inst.obj[EMETER_CUR_4].tran_msg[1] = 176;              // Msg data: 1011 0000
 }
 
 void emeter_update_value(emeter_channel_id_e id)

@@ -200,14 +200,14 @@ typedef enum {
 } locker_id_e;
 
 typedef enum {
-    EMETER_CUR_1 = 0,
-    EMETER_CUR_2 = 1,
-    EMETER_CUR_3 = 2,
+    EMETER_VOL_3 = 0,
+    EMETER_CUR_3 = 1,
+    EMETER_VOL_4 = 2,
     EMETER_CUR_4 = 3,
-    EMETER_VOL_1 = 4,
+    EMETER_CUR_2 = 4,
     EMETER_VOL_2 = 5,
-    EMETER_VOL_3 = 6,
-    EMETER_VOL_4 = 7,
+    EMETER_CUR_1 = 6,
+    EMETER_VOL_1 = 7,
     EMETER_CHANNEL_ID_MAX
 } emeter_channel_id_e;
 
