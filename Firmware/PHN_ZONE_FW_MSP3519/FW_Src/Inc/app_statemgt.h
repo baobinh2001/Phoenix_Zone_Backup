@@ -99,8 +99,8 @@ typedef struct{
 typedef struct{
 	state_mgt_t			state;
 	state_meas_t		meas;
-	state_peri_t 		peri;
 	state_fault_t		fault;
+	state_peri_t 		peri;
 } state_data_t;
 
 typedef struct{

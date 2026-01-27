@@ -254,7 +254,7 @@ typedef enum {
 } door_light_id_e;
 
 typedef struct {
-    q15_t value_15[MEAS_ID_MAX];
+    uq15_t value_15[MEAS_ID_MAX];
 } state_meas_t;
 
 typedef struct {

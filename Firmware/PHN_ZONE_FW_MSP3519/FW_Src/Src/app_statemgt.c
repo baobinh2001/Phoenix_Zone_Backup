@@ -268,7 +268,9 @@ void state_normal_process(state_machine_t *p_sm)
  */
 void state_normal_check_transition(state_machine_t *p_sm)
 {
-    (void)p_sm;
+    if (p_sm->data.fault.mode != FAULT_NONE) {
+        state_change_state(p_sm, &state_fault);
+    }
 }
 
 /**
@@ -289,6 +291,7 @@ void state_normal_exit(state_machine_t *p_sm)
 void state_fault_entry(state_machine_t *p_sm)
 {
     (void)p_sm;
+    gpio_set_pin(GPIO_ID_LED_MCU_2);
 }
 
 /**
@@ -412,7 +415,7 @@ void state_shutdown_exit(state_machine_t *p_sm)
 void state_change_state(state_machine_t *p_sm, state_t *p_state)
 {
 	p_sm->flag_change_state = true;
-	p_sm->next = p_state;
+	p_sm->next              = p_state;
 }
 /***************************************************************************************************
  * End of file
