@@ -222,14 +222,14 @@ void meas_export_to_state(state_meas_t *p_state_meas)
  ==================================================================================================*/
 void meas_update_raw_values(void)
 {
-    meas_inst.obj[MEAS_TEMP1_MCU].raw = meas_inst.adc_value.value[ADC_TEMP1];
-    meas_inst.obj[MEAS_TEMP2_MCU].raw = meas_inst.adc_value.value[ADC_TEMP2];
-    meas_inst.obj[MEAS_TEMP3_MCU].raw = meas_inst.adc_value.value[ADC_TEMP3];
-    meas_inst.obj[MEAS_TEMP4_MCU].raw = meas_inst.adc_value.value[ADC_TEMP4];
-    meas_inst.obj[MEAS_HUM1_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI1];
-    meas_inst.obj[MEAS_HUM2_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI2];
-    meas_inst.obj[MEAS_HUM3_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI3];
-    meas_inst.obj[MEAS_HUM4_MCU].raw  = meas_inst.adc_value.value[ADC_HUMI4];
+    meas_inst.obj[MEAS_TEMP1_MCU].raw = meas_inst.adc_value.value[ADC_ID_TEMP_1];
+    meas_inst.obj[MEAS_TEMP2_MCU].raw = meas_inst.adc_value.value[ADC_ID_TEMP_2];
+    meas_inst.obj[MEAS_TEMP3_MCU].raw = meas_inst.adc_value.value[ADC_ID_TEMP_3];
+    meas_inst.obj[MEAS_TEMP4_MCU].raw = meas_inst.adc_value.value[ADC_ID_TEMP_4];
+    meas_inst.obj[MEAS_HUM1_MCU].raw  = meas_inst.adc_value.value[ADC_ID_HUMIDITY_1];
+    meas_inst.obj[MEAS_HUM2_MCU].raw  = meas_inst.adc_value.value[ADC_ID_HUMIDITY_2];
+    meas_inst.obj[MEAS_HUM3_MCU].raw  = meas_inst.adc_value.value[ADC_ID_HUMIDITY_3];
+    meas_inst.obj[MEAS_HUM4_MCU].raw  = meas_inst.adc_value.value[ADC_ID_HUMIDITY_4];
 
     meas_inst.obj[MEAS_CUR1_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_1];
     meas_inst.obj[MEAS_CUR2_BATT].raw = meas_inst.emeter_value.value[EMETER_CUR_2];

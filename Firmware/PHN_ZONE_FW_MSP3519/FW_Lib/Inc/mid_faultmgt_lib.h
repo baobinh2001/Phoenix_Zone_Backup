@@ -25,8 +25,7 @@
 /**
  * @brief Include required header files.
  */
-#include "stdint.h"
-#include "math.h"
+#include "_config_lib.h"
 
 /*==================================================================================================
  *                                        DEFINES

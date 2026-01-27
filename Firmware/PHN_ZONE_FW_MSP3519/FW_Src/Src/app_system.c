@@ -257,7 +257,7 @@ void sys_infinite_loop(void)
     if (flag_start_trans_can == true)
     {
         can_transmit_msg(CAN_ID_GATEWAY, can_tx_buffer);
-        can_transmit_msg(CAN_ID_CHG_BATT, can_iso_tx_buffer);
+        can_transmit_msg(CAN_ID_CHARGER_BATT, can_iso_tx_buffer);
         flag_start_trans_can = false;
     }
     can_receive_msg(CAN_ID_GATEWAY, &can_tx_buffer);

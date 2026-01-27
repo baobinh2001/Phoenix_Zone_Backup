@@ -131,8 +131,8 @@ led_obj_t led_inst[INDI_ID_MAX];
  */
 void indi_init(void)
 {
-    indi_config(INDI_LED1, GPIO_MCU_LED1, LED_BLINK_FAST);
-    indi_config(INDI_LED2, GPIO_MCU_LED2, LED_BLINK_SLOW);
+    indi_config(INDI_LED1, GPIO_ID_LED_MCU_1, LED_BLINK_FAST);
+    indi_config(INDI_LED2, GPIO_ID_LED_MCU_2, LED_BLINK_SLOW);
 }
 
 void indi_process(indicator_id_e id)

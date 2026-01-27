@@ -139,21 +139,21 @@ void pwm_init(void)
 		pwm_create_method(&pwm_inst[i]);
 	}
 
-    pwm_config(PWM_FAN_1, FAN1_INST, DL_TIMER_CC_1_INDEX);
-    pwm_set_freq(PWM_FAN_1, PWM_FRE_INIT);
-    pwm_set_duty(PWM_FAN_1, PWM_DUTY_INIT);
+    pwm_config(PWM_ID_FAN_1, FAN1_INST, DL_TIMER_CC_1_INDEX);
+    pwm_set_freq(PWM_ID_FAN_1, PWM_FRE_INIT);
+    pwm_set_duty(PWM_ID_FAN_1, PWM_DUTY_INIT);
 
-    pwm_config(PWM_FAN_2, FAN2_INST, DL_TIMER_CC_0_INDEX);
-    pwm_set_freq(PWM_FAN_2, PWM_FRE_INIT);
-    pwm_set_duty(PWM_FAN_2, PWM_DUTY_INIT);
+    pwm_config(PWM_ID_FAN_2, FAN2_INST, DL_TIMER_CC_0_INDEX);
+    pwm_set_freq(PWM_ID_FAN_2, PWM_FRE_INIT);
+    pwm_set_duty(PWM_ID_FAN_2, PWM_DUTY_INIT);
 
-    pwm_config(PWM_FAN_3, FAN3_4_INST, DL_TIMER_CC_0_INDEX);
-    pwm_set_freq(PWM_FAN_3, PWM_FRE_INIT);
-    pwm_set_duty(PWM_FAN_3, PWM_DUTY_INIT);
+    pwm_config(PWM_ID_FAN_3, FAN3_4_INST, DL_TIMER_CC_0_INDEX);
+    pwm_set_freq(PWM_ID_FAN_3, PWM_FRE_INIT);
+    pwm_set_duty(PWM_ID_FAN_3, PWM_DUTY_INIT);
 
-    pwm_config(PWM_FAN_4, FAN3_4_INST, DL_TIMER_CC_1_INDEX);
-    pwm_set_freq(PWM_FAN_4, PWM_FRE_INIT);
-    pwm_set_duty(PWM_FAN_4, PWM_DUTY_INIT);
+    pwm_config(PWM_ID_FAN_4, FAN3_4_INST, DL_TIMER_CC_1_INDEX);
+    pwm_set_freq(PWM_ID_FAN_4, PWM_FRE_INIT);
+    pwm_set_duty(PWM_ID_FAN_4, PWM_DUTY_INIT);
 
 }
 

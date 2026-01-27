@@ -152,12 +152,12 @@ void emeter_init(void)
 
 void emeter_update_value(emeter_channel_id_e id)
 {
-    gpio_clear_pin(GPIO_SPI_CS);
+    gpio_clear_pin(GPIO_ID_SPI_CS);
     emeter_send_request(id);
     emeter_get_msg(id);
     emeter_decode_msg(id);
-    gpio_set_pin(GPIO_SPI_CS);
-    // gpio_toggle_pin(GPIO_MCU_LED2);
+    gpio_set_pin(GPIO_ID_SPI_CS);
+    // gpio_toggle_pin(GPIO_ID_LED_MCU_2);
 }
 
 void emeter_export_to_meas(meas_emeter_t *p_meas_emeter)
@@ -198,7 +198,7 @@ void emeter_send_request(emeter_channel_id_e id)
 {
 	for (int i = 0; i < EMT_NUM_OF_TRAN_MSG; i++) {
 		// SPI send message function
-        spi_transmit_msg(SPI_E_METER, emeter_inst.obj[id].tran_msg[i]);
+        spi_transmit_msg(SPI_ID_ENERGY_METER, emeter_inst.obj[id].tran_msg[i]);
 	}
 }
 
@@ -206,7 +206,7 @@ void emeter_get_msg(emeter_channel_id_e id)
 {
     for (int i = 0; i < EMT_NUM_OF_RECV_MSG; i++) {
         // SPI receive message function
-        spi_receive_msg(SPI_E_METER, &emeter_inst.obj[id].recv_msg[i]);
+        spi_receive_msg(SPI_ID_ENERGY_METER, &emeter_inst.obj[id].recv_msg[i]);
     }
 }
 
