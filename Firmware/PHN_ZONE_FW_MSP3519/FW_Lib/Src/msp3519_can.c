@@ -113,6 +113,8 @@ static can_method_t msp3519_can_std_method = {
     .receive  = msp3519_can_receive
 };
 
+static DL_MCAN_RxNewDataStatus new_data;
+
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -163,14 +165,17 @@ void msp3519_can_config(can_ctx_t* ctx)
 
 void msp3519_can_transmit(can_ctx_t* ctx)
 {
-    ctx->hw_cfg.can_tx_msg.data[0] = ctx->sw_data.can_tx_msg;
+    ctx->hw_cfg.can_tx_msg.data[0] = ctx->sw_data.tx_msg;
     DL_MCAN_writeMsgRam(ctx->hw_cfg.can_base, DL_MCAN_MEM_TYPE_BUF, 1U, &ctx->hw_cfg.can_tx_msg);
     DL_MCAN_TXBufAddReq(ctx->hw_cfg.can_base, 1U);
 }
 
 void msp3519_can_receive(can_ctx_t* ctx)
 {
-    // Reception code for CAN messages
+    DL_MCAN_readMsgRam(ctx->hw_cfg.can_base, DL_MCAN_MEM_TYPE_BUF, 0U, 0U, &ctx->hw_cfg.can_rx_msg);
+    DL_MCAN_getNewDataStatus(ctx->hw_cfg.can_base, &new_data);
+    DL_MCAN_clearNewDataStatus(ctx->hw_cfg.can_base, &new_data);
+    ctx->sw_data.rx_msg = ctx->hw_cfg.can_rx_msg.data[0];
 }
 
 

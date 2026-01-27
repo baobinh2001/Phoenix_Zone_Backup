@@ -121,6 +121,7 @@ void can_receive_msg(can_id_e id, uint8_t *p_data);
 *   bool can_send_data(can_id_e id, uint32_t can_id, uint8_t* p_data, uint8_t dlc);
 *   uint32_t can_get_error_count(can_id_e id);
 **************************************************************************************************/
+extern can_inst_t can_inst;
 
 #endif /* DRV_CAN_H_ */
 

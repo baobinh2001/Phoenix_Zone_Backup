@@ -825,7 +825,7 @@ static const DL_MCAN_MsgRAMConfigParams gCAN_CHG_BATMsgRAMConfigParams ={
 static const DL_MCAN_StdMsgIDFilterElement gCAN_CHG_BATStdFiltelem = {
     .sfec = 0x7,
     .sft  = 0x0,
-    .sfid1 = 4,
+    .sfid1 = 2,
     .sfid2 = 0,
 };
 
@@ -888,7 +888,6 @@ SYSCONFIG_WEAK void SYSCFG_DL_CAN_CHG_BAT_init(void) {
     DL_MCAN_setExtIDAndMask(CAN_CHG_BAT_INST, CAN_CHG_BAT_INST_MCAN_EXT_ID_AND_MASK );
 
     /* Loopback mode */
-    DL_MCAN_lpbkModeEnable(CAN_CHG_BAT_INST, DL_MCAN_LPBK_MODE_EXTERNAL, true);
 
     /* Take MCAN out of the SW initialization mode */
     DL_MCAN_setOpMode(CAN_CHG_BAT_INST, DL_MCAN_OPERATION_MODE_NORMAL);
@@ -975,7 +974,7 @@ static const DL_MCAN_MsgRAMConfigParams gCAN_GWMsgRAMConfigParams ={
 static const DL_MCAN_StdMsgIDFilterElement gCAN_GWStdFiltelem = {
     .sfec = 0x7,
     .sft  = 0x0,
-    .sfid1 = 4,
+    .sfid1 = 2,
     .sfid2 = 0,
 };
 
@@ -1038,7 +1037,6 @@ SYSCONFIG_WEAK void SYSCFG_DL_CAN_GW_init(void) {
     DL_MCAN_setExtIDAndMask(CAN_GW_INST, CAN_GW_INST_MCAN_EXT_ID_AND_MASK );
 
     /* Loopback mode */
-    DL_MCAN_lpbkModeEnable(CAN_GW_INST, DL_MCAN_LPBK_MODE_EXTERNAL, true);
 
     /* Take MCAN out of the SW initialization mode */
     DL_MCAN_setOpMode(CAN_GW_INST, DL_MCAN_OPERATION_MODE_NORMAL);
