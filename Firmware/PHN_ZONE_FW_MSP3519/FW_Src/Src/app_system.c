@@ -113,6 +113,7 @@ uint32_t elapsed_max = 0;
 uint16_t cnt_sample_10ms = 0;
 uint16_t cnt_sample_1s = 0;
 uint16_t cnt_sample_2s = 0;
+uint16_t cnt_sample_5s = 0;
 
 // Emeter variables
 int index_channel_emeter = 0;
@@ -123,8 +124,6 @@ bool flag_start_trans_can = false;
 uint8_t can_tx_buffer = 3;
 uint8_t can_iso_tx_buffer = 5;
 
-// DL_MCAN_RxBufElement rxMsg;
-// DL_MCAN_RxNewDataStatus new_data;
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
 * ---------------------------------
@@ -215,18 +214,28 @@ void sys_infinite_loop(void)
 {
     // Monitor system through UART
     snprintf(debug_buffer, sizeof(debug_buffer),
-        "1:I=%u;V=%u|"
-        "2:I=%u;V=%u|"
-        "3:I=%u;V=%u|"
-        "4:I=%u;V=%u\r\n", 
+        "F: %lu|"
+        "1:I=%u-%.2f;V=%u-%.2f|"
+        "2:I=%u-%.2f;V=%u-%.2f|"
+        "3:I=%u-%.2f;V=%u-%.2f|"
+        "4:I=%u-%.2f;V=%u-%.2f\r\n",
+        fault_inst.status, 
         emeter_inst.obj[EMETER_CUR_1].value,
+        meas_inst.obj[MEAS_CUR1_BATT].value_f32,
         emeter_inst.obj[EMETER_VOL_1].value,
+        meas_inst.obj[MEAS_VOL1_BATT].value_f32,
         emeter_inst.obj[EMETER_CUR_2].value,
+        meas_inst.obj[MEAS_CUR2_BATT].value_f32,
         emeter_inst.obj[EMETER_VOL_2].value,
+        meas_inst.obj[MEAS_VOL2_BATT].value_f32,
         emeter_inst.obj[EMETER_CUR_3].value,
+        meas_inst.obj[MEAS_CUR3_BATT].value_f32,
         emeter_inst.obj[EMETER_VOL_3].value,
+        meas_inst.obj[MEAS_VOL3_BATT].value_f32,
         emeter_inst.obj[EMETER_CUR_4].value,
-        emeter_inst.obj[EMETER_VOL_4].value);
+        meas_inst.obj[MEAS_CUR4_BATT].value_f32,
+        emeter_inst.obj[EMETER_VOL_4].value,
+        meas_inst.obj[MEAS_VOL4_BATT].value_f32);
 
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++)
     {
@@ -234,7 +243,7 @@ void sys_infinite_loop(void)
         delay_cycles(100000);
     }
 
-    // meas_update_values_f32();
+    meas_update_values_f32();
 
     if (flag_start_trans_spi == true)
     {

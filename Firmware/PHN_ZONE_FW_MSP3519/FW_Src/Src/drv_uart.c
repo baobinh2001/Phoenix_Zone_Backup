@@ -106,7 +106,7 @@
 /**
  * @brief Module-scope variables.
  */
-char debug_buffer[64];
+char debug_buffer[256];
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:

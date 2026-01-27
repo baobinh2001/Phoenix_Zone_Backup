@@ -115,6 +115,7 @@ typedef struct {
  */
 void meas_init(void);
 void meas_get_adc_value(void);
+void meas_update_values_f32(void);
 void meas_get_emeter_value(void);
 void meas_process(void);
 void meas_export_to_state(state_meas_t *p_state_meas);
@@ -144,7 +145,7 @@ void meas_export_to_state(state_meas_t *p_state_meas);
 /**
  * @brief Extern global variables for meas.
  */
-
+extern meas_inst_t meas_inst;
 
 
 /** @} */ // End of meas_group
