@@ -21,7 +21,8 @@
 |18   | 24/01/2026    | v0.0.18             | Feat: Init code for Fault Management                                       | Nguyễn Quốc Uy    | Obsoleted  |
 |19   | 26/01/2026    | v0.0.19             | Fix: Sửa hàm gpio_read_pin                                                 | Nguyễn Quốc Uy    | Obsoleted  |
 |20   | 26/01/2026    | v0.0.20             | Fix: Khởi tạo bản tin SPI cho từng channel                                 | Nguyễn Quốc Uy    | Obsoleted  |
-|21   | 27/01/2026    | v0.0.21             | Feat: Khởi tạo tính năng đọc bản tin CAN từ mô đun bên ngoài               | Nguyễn Quốc Uy    | Active     |
+|21   | 27/01/2026    | v0.0.21             | Feat: Khởi tạo tính năng đọc bản tin CAN từ mô đun bên ngoài               | Nguyễn Quốc Uy    | Obsoleted  |
+|22   | 27/01/2026    | v0.0.22             | Fix: Chỉnh sửa một số tham số sau khi Integration Test                     | Nguyễn Quốc Uy    | Active     |
 
 
 
