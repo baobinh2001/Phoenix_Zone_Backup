@@ -41,7 +41,7 @@
 /**
  * @brief Local constant definitions.
  */
-
+#define DEBUG_MODE
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL DEFINES:
@@ -72,7 +72,6 @@
 /**
  * @brief Private data types and enumerations.
  */
-
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL TYPEDEFS:
@@ -117,10 +116,12 @@ uint16_t cnt_sample_5s = 0;
 
 // Emeter variables
 int index_channel_emeter = 0;
-bool flag_start_trans_spi = false;
+
 
 // CAN variables
+bool flag_start_trans_spi = false;
 bool flag_start_trans_can = false;
+bool flag_start_trans_can_iso = false;
 uint8_t can_tx_buffer = 3;
 uint8_t can_iso_tx_buffer = 5;
 
@@ -160,6 +161,9 @@ void sys_initialization(void)
     meas_init();
     faultmgt_init();
     peri_init();
+    gw_init();
+    chg_init();
+    bat_init();
 
     state_init();
     
@@ -189,12 +193,14 @@ void sys_interrupt_service_routine(void)
 
     // Fault Management module
     if (flag_enable_check_fault == true) {
-        faultmgt_process(&state_inst.data.meas);
-        faultmgt_export_to_state(&state_inst.data.fault);
+        // faultmgt_process(&state_inst.data.meas);
+        // faultmgt_export_to_state(&state_inst.data.fault);
     }
 
     // State management module
     state_update_state(&state_inst);
+
+    gw_inst.tx_msg = state_inst.data.gw.chg_pms;
     
     if (cnt_sample_10ms++ >= 100)
     {
@@ -209,8 +215,8 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_sample_2s++ >= CNT_2S)
     {
+        state_inst.data.flag_trans_to_gw = true;
         cnt_sample_2s = 0;
-        flag_start_trans_can    = true;
     }
 
     // Get counter to measure time execute
@@ -223,6 +229,7 @@ void sys_interrupt_service_routine(void)
 
 void sys_infinite_loop(void)
 {
+    #ifdef DEBUG_MODE
     // Monitor system through UART
     snprintf(debug_buffer, sizeof(debug_buffer),
         "F: %lu|"
@@ -255,7 +262,9 @@ void sys_infinite_loop(void)
     }
 
     meas_update_values_f32();
+    #endif
 
+    // Handle emeter communication
     if (flag_start_trans_spi == true)
     {
         emeter_update_value(index_channel_emeter);
@@ -265,14 +274,31 @@ void sys_infinite_loop(void)
         flag_start_trans_spi = false;
     }
 
-    if (flag_start_trans_can == true)
+    // Handle gateway communication
+    if (state_inst.data.flag_trans_to_gw == true)
     {
-        can_transmit_msg(CAN_ID_GATEWAY, can_tx_buffer);
-        can_transmit_msg(CAN_ID_CHARGER_BATT, can_iso_tx_buffer);
-        flag_start_trans_can = false;
+        gw_transmit_msg();
+        state_inst.data.flag_trans_to_gw = false;
     }
-    can_receive_msg(CAN_ID_GATEWAY, &can_tx_buffer);
-        
+    gw_recv_msg();
+
+    // Handle charger communication
+    if (state_inst.data.flag_trans_to_chg == true)
+    {
+        chg_transmit_msg();
+        state_inst.data.flag_trans_to_chg = false;
+    }
+    chg_recv_msg();
+
+    // Handle battery communication
+    if (state_inst.data.flag_trans_to_chg == true)
+    {
+        bat_transmit_msg();
+        state_inst.data.flag_trans_to_chg = false;
+    }
+    bat_recv_msg();
+
+
     // ! Develop area
     
 }

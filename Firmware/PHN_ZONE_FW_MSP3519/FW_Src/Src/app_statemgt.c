@@ -258,6 +258,15 @@ void state_normal_entry(state_machine_t *p_sm)
  */
 void state_normal_process(state_machine_t *p_sm)
 {
+    gw_process_msg();
+    gw_export_to_state(&p_sm->data.gw);
+
+    chg_process_msg();
+    chg_export_to_state(&p_sm->data.charger);
+
+    bat_process_msg();
+    bat_export_to_state(&p_sm->data.batt);
+    
     state_normal_check_transition(p_sm);
 }
 

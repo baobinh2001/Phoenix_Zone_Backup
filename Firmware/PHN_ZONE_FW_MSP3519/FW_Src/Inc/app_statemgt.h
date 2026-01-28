@@ -25,10 +25,25 @@
 /**
  * @brief Include required header files.
  */
+#include "drv_isr.h"
+#include "drv_gpio.h"
+#include "drv_uart.h"
+#include "drv_adc.h"
+#include "drv_pwm.h"
+#include "drv_spi.h"
+#include "drv_can.h"
+
 #include "mid_config.h"
 #include "mid_indicator.h"
-#include "mid_meas.h"
 #include "mid_peripherals.h"
+#include "mid_emeter.h"
+#include "mid_meas.h"
+#include "mid_faultmgt.h"
+#include "mid_gateway.h"
+#include "mid_charger.h"
+#include "mid_battery.h"
+
+#include "app_statemgt.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
@@ -97,10 +112,17 @@ typedef struct{
 } state_mgt_t;
 
 typedef struct{
-	state_mgt_t			state;
-	state_meas_t		meas;
-	state_fault_t		fault;
-	state_peri_t 		peri;
+	state_mgt_t         state;
+	state_meas_t        meas;
+	state_fault_t       fault;
+	state_gw_t          gw;
+	state_chg_t         charger;
+	state_batt_t        batt;
+	state_peri_t        peri;
+
+	bool                flag_trans_to_gw;
+	bool                flag_trans_to_chg;
+	bool                flag_trans_to_batt;
 } state_data_t;
 
 typedef struct{

@@ -142,7 +142,7 @@ void gw_transmit_msg(void);
 /**
  * @brief Extern global variables for gw.
  */
-
+extern gw_inst_t gw_inst;
 
 
 /** @} */ // End of gw_group
