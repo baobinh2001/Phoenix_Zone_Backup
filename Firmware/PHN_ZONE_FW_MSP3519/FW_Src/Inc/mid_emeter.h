@@ -92,7 +92,7 @@ typedef struct {
 } emeter_obj_t;
     
 typedef struct {
-    emeter_obj_t obj[EMETER_CHANNEL_ID_MAX];
+    emeter_obj_t obj[EMETER_ID_MAX];
 } emeter_inst_t;
 
 /***************************************************************************************************

@@ -131,13 +131,13 @@
  */
 void emeter_test_transmit_msg(void)
 {
-    emeter_update_value(EMETER_CUR_1);
+    emeter_update_value(EMETER_ID_CUR_1);
 }
 
 void emeter_test_receive_msg(void)
 {
-    emeter_get_msg(EMETER_CUR_1);
-    emeter_decode_msg(EMETER_CUR_1);
+    emeter_get_msg(EMETER_ID_CUR_1);
+    emeter_decode_msg(EMETER_ID_CUR_1);
 }
 
 /**
