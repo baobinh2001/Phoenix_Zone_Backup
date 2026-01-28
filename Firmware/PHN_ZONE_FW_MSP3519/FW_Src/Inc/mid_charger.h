@@ -114,7 +114,7 @@ typedef struct
 void chg_init(void);
 void chg_recv_msg(void);
 void chg_process_msg(void);
-void chg_export_to_state(state_gw_t *p_state_gw);
+void chg_export_to_state(state_chg_t *p_state_gw);
 void chg_transmit_msg(void);
 
 /**
