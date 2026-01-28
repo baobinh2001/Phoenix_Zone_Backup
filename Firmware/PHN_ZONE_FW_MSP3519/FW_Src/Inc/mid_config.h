@@ -58,16 +58,16 @@
 #define TEMP4_OFFSET_F32				    50.0f // Use for calculate real value
 
 #define HUM1_GAIN_F32						0.025f // Use for calculate real value
-#define HUM1_OFFSET_F32					    50.0f // Use for calculate real value
+#define HUM1_OFFSET_F32				    50.0f // Use for calculate real value
 
 #define HUM2_GAIN_F32						0.025f // Use for calculate real value
-#define HUM2_OFFSET_F32					    50.0f // Use for calculate real value
+#define HUM2_OFFSET_F32				    50.0f // Use for calculate real value
 
 #define HUM3_GAIN_F32						0.025f // Use for calculate real value
-#define HUM3_OFFSET_F32					    50.0f // Use for calculate real value
+#define HUM3_OFFSET_F32				    50.0f // Use for calculate real value
 
 #define HUM4_GAIN_F32						0.025f // Use for calculate real value
-#define HUM4_OFFSET_F32					    50.0f // Use for calculate real value
+#define HUM4_OFFSET_F32				    50.0f // Use for calculate real value
 
 #define VOL1_HIGH_LIMIT_HARD                112.2f         
 #define VOL1_HIGH_LIMIT_SOFT                95.0f
@@ -138,92 +138,92 @@
  * @brief Public data types and enumerations for middle configuration.
  */
 typedef enum {
-    MEAS_TEMP1_MCU = 0,
-    MEAS_TEMP2_MCU = 1,
-    MEAS_TEMP3_MCU = 2,
-    MEAS_TEMP4_MCU = 3,
-    MEAS_HUM1_MCU  = 4,
-    MEAS_HUM2_MCU  = 5,
-    MEAS_HUM3_MCU  = 6,
-    MEAS_HUM4_MCU  = 7,
-    MEAS_VOL1_BATT = 8,
-    MEAS_VOL2_BATT = 9,
-    MEAS_VOL3_BATT = 10,
-    MEAS_VOL4_BATT = 11,
-    MEAS_CUR1_BATT = 12,
-    MEAS_CUR2_BATT = 13,
-    MEAS_CUR3_BATT = 14,
-    MEAS_CUR4_BATT = 15,
+    MEAS_ID_TEMP_1      = 0,
+    MEAS_ID_TEMP_2      = 1,
+    MEAS_ID_TEMP_3      = 2,
+    MEAS_ID_TEMP_4      = 3,
+    MEAS_ID_HUMI_1      = 4,
+    MEAS_ID_HUMI_2      = 5,
+    MEAS_ID_HUMI_3      = 6,
+    MEAS_ID_HUMI_4      = 7,
+    MEAS_ID_VOL_1_BATT  = 8,
+    MEAS_ID_VOL_2_BATT  = 9,
+    MEAS_ID_VOL_3_BATT  = 10,
+    MEAS_ID_VOL_4_BATT  = 11,
+    MEAS_ID_CUR_1_BATT  = 12,
+    MEAS_ID_CUR_2_BATT  = 13,
+    MEAS_ID_CUR_3_BATT  = 14,
+    MEAS_ID_CUR_4_BATT  = 15,
     MEAS_ID_MAX
 } meas_id_e;
 
 typedef enum {
-    FAULT_TEMP1_OTP = 0,
-    FAULT_TEMP2_OTP = 1,
-    FAULT_TEMP3_OTP = 2,
-    FAULT_TEMP4_OTP = 3,
-    FAULT_HUM1_OHP  = 4,
-    FAULT_HUM2_OHP  = 5,
-    FAULT_HUM3_OHP  = 6,
-    FAULT_HUM4_OHP  = 7,
-    FAULT_CURR1_OCP = 8,
-    FAULT_CURR2_OCP = 9,
-    FAULT_CURR3_OCP = 10,
-    FAULT_CURR4_OCP = 11,
-    FAULT_VOLT1_OVP = 12,
-    FAULT_VOLT2_OVP = 13,
-    FAULT_VOLT3_OVP = 14,
-    FAULT_VOLT4_OVP = 15,
+    FAULT_ID_TEMP_1_OTP = 0,
+    FAULT_ID_TEMP_2_OTP = 1,
+    FAULT_ID_TEMP_3_OTP = 2,
+    FAULT_ID_TEMP_4_OTP = 3,
+    FAULT_ID_HUM_1_OHP  = 4,
+    FAULT_ID_HUM_2_OHP  = 5,
+    FAULT_ID_HUM_3_OHP  = 6,
+    FAULT_ID_HUM_4_OHP  = 7,
+    FAULT_ID_CUR_1_OCP  = 8,
+    FAULT_ID_CUR_2_OCP  = 9,
+    FAULT_ID_CUR_3_OCP  = 10,
+    FAULT_ID_CUR_4_OCP  = 11,
+    FAULT_ID_VOL_1_OVP  = 12,
+    FAULT_ID_VOL_2_OVP  = 13,
+    FAULT_ID_VOL_3_OVP  = 14,
+    FAULT_ID_VOL_4_OVP  = 15,
     FAULT_ID_MAX
 } fault_id_e;
 
 typedef enum {
-    INDI_LED1 = 0,
-    INDI_LED2 = 1,
+    INDI_ID_LED_1 = 0,
+    INDI_ID_LED_2 = 1,
     INDI_ID_MAX
 } indicator_id_e;
 
 typedef enum {
-    RELAY_CHG_1  = 0,
-    RELAY_CHG_2  = 1,
-    RELAY_CHG_3  = 2,
-    RELAY_CHG_4  = 3,
+    RELAY_ID_CHG_1  = 0,
+    RELAY_ID_CHG_2  = 1,
+    RELAY_ID_CHG_3  = 2,
+    RELAY_ID_CHG_4  = 3,
     RELAY_ID_MAX
 } relay_id_e;
 
 typedef enum {
-    LOCKER_1 = 0,
-    LOCKER_2 = 1,
-    LOCKER_3 = 2,
-    LOCKER_4 = 3,
+    LOCKER_ID_1 = 0,
+    LOCKER_ID_2 = 1,
+    LOCKER_ID_3 = 2,
+    LOCKER_ID_4 = 3,
     LOCKER_ID_MAX
 } locker_id_e;
 
 typedef enum {
-    EMETER_VOL_3 = 0,
-    EMETER_CUR_3 = 1,
-    EMETER_VOL_4 = 2,
-    EMETER_CUR_4 = 3,
-    EMETER_CUR_2 = 4,
-    EMETER_VOL_2 = 5,
-    EMETER_CUR_1 = 6,
-    EMETER_VOL_1 = 7,
-    EMETER_CHANNEL_ID_MAX
+    EMETER_ID_VOL_3 = 0,
+    EMETER_ID_CUR_3 = 1,
+    EMETER_ID_VOL_4 = 2,
+    EMETER_ID_CUR_4 = 3,
+    EMETER_ID_CUR_2 = 4,
+    EMETER_ID_VOL_2 = 5,
+    EMETER_ID_CUR_1 = 6,
+    EMETER_ID_VOL_1 = 7,
+    EMETER_ID_MAX
 } emeter_channel_id_e;
 
 typedef enum {
-    CHAGER_1 = 0,
-    CHAGER_2 = 1,
-    CHAGER_3 = 2,
-    CHAGER_4 = 3,
+    CHARGER_ID_1 = 0,
+    CHARGER_ID_2 = 1,
+    CHARGER_ID_3 = 2,
+    CHARGER_ID_4 = 3,
     CHARGER_ID_MAX
 } charger_id_e;
 
 typedef enum {
-    BATTERY_1 = 0,
-    BATTERY_2 = 1,
-    BATTERY_3 = 2,
-    BATTERY_4 = 3,
+    BATTERY_ID_1 = 0,
+    BATTERY_ID_2 = 1,
+    BATTERY_ID_3 = 2,
+    BATTERY_ID_4 = 3,
     BATTERY_ID_MAX
 } battery_id_e;
 
@@ -238,18 +238,18 @@ typedef enum {
 } charger_permission_e;
 
 typedef enum {
-    FAN_1 = 0,
-    FAN_2 = 1,
-    FAN_3 = 2,
-    FAN_4 = 3,
+    FAN_ID_1 = 0,
+    FAN_ID_2 = 1,
+    FAN_ID_3 = 2,
+    FAN_ID_4 = 3,
     FAN_ID_MAX
 } fan_id_e;
 
 typedef enum {
-    DOOR_LIGHT_1 = 0,
-    DOOR_LIGHT_2 = 1,
-    DOOR_LIGHT_3 = 2,
-    DOOR_LIGHT_4 = 3,
+    DOOR_LIGHT_ID_1 = 0,
+    DOOR_LIGHT_ID_2 = 1,
+    DOOR_LIGHT_ID_3 = 2,
+    DOOR_LIGHT_ID_4 = 3,
     DOOR_LIGHT_ID_MAX
 } door_light_id_e;
 
@@ -266,7 +266,7 @@ typedef struct {
 } state_door_stt_t;
 
 typedef struct {
-    q15_t value[EMETER_CHANNEL_ID_MAX];
+    q15_t value[EMETER_ID_MAX];
 } meas_emeter_t;
 
 typedef struct {

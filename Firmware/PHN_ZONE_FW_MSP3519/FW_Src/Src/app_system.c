@@ -175,7 +175,7 @@ void sys_interrupt_service_routine(void)
     begin = DL_TimerG_getTimerCount(TIMER_INST);
     
     // Heart beat LED
-    indi_process(INDI_LED1);
+    indi_process(INDI_ID_LED_1);
     
     // Measurement module
     meas_get_adc_value();
@@ -220,22 +220,22 @@ void sys_infinite_loop(void)
         "3:I=%u-%.2f;V=%u-%.2f|"
         "4:I=%u-%.2f;V=%u-%.2f\r\n",
         fault_inst.status, 
-        emeter_inst.obj[EMETER_CUR_1].value,
-        meas_inst.obj[MEAS_CUR1_BATT].value_f32,
-        emeter_inst.obj[EMETER_VOL_1].value,
-        meas_inst.obj[MEAS_VOL1_BATT].value_f32,
-        emeter_inst.obj[EMETER_CUR_2].value,
-        meas_inst.obj[MEAS_CUR2_BATT].value_f32,
-        emeter_inst.obj[EMETER_VOL_2].value,
-        meas_inst.obj[MEAS_VOL2_BATT].value_f32,
-        emeter_inst.obj[EMETER_CUR_3].value,
-        meas_inst.obj[MEAS_CUR3_BATT].value_f32,
-        emeter_inst.obj[EMETER_VOL_3].value,
-        meas_inst.obj[MEAS_VOL3_BATT].value_f32,
-        emeter_inst.obj[EMETER_CUR_4].value,
-        meas_inst.obj[MEAS_CUR4_BATT].value_f32,
-        emeter_inst.obj[EMETER_VOL_4].value,
-        meas_inst.obj[MEAS_VOL4_BATT].value_f32);
+        emeter_inst.obj[EMETER_ID_CUR_1].value,
+        meas_inst.obj[MEAS_ID_CUR_1_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_VOL_1].value,
+        meas_inst.obj[MEAS_ID_VOL_1_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_CUR_2].value,
+        meas_inst.obj[MEAS_ID_CUR_2_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_VOL_2].value,
+        meas_inst.obj[MEAS_ID_VOL_2_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_CUR_3].value,
+        meas_inst.obj[MEAS_ID_CUR_3_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_VOL_3].value,
+        meas_inst.obj[MEAS_ID_VOL_3_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_CUR_4].value,
+        meas_inst.obj[MEAS_ID_CUR_4_BATT].value_f32,
+        emeter_inst.obj[EMETER_ID_VOL_4].value,
+        meas_inst.obj[MEAS_ID_VOL_4_BATT].value_f32);
 
     for (uint8_t i = 0; debug_buffer[i] != '\0'; i++)
     {
@@ -248,7 +248,7 @@ void sys_infinite_loop(void)
     if (flag_start_trans_spi == true)
     {
         emeter_update_value(index_channel_emeter);
-        if (index_channel_emeter++ > EMETER_CHANNEL_ID_MAX - 2) {
+        if (index_channel_emeter++ > EMETER_ID_MAX - 2) {
             index_channel_emeter = 0;
         }
         flag_start_trans_spi = false;

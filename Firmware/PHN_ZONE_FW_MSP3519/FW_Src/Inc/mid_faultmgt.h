@@ -102,38 +102,38 @@
 #define FAULT_OTP_TEMP3                 FAULT_STT_2
 #define FAULT_OTP_TEMP4                 FAULT_STT_3
 
-#define FAULT_OHP_HUM1                  FAULT_STT_4
-#define FAULT_OHP_HUM2                  FAULT_STT_5
-#define FAULT_OHP_HUM3                  FAULT_STT_6
-#define FAULT_OHP_HUM4                  FAULT_STT_7
+#define FAULT_OHP_HUMI_1                  FAULT_STT_4
+#define FAULT_OHP_HUMI_2                  FAULT_STT_5
+#define FAULT_OHP_HUMI_3                  FAULT_STT_6
+#define FAULT_OHP_HUMI_4                  FAULT_STT_7
 
-#define FAULT_OCP_CURR1                 FAULT_STT_8
-#define FAULT_OCP_CURR2                 FAULT_STT_9
-#define FAULT_OCP_CURR3                 FAULT_STT_10
-#define FAULT_OCP_CURR4                 FAULT_STT_11
+#define FAULT_OCP_CURR_1                 FAULT_STT_8
+#define FAULT_OCP_CURR_2                 FAULT_STT_9
+#define FAULT_OCP_CURR_3                 FAULT_STT_10
+#define FAULT_OCP_CURR_4                 FAULT_STT_11
 
-#define FAULT_OVP_VOLT1                 FAULT_STT_12
-#define FAULT_OVP_VOLT2                 FAULT_STT_13
-#define FAULT_OVP_VOLT3                 FAULT_STT_14
-#define FAULT_OVP_VOLT4                 FAULT_STT_15
+#define FAULT_OVP_VOLT_1                 FAULT_STT_12
+#define FAULT_OVP_VOLT_2                 FAULT_STT_13
+#define FAULT_OVP_VOLT_3                 FAULT_STT_14
+#define FAULT_OVP_VOLT_4                 FAULT_STT_15
 
 #define FAULT_LATCH_BITS				0
 #define FAULT_AUTO_RECOVERY_BITS		(FAULT_OTP_TEMP1 | \
                                          FAULT_OTP_TEMP2 | \
                                          FAULT_OTP_TEMP3 | \
                                          FAULT_OTP_TEMP4 | \
-                                         FAULT_OHP_HUM1 | \
-                                         FAULT_OHP_HUM2 | \
-                                         FAULT_OHP_HUM3 | \
-                                         FAULT_OHP_HUM4 | \
-                                         FAULT_OCP_CURR1 | \
-                                         FAULT_OCP_CURR2 | \
-                                         FAULT_OCP_CURR3 | \
-                                         FAULT_OCP_CURR4 | \
-                                         FAULT_OVP_VOLT1 | \
-                                         FAULT_OVP_VOLT2 | \
-                                         FAULT_OVP_VOLT3 | \
-                                         FAULT_OVP_VOLT4)
+                                         FAULT_OHP_HUMI_1 | \
+                                         FAULT_OHP_HUMI_2 | \
+                                         FAULT_OHP_HUMI_3 | \
+                                         FAULT_OHP_HUMI_4 | \
+                                         FAULT_OCP_CURR_1 | \
+                                         FAULT_OCP_CURR_2 | \
+                                         FAULT_OCP_CURR_3 | \
+                                         FAULT_OCP_CURR_4 | \
+                                         FAULT_OVP_VOLT_1 | \
+                                         FAULT_OVP_VOLT_2 | \
+                                         FAULT_OVP_VOLT_3 | \
+                                         FAULT_OVP_VOLT_4)
 /***************************************************************************************************
 * Naming Conventions for DEFINES:
 * ------------------------------
