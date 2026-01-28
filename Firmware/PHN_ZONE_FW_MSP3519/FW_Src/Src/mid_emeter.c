@@ -134,42 +134,42 @@ emeter_inst_t emeter_inst;
  */
 void emeter_init(void)
 {
-    for (int i = 0; i < EMETER_CHANNEL_ID_MAX; i++)
+    for (int i = 0; i < EMETER_ID_MAX; i++)
     {
         emeter_inst.obj[i].tran_msg[0] = 1;
         emeter_inst.obj[i].tran_msg[2] = 85;
     }
     
-    emeter_inst.obj[EMETER_VOL_1].tran_msg[1] = 240;              // Msg data: 1111 0000
-    emeter_inst.obj[EMETER_VOL_2].tran_msg[1] = 208;              // Msg data: 1101 0000
-    emeter_inst.obj[EMETER_VOL_3].tran_msg[1] = 128;              // Msg data: 1000 0000
-    emeter_inst.obj[EMETER_VOL_4].tran_msg[1] = 160;              // Msg data: 1010 0000
-    emeter_inst.obj[EMETER_CUR_1].tran_msg[1] = 224;              // Msg data: 1110 0000           
-    emeter_inst.obj[EMETER_CUR_2].tran_msg[1] = 192;              // Msg data: 1100 0000
-    emeter_inst.obj[EMETER_CUR_3].tran_msg[1] = 144;              // Msg data: 1001 0000
-    emeter_inst.obj[EMETER_CUR_4].tran_msg[1] = 176;              // Msg data: 1011 0000
+    emeter_inst.obj[EMETER_ID_VOL_1].tran_msg[1] = 240;              // Msg data: 1111 0000
+    emeter_inst.obj[EMETER_ID_VOL_2].tran_msg[1] = 208;              // Msg data: 1101 0000
+    emeter_inst.obj[EMETER_ID_VOL_3].tran_msg[1] = 128;              // Msg data: 1000 0000
+    emeter_inst.obj[EMETER_ID_VOL_4].tran_msg[1] = 160;              // Msg data: 1010 0000
+    emeter_inst.obj[EMETER_ID_CUR_1].tran_msg[1] = 224;              // Msg data: 1110 0000           
+    emeter_inst.obj[EMETER_ID_CUR_2].tran_msg[1] = 192;              // Msg data: 1100 0000
+    emeter_inst.obj[EMETER_ID_CUR_3].tran_msg[1] = 144;              // Msg data: 1001 0000
+    emeter_inst.obj[EMETER_ID_CUR_4].tran_msg[1] = 176;              // Msg data: 1011 0000
 }
 
 void emeter_update_value(emeter_channel_id_e id)
 {
-    gpio_clear_pin(GPIO_SPI_CS);
+    gpio_clear_pin(GPIO_ID_SPI_CS);
     emeter_send_request(id);
     emeter_get_msg(id);
     emeter_decode_msg(id);
-    gpio_set_pin(GPIO_SPI_CS);
-    // gpio_toggle_pin(GPIO_MCU_LED2);
+    gpio_set_pin(GPIO_ID_SPI_CS);
+    // gpio_toggle_pin(GPIO_ID_LED_MCU_2);
 }
 
 void emeter_export_to_meas(meas_emeter_t *p_meas_emeter)
 {
-    p_meas_emeter->value[EMETER_CUR_1] = emeter_inst.obj[EMETER_CUR_1].value;
-    p_meas_emeter->value[EMETER_CUR_2] = emeter_inst.obj[EMETER_CUR_2].value;
-    p_meas_emeter->value[EMETER_CUR_3] = emeter_inst.obj[EMETER_CUR_3].value;
-    p_meas_emeter->value[EMETER_CUR_4] = emeter_inst.obj[EMETER_CUR_4].value;
-    p_meas_emeter->value[EMETER_VOL_1] = emeter_inst.obj[EMETER_VOL_1].value;
-    p_meas_emeter->value[EMETER_VOL_2] = emeter_inst.obj[EMETER_VOL_2].value;
-    p_meas_emeter->value[EMETER_VOL_3] = emeter_inst.obj[EMETER_VOL_3].value;
-    p_meas_emeter->value[EMETER_VOL_4] = emeter_inst.obj[EMETER_VOL_4].value;
+    p_meas_emeter->value[EMETER_ID_CUR_1] = emeter_inst.obj[EMETER_ID_CUR_1].value;
+    p_meas_emeter->value[EMETER_ID_CUR_2] = emeter_inst.obj[EMETER_ID_CUR_2].value;
+    p_meas_emeter->value[EMETER_ID_CUR_3] = emeter_inst.obj[EMETER_ID_CUR_3].value;
+    p_meas_emeter->value[EMETER_ID_CUR_4] = emeter_inst.obj[EMETER_ID_CUR_4].value;
+    p_meas_emeter->value[EMETER_ID_VOL_1] = emeter_inst.obj[EMETER_ID_VOL_1].value;
+    p_meas_emeter->value[EMETER_ID_VOL_2] = emeter_inst.obj[EMETER_ID_VOL_2].value;
+    p_meas_emeter->value[EMETER_ID_VOL_3] = emeter_inst.obj[EMETER_ID_VOL_3].value;
+    p_meas_emeter->value[EMETER_ID_VOL_4] = emeter_inst.obj[EMETER_ID_VOL_4].value;
 }
 
 /**
@@ -198,7 +198,7 @@ void emeter_send_request(emeter_channel_id_e id)
 {
 	for (int i = 0; i < EMT_NUM_OF_TRAN_MSG; i++) {
 		// SPI send message function
-        spi_transmit_msg(SPI_E_METER, emeter_inst.obj[id].tran_msg[i]);
+        spi_transmit_msg(SPI_ID_ENERGY_METER, emeter_inst.obj[id].tran_msg[i]);
 	}
 }
 
@@ -206,7 +206,7 @@ void emeter_get_msg(emeter_channel_id_e id)
 {
     for (int i = 0; i < EMT_NUM_OF_RECV_MSG; i++) {
         // SPI receive message function
-        spi_receive_msg(SPI_E_METER, &emeter_inst.obj[id].recv_msg[i]);
+        spi_receive_msg(SPI_ID_ENERGY_METER, &emeter_inst.obj[id].recv_msg[i]);
     }
 }
 

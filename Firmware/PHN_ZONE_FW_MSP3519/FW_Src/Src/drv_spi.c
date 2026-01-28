@@ -131,8 +131,8 @@ spi_inst_t spi_inst;
  */
 void spi_init(void)
 {
-    spi_create_method(&spi_inst.obj[SPI_E_METER]);
-    spi_config(SPI_E_METER, SPI1);
+    spi_create_method(&spi_inst.obj[SPI_ID_ENERGY_METER]);
+    spi_config(SPI_ID_ENERGY_METER, SPI1);
 }
 
 void spi_transmit_msg(spi_id_e id, uint8_t data)

@@ -134,11 +134,11 @@ isr_obj_t isr_inst[ISR_ID_MAX];
 void isr_init(void)
 {
     // Create method and context for isr object
-    isr_create_obj(&isr_inst[ISR_TIMER]);
-    isr_config_hw(&isr_inst[ISR_TIMER], TIMER_ISR_INST, TIMER_ISR_INST_INT_IRQN);
-    isr_config_fw(&isr_inst[ISR_TIMER], ISR_TIMER, SAMPLE_FREQ);
+    isr_create_obj(&isr_inst[ISR_ID_TIMER]);
+    isr_config_hw(&isr_inst[ISR_ID_TIMER], TIMER_ISR_INST, TIMER_ISR_INST_INT_IRQN);
+    isr_config_fw(&isr_inst[ISR_ID_TIMER], ISR_ID_TIMER, SAMPLE_FREQ);
 
-    isr_inst[ISR_TIMER].method->init(&isr_inst[ISR_TIMER].ctx);
+    isr_inst[ISR_ID_TIMER].method->init(&isr_inst[ISR_ID_TIMER].ctx);
 }
 
 /**

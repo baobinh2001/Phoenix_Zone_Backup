@@ -139,14 +139,14 @@ void adc_init(void)
 		adc_create_method(&adc_inst[i]);
 	}
 
-    adc_config(ADC_TEMP1, ADC1, ADC1_ADCMEM_TEMP1_MCU);
-    adc_config(ADC_TEMP2, ADC0, ADC0_ADCMEM_TEMP2_MCU);
-    adc_config(ADC_TEMP3, ADC0, ADC0_ADCMEM_TEMP3_MCU);
-    adc_config(ADC_TEMP4, ADC0, ADC0_ADCMEM_TEMP4_MCU);
-    adc_config(ADC_HUMI1, ADC1, ADC1_ADCMEM_HUM1_MCU);
-    adc_config(ADC_HUMI2, ADC1, ADC1_ADCMEM_HUM2_MCU);
-    adc_config(ADC_HUMI3, ADC1, ADC1_ADCMEM_HUM3_MCU);
-    adc_config(ADC_HUMI4, ADC1, ADC1_ADCMEM_HUM4_MCU);
+    adc_config(ADC_ID_TEMP_1, ADC1, ADC1_ADCMEM_TEMP1_MCU);
+    adc_config(ADC_ID_TEMP_2, ADC0, ADC0_ADCMEM_TEMP2_MCU);
+    adc_config(ADC_ID_TEMP_3, ADC0, ADC0_ADCMEM_TEMP3_MCU);
+    adc_config(ADC_ID_TEMP_4, ADC0, ADC0_ADCMEM_TEMP4_MCU);
+    adc_config(ADC_ID_HUMIDITY_1, ADC1, ADC1_ADCMEM_HUM1_MCU);
+    adc_config(ADC_ID_HUMIDITY_2, ADC1, ADC1_ADCMEM_HUM2_MCU);
+    adc_config(ADC_ID_HUMIDITY_3, ADC1, ADC1_ADCMEM_HUM3_MCU);
+    adc_config(ADC_ID_HUMIDITY_4, ADC1, ADC1_ADCMEM_HUM4_MCU);
 
     adc_start_conversion();
 }

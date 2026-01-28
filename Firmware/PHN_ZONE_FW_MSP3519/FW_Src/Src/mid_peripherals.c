@@ -135,28 +135,28 @@ peri_inst_t peri_inst;
 void peri_init(void)
 {
     // Configure all lockers
-    peri_config_locker(LOCKER_1, GPIO_CTRL_RL_L1, GPIO_LOCK_STT_01);
-    peri_config_locker(LOCKER_2, GPIO_CTRL_RL_L2, GPIO_LOCK_STT_02);
-    peri_config_locker(LOCKER_3, GPIO_CTRL_RL_L3, GPIO_LOCK_STT_03);
-    peri_config_locker(LOCKER_4, GPIO_CTRL_RL_L4, GPIO_LOCK_STT_04);
+    peri_config_locker(LOCKER_ID_1, GPIO_ID_RL_LOCKER_1, GPIO_ID_LOCK_STATUS_1);
+    peri_config_locker(LOCKER_ID_2, GPIO_ID_RL_LOCKER_2, GPIO_ID_LOCK_STATUS_2);
+    peri_config_locker(LOCKER_ID_3, GPIO_ID_RL_LOCKER_3, GPIO_ID_LOCK_STATUS_3);
+    peri_config_locker(LOCKER_ID_4, GPIO_ID_RL_LOCKER_4, GPIO_ID_LOCK_STATUS_4);
     
     // Configure all fans
-    peri_config_fan(FAN_1, PWM_FAN_1);
-    peri_config_fan(FAN_2, PWM_FAN_2);
-    peri_config_fan(FAN_3, PWM_FAN_3);
-    peri_config_fan(FAN_4, PWM_FAN_4);
+    peri_config_fan(FAN_ID_1, PWM_ID_FAN_1);
+    peri_config_fan(FAN_ID_2, PWM_ID_FAN_2);
+    peri_config_fan(FAN_ID_3, PWM_ID_FAN_3);
+    peri_config_fan(FAN_ID_4, PWM_ID_FAN_4);
     
     // Configure all relays
-    peri_config_relay(RELAY_CHG_1, GPIO_MCU_RL1);
-    peri_config_relay(RELAY_CHG_2, GPIO_MCU_RL2);
-    peri_config_relay(RELAY_CHG_3, GPIO_MCU_RL3);
-    peri_config_relay(RELAY_CHG_4, GPIO_MCU_RL4);
+    peri_config_relay(RELAY_ID_CHG_1, GPIO_ID_RL_CHG_1);
+    peri_config_relay(RELAY_ID_CHG_2, GPIO_ID_RL_CHG_2);
+    peri_config_relay(RELAY_ID_CHG_3, GPIO_ID_RL_CHG_3);
+    peri_config_relay(RELAY_ID_CHG_4, GPIO_ID_RL_CHG_4);
     
     // Configure all door lights
-    peri_config_doorlight(DOOR_LIGHT_1, GPIO_DL_1_R, GPIO_DL_1_G);
-    peri_config_doorlight(DOOR_LIGHT_2, GPIO_DL_2_R, GPIO_DL_2_G);
-    peri_config_doorlight(DOOR_LIGHT_3, GPIO_DL_3_R, GPIO_DL_3_G);
-    peri_config_doorlight(DOOR_LIGHT_4, GPIO_DL_4_R, GPIO_DL_4_G);
+    peri_config_doorlight(DOOR_LIGHT_ID_1, GPIO_ID_LED_1_R, GPIO_ID_LED_1_G);
+    peri_config_doorlight(DOOR_LIGHT_ID_2, GPIO_ID_LED_2_R, GPIO_ID_LED_2_G);
+    peri_config_doorlight(DOOR_LIGHT_ID_3, GPIO_ID_LED_3_R, GPIO_ID_LED_3_G);
+    peri_config_doorlight(DOOR_LIGHT_ID_4, GPIO_ID_LED_4_R, GPIO_ID_LED_4_G);
 }
 
 void peri_open_locker(locker_id_e id)
