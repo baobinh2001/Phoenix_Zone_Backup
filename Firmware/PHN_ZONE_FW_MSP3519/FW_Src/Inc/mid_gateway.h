@@ -81,7 +81,12 @@
 /**
  * @brief Public data types and enumerations for gw.
  */
-
+typedef struct
+{
+    uint8_t rx_msg;
+    uint8_t tx_msg;
+    uint8_t chg_pms;
+} gw_inst_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
@@ -107,6 +112,10 @@
  * @return  void
  */
 void gw_init(void);
+void gw_recv_msg(void);
+void gw_process_msg(void);
+void gw_export_to_state(state_gw_t *p_state_gw);
+void gw_transmit_msg(void);
 
 /**
  * @brief   Function description

@@ -106,7 +106,7 @@
 /**
  * @brief Module-scope variables.
  */
-
+chg_inst_t chg_inst;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -132,6 +132,26 @@
 void chg_init(void)
 {
     // Implementation here
+}
+
+void chg_recv_msg(void)
+{
+    can_receive_msg(CAN_ID_CHARGER_BATT, &chg_inst.rx_msg);
+}
+
+void chg_process_msg(void)
+{
+
+}
+
+void chg_export_to_state(state_gw_t *p_state_gw)
+{
+
+}
+
+void chg_transmit_msg(void)
+{
+    
 }
 
 /**

@@ -270,17 +270,15 @@ typedef struct {
 } meas_emeter_t;
 
 typedef struct {
-    charger_stt_e status;
+    uint8_t chg_pms;
 } state_chg_t;
 
 typedef struct {
-    q15_t vol_charge;
-    q15_t cur_charge;
-    q15_t temp;
+    uint8_t chg_pms;
 } state_batt_t;
 
 typedef struct {
-    charger_permission_e permission_charge[CHARGER_ID_MAX];
+    uint8_t chg_pms;
 } state_gw_t;
 
 typedef struct {
