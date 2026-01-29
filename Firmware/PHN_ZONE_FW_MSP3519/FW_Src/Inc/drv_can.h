@@ -109,6 +109,8 @@ typedef struct
 void can_init(void);
 void can_transmit_msg(can_id_e id, uint8_t data);
 void can_receive_msg(can_id_e id, uint8_t *p_data);
+bool can_has_msg(can_id_e id);
+void can_clear_rx_stt(can_id_e id);
 
 /***************************************************************************************************
 * Naming Conventions for FUNCTION PROTOTYPES:

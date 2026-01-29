@@ -271,7 +271,13 @@ void sys_infinite_loop(void)
         gw_transmit_msg();
         state_inst.data.flag_trans_to_gw = false;
     }
-    gw_recv_msg();
+    
+    if (can_has_msg(CAN_ID_GATEWAY))
+    {
+        gw_recv_msg();
+        can_clear_rx_stt(CAN_ID_GATEWAY);
+    }
+
 
     // Handle charger communication
     if (state_inst.data.flag_trans_to_chg == true)

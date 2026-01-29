@@ -88,7 +88,9 @@
  */
 static void msp3519_can_config(can_ctx_t* ctx);
 static void msp3519_can_transmit(can_ctx_t* ctx);
-static void msp3519_can_receive(can_ctx_t* ctx);
+static void msp3519_can_get_msg(can_ctx_t* ctx);
+static void msp3519_can_get_rx_stt(can_ctx_t* ctx);
+static void msp3519_can_clear_rx_stt(can_ctx_t* ctx);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -108,12 +110,12 @@ static void msp3519_can_receive(can_ctx_t* ctx);
  * @brief Module-scope variables.
  */
 static can_method_t msp3519_can_std_method = {
-    .config   = msp3519_can_config,
-    .transmit = msp3519_can_transmit,
-    .receive  = msp3519_can_receive
+    .config       = msp3519_can_config,
+    .transmit     = msp3519_can_transmit,
+    .get_msg      = msp3519_can_get_msg,
+    .get_rx_stt   = msp3519_can_get_rx_stt,
+    .clear_rx_stt = msp3519_can_clear_rx_stt
 };
-
-static DL_MCAN_RxNewDataStatus new_data;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -170,12 +172,20 @@ void msp3519_can_transmit(can_ctx_t* ctx)
     DL_MCAN_TXBufAddReq(ctx->hw_cfg.can_base, 1U);
 }
 
-void msp3519_can_receive(can_ctx_t* ctx)
+void msp3519_can_get_msg(can_ctx_t* ctx)
 {
     DL_MCAN_readMsgRam(ctx->hw_cfg.can_base, DL_MCAN_MEM_TYPE_BUF, 0U, 0U, &ctx->hw_cfg.can_rx_msg);
-    DL_MCAN_getNewDataStatus(ctx->hw_cfg.can_base, &new_data);
-    DL_MCAN_clearNewDataStatus(ctx->hw_cfg.can_base, &new_data);
     ctx->sw_data.rx_msg = ctx->hw_cfg.can_rx_msg.data[0];
+}
+
+void msp3519_can_get_rx_stt(can_ctx_t* ctx)
+{
+    DL_MCAN_getNewDataStatus(ctx->hw_cfg.can_base, &ctx->hw_cfg.can_rx_stt);
+}
+
+void msp3519_can_clear_rx_stt(can_ctx_t* ctx)
+{
+    DL_MCAN_clearNewDataStatus(ctx->hw_cfg.can_base, &ctx->hw_cfg.can_rx_stt);
 }
 
 
