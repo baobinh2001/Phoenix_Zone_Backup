@@ -105,8 +105,9 @@ typedef enum{
 typedef struct state_machine_s state_machine_t;
 
 typedef struct{
-	state_id_e 		current;
-	state_id_e 		previous;
+	state_id_e      current;
+	state_id_e      previous;
+	uint8_t         charging_pms;
 } state_mgt_t;
 
 typedef struct{

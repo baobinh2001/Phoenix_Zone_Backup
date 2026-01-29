@@ -113,7 +113,7 @@ typedef struct
  */
 void gw_init(void);
 void gw_recv_msg(void);
-void gw_process_msg(void);
+void gw_decode_msg(void);
 void gw_export_to_state(state_gw_t *p_state_gw);
 void gw_transmit_msg(void);
 

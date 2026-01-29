@@ -87,7 +87,7 @@
 /**
  * @brief Static helper function prototypes.
  */
-
+void chg_config(charger_id_e id, relay_id_e id_relay);
 
 /***************************************************************************************************
 * Naming Conventions for LOCAL FUNCTIONS:
@@ -131,7 +131,10 @@ chg_inst_t chg_inst;
  */
 void chg_init(void)
 {
-    // Implementation here
+    chg_config(CHARGER_ID_1, RELAY_ID_CHG_1);
+    chg_config(CHARGER_ID_2, RELAY_ID_CHG_2);
+    chg_config(CHARGER_ID_3, RELAY_ID_CHG_3);
+    chg_config(CHARGER_ID_4, RELAY_ID_CHG_4);
 }
 
 void chg_recv_msg(void)
@@ -139,17 +142,46 @@ void chg_recv_msg(void)
     can_receive_msg(CAN_ID_CHARGER_BATT, &chg_inst.rx_msg);
 }
 
-void chg_process_msg(void)
+void chg_decode_msg(void)
 {
-
+    
 }
 
 void chg_export_to_state(state_chg_t *p_state_chg)
 {
-
+    p_state_chg->chg_pms = 0x0F;
 }
 
 void chg_transmit_msg(void)
+{
+    
+}
+
+void chg_enable_charging(charger_id_e id)
+{
+    peri_turn_on_relay(chg_inst.obj[id].id_relay);
+    // Transmit msg to enable charging through CAN communication
+    
+}
+
+void chg_disable_charging(charger_id_e id)
+{
+    peri_turn_off_relay(chg_inst.obj[id].id_relay);
+    // Transmit msg to disable charging through CAN communication
+    
+}
+
+void chg_set_charging_current(charger_id_e id, uint8_t current)
+{
+    
+}
+
+void chg_set_charging_voltage(charger_id_e id, uint8_t voltage)
+{
+
+}
+
+void chg_encode_msg(void)
 {
     
 }
@@ -176,6 +208,11 @@ void chg_transmit_msg(void)
 /*==================================================================================================
  *                               LOCAL FUNCTION DEFINITIONS
  ==================================================================================================*/
+void chg_config(charger_id_e id, relay_id_e id_relay)
+{
+    chg_inst.obj[id].id       = id;
+    chg_inst.obj[id].id_relay = id_relay;
+}
 
 
 /***************************************************************************************************

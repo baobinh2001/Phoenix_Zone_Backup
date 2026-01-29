@@ -139,7 +139,7 @@ void gw_recv_msg(void)
     can_receive_msg(CAN_ID_GATEWAY, &gw_inst.rx_msg);
 }
 
-void gw_process_msg(void)
+void gw_decode_msg(void)
 {
     gw_inst.chg_pms = gw_inst.rx_msg;
 }

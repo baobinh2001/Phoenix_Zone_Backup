@@ -184,8 +184,8 @@ void sys_interrupt_service_routine(void)
 
     // Fault Management module
     if (flag_enable_check_fault == true) {
-        faultmgt_process(&state_inst.data.meas);
-        faultmgt_export_to_state(&state_inst.data.fault);
+        // faultmgt_process(&state_inst.data.meas);
+        // faultmgt_export_to_state(&state_inst.data.fault);
     }
 
     // State management module

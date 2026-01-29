@@ -113,7 +113,7 @@ typedef struct
  */
 void bat_init(void);
 void bat_recv_msg(void);
-void bat_process_msg(void);
+void bat_decode_msg(void);
 void bat_export_to_state(state_batt_t *p_state_batt);
 void bat_transmit_msg(void);
 

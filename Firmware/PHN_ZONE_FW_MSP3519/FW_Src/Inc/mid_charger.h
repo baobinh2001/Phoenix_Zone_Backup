@@ -28,6 +28,7 @@
 #include "drv_can.h"
 
 #include "mid_config.h"
+#include "mid_peripherals.h"
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
@@ -83,9 +84,18 @@
  */
 typedef struct
 {
-    uint8_t rx_msg;
-    uint8_t tx_msg;
-    uint8_t chg_pms;
+    charger_id_e    id;
+    relay_id_e      id_relay;
+
+} chg_obj_t;
+
+
+typedef struct
+{
+    uint8_t    rx_msg;
+    uint8_t    tx_msg;
+    uint8_t    chg_pms;
+    chg_obj_t  obj[CHARGER_ID_MAX];
 } chg_inst_t;
 
 /***************************************************************************************************
@@ -113,9 +123,15 @@ typedef struct
  */
 void chg_init(void);
 void chg_recv_msg(void);
-void chg_process_msg(void);
+void chg_decode_msg(void);
 void chg_export_to_state(state_chg_t *p_state_chg);
 void chg_transmit_msg(void);
+void chg_enable_charging(charger_id_e id);
+void chg_disable_charging(charger_id_e id);
+void chg_set_charging_current(charger_id_e id, uint8_t current);
+void chg_set_charging_voltage(charger_id_e id, uint8_t voltage);
+void chg_encode_msg(void);
+void chg_handle_charging_request(void);
 
 /**
  * @brief   Function description
