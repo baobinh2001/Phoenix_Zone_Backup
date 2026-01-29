@@ -24,7 +24,8 @@
 |21   | 27/01/2026    | v0.0.21             | Feat: Khởi tạo tính năng đọc bản tin CAN từ mô đun bên ngoài               | Nguyễn Quốc Uy    | Obsoleted  |
 |22   | 27/01/2026    | v0.0.22             | Fix: Chỉnh sửa một số tham số sau khi Integration Test                     | Nguyễn Quốc Uy    | Obsoleted  |
 |23   | 28/01/2026    | v0.0.23             | Refactor: Chỉnh sửa enum cho drv_config.h mid_config.h                     | Nguyễn Quốc Uy    | Obsoleted  |
-|24   | 29/01/2026    | v0.0.24             | Feat: Tích hợp hàm update state machine vào hệ thống                       | Nguyễn Quốc Uy    | Active     |
+|24   | 29/01/2026    | v0.0.24             | Feat: Tích hợp hàm update state machine vào hệ thống                       | Nguyễn Quốc Uy    | Obsoleted  |
+|25   | 29/01/2026    | v0.0.25             | Feat: Phát triển hàm kiểm tra trạng của của bản tin can rx                 | Nguyễn Quốc Uy    | Active     |
 
 
 
