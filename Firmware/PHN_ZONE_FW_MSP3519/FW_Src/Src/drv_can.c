@@ -147,8 +147,22 @@ void can_transmit_msg(can_id_e id, uint8_t data)
 
 void can_receive_msg(can_id_e id, uint8_t *p_data)
 {
-    can_inst.obj[id].method->receive(&can_inst.obj[id].ctx);
+    can_inst.obj[id].method->get_msg(&can_inst.obj[id].ctx);
 	*p_data = can_inst.obj[id].ctx.sw_data.rx_msg;
+}
+
+bool can_has_msg(can_id_e id)
+{
+	can_inst.obj[id].method->get_rx_stt(&can_inst.obj[id].ctx);
+	if (can_inst.obj[id].ctx.hw_cfg.can_rx_stt.statusLow != 0)
+	{
+		return true;
+	} else return false;
+}
+
+void can_clear_rx_stt(can_id_e id)
+{
+	can_inst.obj[id].method->clear_rx_stt(&can_inst.obj[id].ctx);
 }
 
 /***************************************************************************************************

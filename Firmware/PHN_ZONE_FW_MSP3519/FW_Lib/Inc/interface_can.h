@@ -95,9 +95,10 @@ typedef struct {
  * @brief CAN hardware configuration structure
  */
 typedef struct {
-    MCAN_Regs *          can_base;
-    DL_MCAN_TxBufElement can_tx_msg;
-    DL_MCAN_RxBufElement can_rx_msg;
+    MCAN_Regs *              can_base;
+    DL_MCAN_TxBufElement     can_tx_msg;
+    DL_MCAN_RxBufElement     can_rx_msg;
+    DL_MCAN_RxNewDataStatus  can_rx_stt;
 } can_hw_cfg_t;
 
 /**
@@ -115,7 +116,9 @@ typedef struct {
 typedef struct {
     void (*config)(can_ctx_t* ctx);
     void (*transmit)(can_ctx_t* ctx);
-    void (*receive)(can_ctx_t* ctx);
+    void (*get_msg)(can_ctx_t* ctx);
+    void (*get_rx_stt)(can_ctx_t* ctx);
+    void (*clear_rx_stt)(can_ctx_t* ctx);
 } can_method_t;
 
 /**
