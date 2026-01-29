@@ -106,7 +106,7 @@
 /**
  * @brief Module-scope variables.
  */
-
+gw_inst_t gw_inst;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -132,6 +132,26 @@
 void gw_init(void)
 {
     // Implementation here
+}
+
+void gw_recv_msg(void)
+{
+    can_receive_msg(CAN_ID_GATEWAY, &gw_inst.rx_msg);
+}
+
+void gw_process_msg(void)
+{
+    gw_inst.chg_pms = gw_inst.rx_msg;
+}
+
+void gw_export_to_state(state_gw_t *p_state_gw)
+{
+    p_state_gw->chg_pms     = gw_inst.chg_pms;
+}
+
+void gw_transmit_msg(void)
+{
+    can_transmit_msg(CAN_ID_GATEWAY, gw_inst.tx_msg);
 }
 
 /**

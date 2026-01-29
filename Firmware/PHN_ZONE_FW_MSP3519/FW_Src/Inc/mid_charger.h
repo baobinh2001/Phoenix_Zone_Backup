@@ -81,7 +81,12 @@
 /**
  * @brief Public data types and enumerations for chg.
  */
-
+typedef struct
+{
+    uint8_t rx_msg;
+    uint8_t tx_msg;
+    uint8_t chg_pms;
+} chg_inst_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
@@ -107,6 +112,10 @@
  * @return  void
  */
 void chg_init(void);
+void chg_recv_msg(void);
+void chg_process_msg(void);
+void chg_export_to_state(state_chg_t *p_state_chg);
+void chg_transmit_msg(void);
 
 /**
  * @brief   Function description

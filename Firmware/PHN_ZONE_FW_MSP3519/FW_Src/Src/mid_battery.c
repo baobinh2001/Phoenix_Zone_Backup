@@ -106,7 +106,7 @@
 /**
  * @brief Module-scope variables.
  */
-
+bat_inst_t bat_inst;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -132,6 +132,26 @@
 void bat_init(void)
 {
     // Implementation here
+}
+
+void bat_recv_msg(void)
+{
+
+}
+
+void bat_process_msg(void)
+{
+
+}
+
+void bat_export_to_state(state_batt_t *p_state_batt)
+{
+
+}
+
+void bat_transmit_msg(void)
+{
+
 }
 
 /**

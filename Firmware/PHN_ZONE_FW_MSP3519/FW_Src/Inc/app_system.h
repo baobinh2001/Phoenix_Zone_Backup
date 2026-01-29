@@ -39,11 +39,11 @@
 #include "mid_emeter.h"
 #include "mid_meas.h"
 #include "mid_faultmgt.h"
+#include "mid_gateway.h"
+#include "mid_charger.h"
+#include "mid_battery.h"
 
 #include "app_statemgt.h"
-
-#include "mid_emeter_test.h"
-
 
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:

@@ -81,7 +81,12 @@
 /**
  * @brief Public data types and enumerations for bat.
  */
-
+typedef struct
+{
+    uint8_t rx_msg;
+    uint8_t tx_msg;
+    uint8_t chg_pms;
+} bat_inst_t;
 
 /***************************************************************************************************
 * Naming Conventions for TYPE DEFINITIONS:
@@ -107,6 +112,10 @@
  * @return  void
  */
 void bat_init(void);
+void bat_recv_msg(void);
+void bat_process_msg(void);
+void bat_export_to_state(state_batt_t *p_state_batt);
+void bat_transmit_msg(void);
 
 /**
  * @brief   Function description
