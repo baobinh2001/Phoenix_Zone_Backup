@@ -45,17 +45,17 @@
 /**
  * @brief Public constant definitions.
  */
-#define TEMP1_GAIN_F32						0.025f // Use for calculate real value
-#define TEMP1_OFFSET_F32				    50.0f // Use for calculate real value
+#define TEMP1_GAIN_F32						-0.072f // Use for calculate real value
+#define TEMP1_OFFSET_F32				    106.39f // Use for calculate real value
 
-#define TEMP2_GAIN_F32						0.025f // Use for calculate real value
-#define TEMP2_OFFSET_F32				    50.0f // Use for calculate real value
+#define TEMP2_GAIN_F32						-0.072f // Use for calculate real value
+#define TEMP2_OFFSET_F32				    106.39f // Use for calculate real value
 
-#define TEMP3_GAIN_F32						0.025f // Use for calculate real value
-#define TEMP3_OFFSET_F32				    50.0f // Use for calculate real value
+#define TEMP3_GAIN_F32						-0.072f // Use for calculate real value
+#define TEMP3_OFFSET_F32				    106.39f // Use for calculate real value
 
-#define TEMP4_GAIN_F32						0.025f // Use for calculate real value
-#define TEMP4_OFFSET_F32				    50.0f // Use for calculate real value
+#define TEMP4_GAIN_F32						-0.072f // Use for calculate real value
+#define TEMP4_OFFSET_F32				    106.39f // Use for calculate real value
 
 #define HUM1_GAIN_F32						0.025f // Use for calculate real value
 #define HUM1_OFFSET_F32				    50.0f // Use for calculate real value
