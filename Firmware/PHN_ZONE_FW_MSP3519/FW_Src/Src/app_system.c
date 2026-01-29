@@ -114,17 +114,8 @@ uint16_t cnt_sample_1s = 0;
 uint16_t cnt_sample_2s = 0;
 uint16_t cnt_sample_5s = 0;
 
-// Emeter variables
 int index_channel_emeter = 0;
-
-
-// CAN variables
 bool flag_start_trans_spi = false;
-bool flag_start_trans_can = false;
-bool flag_start_trans_can_iso = false;
-uint8_t can_tx_buffer = 3;
-uint8_t can_iso_tx_buffer = 5;
-
 bool flag_enable_check_fault = false;
 
 /***************************************************************************************************
@@ -193,8 +184,8 @@ void sys_interrupt_service_routine(void)
 
     // Fault Management module
     if (flag_enable_check_fault == true) {
-        // faultmgt_process(&state_inst.data.meas);
-        // faultmgt_export_to_state(&state_inst.data.fault);
+        faultmgt_process(&state_inst.data.meas);
+        faultmgt_export_to_state(&state_inst.data.fault);
     }
 
     // State management module
@@ -291,10 +282,10 @@ void sys_infinite_loop(void)
     chg_recv_msg();
 
     // Handle battery communication
-    if (state_inst.data.flag_trans_to_chg == true)
+    if (state_inst.data.flag_trans_to_batt == true)
     {
         bat_transmit_msg();
-        state_inst.data.flag_trans_to_chg = false;
+        state_inst.data.flag_trans_to_batt = false;
     }
     bat_recv_msg();
 

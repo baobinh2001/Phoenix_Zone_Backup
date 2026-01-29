@@ -144,7 +144,7 @@ void chg_process_msg(void)
 
 }
 
-void chg_export_to_state(state_chg_t *p_state_gw)
+void chg_export_to_state(state_chg_t *p_state_chg)
 {
 
 }

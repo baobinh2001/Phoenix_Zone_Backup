@@ -144,7 +144,7 @@ void bat_process_msg(void)
 
 }
 
-void bat_export_to_state(state_batt_t *p_state_gw)
+void bat_export_to_state(state_batt_t *p_state_batt)
 {
 
 }

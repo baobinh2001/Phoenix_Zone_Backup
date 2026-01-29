@@ -43,8 +43,6 @@
 #include "mid_charger.h"
 #include "mid_battery.h"
 
-#include "app_statemgt.h"
-
 /***************************************************************************************************
 * Naming Conventions for INCLUDES:
 * --------------------------------
