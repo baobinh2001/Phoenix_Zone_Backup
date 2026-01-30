@@ -58,16 +58,16 @@
 #define TEMP4_OFFSET_F32				    106.39f // Use for calculate real value
 
 #define HUM1_GAIN_F32						0.025f // Use for calculate real value
-#define HUM1_OFFSET_F32				    50.0f // Use for calculate real value
+#define HUM1_OFFSET_F32				        50.0f // Use for calculate real value
 
 #define HUM2_GAIN_F32						0.025f // Use for calculate real value
-#define HUM2_OFFSET_F32				    50.0f // Use for calculate real value
+#define HUM2_OFFSET_F32				        50.0f // Use for calculate real value
 
 #define HUM3_GAIN_F32						0.025f // Use for calculate real value
-#define HUM3_OFFSET_F32				    50.0f // Use for calculate real value
+#define HUM3_OFFSET_F32				        50.0f // Use for calculate real value
 
 #define HUM4_GAIN_F32						0.025f // Use for calculate real value
-#define HUM4_OFFSET_F32				    50.0f // Use for calculate real value
+#define HUM4_OFFSET_F32				        50.0f // Use for calculate real value
 
 #define VOL1_HIGH_LIMIT_HARD                112.2f         
 #define VOL1_HIGH_LIMIT_SOFT                95.0f

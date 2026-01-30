@@ -136,8 +136,7 @@ uint8_t index_dl_2 = 0;
 uint8_t index_dl_3 = 0;
 uint8_t index_dl_4 = 0;
 
-bool flag_turn_on_all_relays = false;
-bool flag_turn_off_all_relays = false;
+bool flag_test_all_relays = false;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -174,11 +173,6 @@ void sys_initialization(void)
     faultmgt_init();
     peri_init();
 
-    peri_turn_on_relay(RELAY_ID_CHG_1);
-    peri_turn_on_relay(RELAY_ID_CHG_2);
-    peri_turn_on_relay(RELAY_ID_CHG_3);
-    peri_turn_on_relay(RELAY_ID_CHG_4);
-
     pwm_enable(PWM_ID_FAN_1);
     pwm_enable(PWM_ID_FAN_2);
     pwm_enable(PWM_ID_FAN_3);
@@ -209,8 +203,8 @@ void sys_interrupt_service_routine(void)
     meas_export_to_state(&state_inst.data.meas);
 
     // Fault Management module
-    faultmgt_process(&state_inst.data.meas);
-    faultmgt_export_to_state(&state_inst.data.fault);
+    // faultmgt_process(&state_inst.data.meas);
+    // faultmgt_export_to_state(&state_inst.data.fault);
 
     if (state_inst.data.fault.mode == FAULT_AUTO_RECOVERY) {
         peri_turn_off_relay(RELAY_ID_CHG_1);
@@ -229,10 +223,26 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_sample_1s++ >= CNT_1S) {
         cnt_sample_1s = 0;
+
+        // Blink LED to test door light
         test_update_doorlight(DOOR_LIGHT_ID_1, &index_dl_1);
         test_update_doorlight(DOOR_LIGHT_ID_2, &index_dl_2);
         test_update_doorlight(DOOR_LIGHT_ID_3, &index_dl_3);
         test_update_doorlight(DOOR_LIGHT_ID_4, &index_dl_4);
+
+        // Update duty of PWM for fan control
+        test_update_fan_spd(FAN_ID_1, &index_fan_1);
+        test_update_fan_spd(FAN_ID_2, &index_fan_2);
+        test_update_fan_spd(FAN_ID_3, &index_fan_3);
+        test_update_fan_spd(FAN_ID_4, &index_fan_4);
+        
+        // Blink GPIO relay to test relay
+        if (flag_test_all_relays == true) {                 // Init value for flag_test_all_relays = true to test relay
+            gpio_toggle_pin(GPIO_ID_RL_CHG_1);
+            gpio_toggle_pin(GPIO_ID_RL_CHG_2);
+            gpio_toggle_pin(GPIO_ID_RL_CHG_3);
+            gpio_toggle_pin(GPIO_ID_RL_CHG_4);
+        }
     }
 
     if (cnt_sample_2s++ >= CNT_2S) {
@@ -242,11 +252,6 @@ void sys_interrupt_service_routine(void)
 
     if (cnt_sample_5s++ >= CNT_5S) {
         cnt_sample_5s = 0;
-        test_update_fan_spd(FAN_ID_1, &index_fan_1);
-        test_update_fan_spd(FAN_ID_2, &index_fan_2);
-        test_update_fan_spd(FAN_ID_3, &index_fan_3);
-        test_update_fan_spd(FAN_ID_4, &index_fan_4);
-        flag_turn_on_all_relays = true;
     }
 
     // Get counter to measure time execute
@@ -330,16 +335,6 @@ void sys_infinite_loop(void)
     }
     can_receive_msg(CAN_ID_GATEWAY, &can_tx_buffer);
     can_receive_msg(CAN_ID_CHARGER_BATT, &can_iso_tx_buffer);
-
-    if (flag_turn_on_all_relays == true)
-    {
-        peri_turn_on_relay(RELAY_ID_CHG_1);
-        peri_turn_on_relay(RELAY_ID_CHG_2);
-        peri_turn_on_relay(RELAY_ID_CHG_3);
-        peri_turn_on_relay(RELAY_ID_CHG_4);
-        flag_turn_on_all_relays = false;
-    }
-
         
     // ! Develop area
     

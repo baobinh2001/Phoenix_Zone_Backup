@@ -42,7 +42,7 @@
 /**
  * @brief Public constant definitions.
  */
-#define TEMP_OTP_THRESHOLD              100.0f        // Unit: Degree celcius
+#define TEMP_OTP_THRESHOLD              70.0f         // Unit: Degree celcius
 #define HUMI_OHP_THRESHOLD              70.0f         // Unit: Percentage      
 #define CURR_OCP_THRESHOLD              10.0f         // Unit: A    
 #define VOLT_OVP_THRESHOLD              90.0f         // Unit: V

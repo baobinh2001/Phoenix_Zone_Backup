@@ -183,21 +183,21 @@ void faultmgt_clear_fault(void)
  ==================================================================================================*/
 void faultmgt_get_status(state_meas_t *p_state_meas)
 {
-    // if (debounce_condition(FAULT_IS_TEMP1_OTP(p_state_meas->value_15[MEAS_ID_TEMP_1_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_ID_TEMP_1_OTP].cnt_debounce)) {
-    //     temp_fault_stt |= FAULT_OTP_TEMP1;
-    // }
+    if (debounce_condition(FAULT_IS_TEMP1_OTP(p_state_meas->value_15[MEAS_ID_TEMP_1_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[FAULT_ID_TEMP_1_OTP].cnt_debounce)) {
+        temp_fault_stt |= FAULT_OTP_TEMP1;
+    }
 
-    // if (debounce_condition(FAULT_IS_TEMP2_OTP(p_state_meas->value_15[MEAS_ID_TEMP_2_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_2_MCU].cnt_debounce)) {
-    //     temp_fault_stt |= FAULT_OTP_TEMP2;
-    // }
+    if (debounce_condition(FAULT_IS_TEMP2_OTP(p_state_meas->value_15[MEAS_ID_TEMP_2_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_2_MCU].cnt_debounce)) {
+        temp_fault_stt |= FAULT_OTP_TEMP2;
+    }
     
-    // if (debounce_condition(FAULT_IS_TEMP3_OTP(p_state_meas->value_15[MEAS_ID_TEMP_3_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_3_MCU].cnt_debounce)) {
-    //     temp_fault_stt |= FAULT_OTP_TEMP3;
-    // }
+    if (debounce_condition(FAULT_IS_TEMP3_OTP(p_state_meas->value_15[MEAS_ID_TEMP_3_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_3_MCU].cnt_debounce)) {
+        temp_fault_stt |= FAULT_OTP_TEMP3;
+    }
     
-    // if (debounce_condition(FAULT_IS_TEMP4_OTP(p_state_meas->value_15[MEAS_ID_TEMP_4_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_4_MCU].cnt_debounce)) {
-    //     temp_fault_stt |= FAULT_OTP_TEMP4;
-    // }
+    if (debounce_condition(FAULT_IS_TEMP4_OTP(p_state_meas->value_15[MEAS_ID_TEMP_4_MCU]), OTP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_TEMP_4_MCU].cnt_debounce)) {
+        temp_fault_stt |= FAULT_OTP_TEMP4;
+    }
 
     // if (debounce_condition(FAULT_IS_HUM1_OHP(p_state_meas->value_15[MEAS_ID_HUM_1_MCU]), OHP_DEBOUNCE_CYCLES, &fault_inst.obj[MEAS_ID_HUM_1_MCU].cnt_debounce)) {
     //     temp_fault_stt |= FAULT_OHP_HUM1;
