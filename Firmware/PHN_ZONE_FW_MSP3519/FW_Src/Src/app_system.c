@@ -137,6 +137,7 @@ uint8_t index_dl_3 = 0;
 uint8_t index_dl_4 = 0;
 
 bool flag_test_all_relays = false;
+bool flag_test_doorlight  = false;
 
 /***************************************************************************************************
 * Naming Conventions for VARIABLES:
@@ -224,18 +225,20 @@ void sys_interrupt_service_routine(void)
     if (cnt_sample_1s++ >= CNT_1S) {
         cnt_sample_1s = 0;
 
-        // Blink LED to test door light
-        test_update_doorlight(DOOR_LIGHT_ID_1, &index_dl_1);
-        test_update_doorlight(DOOR_LIGHT_ID_2, &index_dl_2);
-        test_update_doorlight(DOOR_LIGHT_ID_3, &index_dl_3);
-        test_update_doorlight(DOOR_LIGHT_ID_4, &index_dl_4);
-
         // Update duty of PWM for fan control
         test_update_fan_spd(FAN_ID_1, &index_fan_1);
         test_update_fan_spd(FAN_ID_2, &index_fan_2);
         test_update_fan_spd(FAN_ID_3, &index_fan_3);
         test_update_fan_spd(FAN_ID_4, &index_fan_4);
-        
+
+        if (flag_test_doorlight == true) {
+            // Blink LED to test door light
+            test_update_doorlight(DOOR_LIGHT_ID_1, &index_dl_1);
+            test_update_doorlight(DOOR_LIGHT_ID_2, &index_dl_2);
+            test_update_doorlight(DOOR_LIGHT_ID_3, &index_dl_3);
+            test_update_doorlight(DOOR_LIGHT_ID_4, &index_dl_4);
+        }
+
         // Blink GPIO relay to test relay
         if (flag_test_all_relays == true) {                 // Init value for flag_test_all_relays = true to test relay
             gpio_toggle_pin(GPIO_ID_RL_CHG_1);
