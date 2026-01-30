@@ -178,6 +178,11 @@ void sys_initialization(void)
     pwm_enable(PWM_ID_FAN_2);
     pwm_enable(PWM_ID_FAN_3);
     pwm_enable(PWM_ID_FAN_4);
+
+    peri_turn_on_relay(RELAY_ID_CHG_1);
+    peri_turn_on_relay(RELAY_ID_CHG_2);
+    peri_turn_on_relay(RELAY_ID_CHG_3);
+    peri_turn_on_relay(RELAY_ID_CHG_4);
     
     DL_Timer_startCounter(TIMER_INST);
     isr_init();
