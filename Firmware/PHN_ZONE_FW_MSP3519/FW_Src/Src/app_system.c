@@ -203,8 +203,8 @@ void sys_interrupt_service_routine(void)
     meas_export_to_state(&state_inst.data.meas);
 
     // Fault Management module
-    // faultmgt_process(&state_inst.data.meas);
-    // faultmgt_export_to_state(&state_inst.data.fault);
+    faultmgt_process(&state_inst.data.meas);
+    faultmgt_export_to_state(&state_inst.data.fault);
 
     if (state_inst.data.fault.mode == FAULT_AUTO_RECOVERY) {
         peri_turn_off_relay(RELAY_ID_CHG_1);
